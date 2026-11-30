@@ -365,7 +365,9 @@ function coverCredit(project) {
   const el = document.createElement(project.imgCreditUrl && text ? "a" : "span");
   el.className = "card-credit" + (text ? "" : " is-missing");
   if (text) {
-    el.textContent = galleryText("gallery.credit", "Illustration") + " · " + text;
+    // The credit carries its own kind ("Photo:", "Illustration:", or a
+    // painting's title), so no generic word is put in front of it.
+    el.textContent = text;
     if (project.imgCreditUrl) {
       el.href = project.imgCreditUrl;
       el.target = "_blank";

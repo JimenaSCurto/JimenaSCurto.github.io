@@ -253,9 +253,19 @@ Today it holds **Reading Spanish Politics** and **Reading Argentine Politics**.
 Both hubs are drawn by the same `js/spanish-politics.js` and
 `css/spanish-politics.css`; a hub names its own manifest on its mount
 (`<main id="sp" data-manifest="../data/topics/<slug>.json">`) and its country
-in the manifest's `country` field. The Argentine readings are laid out but not
-written yet: their pages (`projects/10-*.html`) wear `css/ar-reading.css` until
-each gets a stylesheet of its own. Their data lives outside this repo, in
+in the manifest's `country` field. The first Argentine reading, *Milei, month by month*
+(`projects/10-milei.html`, `css/ar-milei.css`, `js/ar-milei.js`), draws from
+`data/argentina/milei.json`, written by `build/milei_snapshot.py` in the project
+folder (the events and the Di Tella series it carries are curated there, in
+`data/eventos_milei.json` and `data/series_externas.json`). The second, *The vote, month by month*
+(`projects/10-intencion-de-voto.html`), wears the first reading's stylesheet plus
+`css/ar-voto.css`, and draws `data/argentina/voto.json` with `js/ar-voto.js`; its
+snapshot is written by `build/voto_snapshot.py` from `data/eventos_voto.json` and
+`data/referencias_voto.json`. The third, *The 2027 race, month by month*
+(`projects/10-presidencial-2027.html`), wears both stylesheets and draws
+`data/argentina/r2027.json` with `js/ar-2027.js`, written by `build/r2027_snapshot.py`
+from `data/eventos_2027.json`. `css/ar-reading.css` is no longer worn by any page; it
+stays on the local-only list so it is never published as a stray file. Their data lives outside this repo, in
 `~/Desktop/Portfolio/Reading Argentine Politics/data/encuestas.sqlite`.
 The Argentine project is marked **Local** until it is ready to publish.
 
@@ -654,6 +664,18 @@ manifest, which prints in the aside under *The corpus*:
 ]
 ```
 
+**The credit sits on the picture, in a corner, whole.** Every borrowed picture
+carries its credit on the image itself, on a dark chip so it reads on light and dark
+pictures alike, and it wraps rather than truncating: a credit cut off is not a
+credit. The credit names its kind or the work: «Photo: …», «Illustration: …»,
+«Collage: …», or for a painting the painter, the title, the year and the collection.
+Where it lives: the home cards (`.card-credit`, bottom-left of the plate), the hero
+paintings (`.painting-caption`, bottom-left), the Spanish and Argentine hubs
+(`.sp-credit`, top-left under the state pill), *Citizen's Worries*
+(`.cw-plate-credit`, top-right, with the full credit as the caption underneath) and
+the Off the Record wall (`.plate-credit`, top-left). Pictures drawn here (the `.svg`
+covers) and the *Lady Macbeth* charts are Jimena's own and carry no credit.
+
 **A picture with no credit says so, in red.** The card and the plate both print
 *CREDIT PENDING* where the source should be, because a borrowed picture going up
 silently is the one failure worth making impossible to miss. A `.svg` cover is
@@ -674,6 +696,20 @@ in the hub's *Pictures* list:
   Argument*, the *Saturday Evening Post* cover of 30 October 1948. **This one is
   still under copyright** (© SEPS, licensed through Curtis Licensing): the credit
   names it, but a credit is not a licence.
+
+The topic *Reading Argentine Politics* itself wears a photo composite by RTVE's
+data unit (**DatosRTVE**), from «Encuestas en Argentina: los últimos sondeos dan
+ganador al ultraderechista Milei, aunque habría segunda vuelta» (14 October 2023).
+RTVE names no photographer for the photographs inside it, so the credit is RTVE's.
+In *Reading Argentine Politics*, *Milei, month by month* wears an illustration by
+**Alejandra Svriz** for The Objective, made for Manuel Llamas's column «Sánchez vs
+Milei, comparaciones odiosas» (23 November 2023), credited on its plate and in the
+hub's *Pictures* list. It too is still under copyright. *The vote, month by month* wears a photograph by
+**Carlos Luján for Europa Press** (Milei at Vox's «Viva 24» in Madrid, 19 May 2024),
+taken from AS's lead image for «Veda electoral en las Elecciones Legislativas 2025»
+(24 October 2025), credited the same way and also under copyright. Because Milei's face sits
+where a title would land, that hub sets its card text under the plate at every
+width (`body.sp-stack` in `css/spanish-politics.css`).
 
 Each borrowed picture has a `.webp.json` beside it in `images/` recording where it
 came from and what was done to it. A credit that names two people and a paper is

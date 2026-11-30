@@ -451,13 +451,23 @@ main, .site-footer { position: relative; z-index: 1; }
 .annot-sentiment { top: 60%;   left: 25%;   animation-delay: 0.4s; animation-duration: 3.7s; }
 .annot-object    { bottom: 14%; left: 36%;  animation-delay: 1.3s; animation-duration: 4.4s; }
 
+/* The painting's credit, in its corner: the work, the painter, the year
+   and the collection. On a dark chip so it reads on a bright canvas as
+   well as a dark one, and allowed to wrap: a truncated credit is not a
+   credit. */
 .painting-caption {
   position: absolute;
   bottom: 12px;
   left: 14px;
+  z-index: 3;
+  max-width: calc(100% - 28px);
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: rgba(10, 10, 12, 0.62);
   font-family: var(--mono);
   font-size: 10px;
-  color: rgba(236, 229, 214, 0.34);
+  line-height: 1.5;
+  color: rgba(236, 229, 214, 0.86);
   letter-spacing: 0.12em;
 }
 
@@ -1132,16 +1142,17 @@ a:focus-visible .arrow {
      would otherwise sit on top of the last few words. */
   max-width: calc(100% - 92px);
   padding: 5px 10px 5px 12px;
-  background: linear-gradient(to right, rgba(19, 19, 21, 0.74), rgba(19, 19, 21, 0));
+  background: rgba(14, 14, 16, 0.78);
+  border-top-right-radius: 3px;
   font-family: var(--mono);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(236, 229, 214, 0.52);
+  color: rgba(236, 229, 214, 0.88);
   text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Wraps rather than truncating: a credit cut off is not a credit. */
+  white-space: normal;
   transition: color 0.4s var(--ease);
 }
 
@@ -1244,6 +1255,11 @@ a.card-credit:hover {
 /* The philosophers cover (David's Death of Socrates) is wide and the
    topic card's plate is tall; centre the crop on Socrates, not the cup. */
 .card-thumb img[src$="08-philosophers-cover.webp"] { object-position: 60% center; }
+
+/* RTVE's composite has Milei on the left, Massa in the middle and
+   Bullrich on the right; a centred crop on the tall topic plate shows
+   Massa. The crop moves left, onto Milei. */
+.card-thumb img[src$="10-argentine-politics-cover.webp"] { object-position: 0% center; }
 
 .project-card:hover .card-thumb img {
   transform: scale(1.06);

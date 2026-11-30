@@ -50,7 +50,7 @@
       console.error("spanish-politics:", err);
       mount.innerHTML = `
         <h1 class="sp-title">${esc(T(mount.dataset.title || "Reading Spanish Politics",
-          mount.dataset.titleEs || "Leer la política española"))}</h1>
+          mount.dataset.titleEs || "Leyendo la Política Española"))}</h1>
         <p class="sp-fail">${T("This page could not load its manifest", "Esta página no ha podido cargar su manifiesto")}
           (<code>${esc(MANIFEST.replace(/^\.\.\//, ""))}</code>).</p>`;
     });
@@ -399,8 +399,40 @@
     countries: () => T("Countries", "Países"),
     studies: () => T("Studies", "Estudios"),
     interviews: () => T("Interviews", "Entrevistas"),
+    pollsters: () => T("Pollsters", "Consultoras"),
   };
   const READ_FACTS = {
+    // Reading Argentine Politics: the 2027 race.
+    r2027: (d) => {
+      const c = d.meta.counts;
+      const first = [c.runoff.first, c.first.firstDate].sort()[0];
+      const last = [c.runoff.last, c.first.lastDate].sort().pop();
+      return [
+        { k: K.window(), v: `${shortMonth(first.slice(0, 7))} – ${shortMonth(last.slice(0, 7))}` },
+        { k: K.polls(), v: SPL.num(c.polls, 0) },
+        { k: K.pollsters(), v: SPL.num(c.houses, 0) },
+      ];
+    },
+    // Reading Argentine Politics: the national vote by political space.
+    voto: (d) => {
+      const c = d.meta.counts;
+      return [
+        { k: K.window(), v: `${shortMonth(c.first.slice(0, 7))} – ${shortMonth(c.last.slice(0, 7))}` },
+        { k: K.polls(), v: SPL.num(c.polls, 0) },
+        { k: K.pollsters(), v: SPL.num(c.houses, 0) },
+      ];
+    },
+    // Reading Argentine Politics: Milei, image and approval.
+    milei: (d) => {
+      const c = d.meta.counts;
+      const first = [c.imagen.first, c.aprobacion.first].sort()[0];
+      const last = [c.imagen.last, c.aprobacion.last].sort().pop();
+      return [
+        { k: K.window(), v: `${shortMonth(first.slice(0, 7))} – ${shortMonth(last.slice(0, 7))}` },
+        { k: K.polls(), v: SPL.num(c.polls, 0) },
+        { k: K.pollsters(), v: SPL.num(c.houses, 0) },
+      ];
+    },
     surveys: (d) => [
       { k: K.window(), v: `${shortDate(d.meta.convocation.date)} – ${
           shortDate(d.meta.blackout.lastPublishable)}` },

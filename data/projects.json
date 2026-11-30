@@ -37,7 +37,7 @@
     "tags": "Python · survey data · SVG",
     "img": "images/02-spanish-politics-cover.webp",
     "alt": "Pedro Sánchez, Alberto Núñez Feijóo and Santiago Abascal in a newsprint collage set against the Congreso and the Senado",
-    "imgCredit": "The Objective, generated with AI",
+    "imgCredit": "Illustration: The Objective, generated with AI",
     "imgCreditUrl": "https://theobjective.com/elsubjetivo/opinion/2026-10-21/sanchez-dos-anos-articulo-daniel-capo/",
     "readingPolitics": true
   },
@@ -49,20 +49,30 @@
     "series": "",
     "slug": "10-argentine-politics",
     "title": "Reading Argentine Politics",
-    "desc": "Argentina's politics read through its polls, race by race: the national vote by political space, Javier Milei's image and the approval of his government, and the first scenarios for 2027.",
+    "desc": "Argentina's politics read through its polls, race by race: Javier Milei's image and the approval of his government, the national vote by political space, and the first scenarios for 2027.",
     "cat": "nlp-politics",
     "catLabel": "NLP · Politics",
     "tags": "Python · survey data · SQLite",
-    "img": "",
-    "alt": "",
+    "img": "images/10-argentine-politics-cover.webp",
+    "alt": "Photo composite: Javier Milei, Sergio Massa and Patricia Bullrich waving and speaking in front of the Sun of May, with poll lines running behind them",
+    "imgCredit": "Photo composite: RTVE (DatosRTVE)",
+    "imgCreditUrl": "https://www.rtve.es/noticias/20231014/encuestas-elecciones-argentina-milei-massa-bullrich/2457862.shtml",
     "readingPolitics": true,
-    "local": true,
     "localPaths": [
+      "projects/10-milei.html",
       "projects/10-intencion-de-voto.html",
-      "projects/10-imagen-de-milei.html",
-      "projects/10-aprobacion-de-milei.html",
       "projects/10-presidencial-2027.html",
-      "css/ar-reading.css"
+      "css/ar-reading.css",
+      "css/ar-milei.css",
+      "js/ar-milei.js",
+      "data/argentina",
+      "images/10-milei-cover.webp",
+      "images/10-milei-cover.webp.json",
+      "css/ar-voto.css",
+      "js/ar-voto.js",
+      "images/10-intencion-de-voto-cover.webp",
+      "images/10-intencion-de-voto-cover.webp.json",
+      "js/ar-2027.js"
     ]
   },
   {
@@ -112,7 +122,7 @@
     "tags": "Python · embeddings · diachronic",
     "img": "images/08-philosophers-cover.webp",
     "alt": "The Death of Socrates by Jacques-Louis David: Socrates reaches for the hemlock with one hand and points upward with the other, among his grieving friends",
-    "imgCredit": "Jacques-Louis David, The Death of Socrates, 1787 (The Met)",
+    "imgCredit": "Jacques-Louis David, The Death of Socrates, 1787 · The Met",
     "imgCreditUrl": "https://www.metmuseum.org/art/collection/search/436105"
   },
   {
@@ -159,7 +169,7 @@
     "tags": "Python · survey data · 2026",
     "img": "images/02-keeping-up-with-the-surveys-cover.jpg",
     "alt": "Collage: a hand posting a ballot into a polling station drawn as a ballot box, beside a pile of evicted furniture, on an orange ground",
-    "imgCredit": "Mario Trigo · Darío Ribelo · Catalunya Plural",
+    "imgCredit": "Collage: Mario Trigo, over a photo by Darío Ribelo · Catalunya Plural",
     "imgCreditUrl": "https://catalunyaplural.es/maricarmen-convoca-elecciones/"
   }
 ]

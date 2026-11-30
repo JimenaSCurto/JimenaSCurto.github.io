@@ -135,7 +135,7 @@
       "page": "02-keeping-up-with-the-surveys",
       "cover": "images/02-keeping-up-with-the-surveys-cover.jpg",
       "coverAlt": "Collage: a hand posting a ballot into a polling station drawn as a ballot box, beside a pile of evicted furniture, on an orange ground",
-      "coverCredit": "Mario Trigo · Darío Ribelo · Catalunya Plural",
+      "coverCredit": "Collage: Mario Trigo, over a photo by Darío Ribelo · Catalunya Plural",
       "coverCreditUrl": "https://catalunyaplural.es/maricarmen-convoca-elecciones/",
       "preview": {
         "kind": "surveys",
@@ -171,7 +171,8 @@
           {
             "k": "Encuestadoras"
           }
-        ]
+        ],
+        "coverCredit": "Collage: Mario Trigo, sobre una foto de Darío Ribelo · Catalunya Plural"
       }
     },
     {
@@ -185,7 +186,7 @@
       "page": "02-citizens-worries",
       "cover": "images/02-citizens-worries-cover.webp",
       "coverAlt": "Jacques-Louis David's drawing of the Tennis Court Oath: deputies crowd a bare hall with their arms raised to swear, while spectators lean in from the high windows",
-      "coverCredit": "Jacques-Louis David · 1791 · Public domain",
+      "coverCredit": "Jacques-Louis David, The Tennis Court Oath, drawing, 1791 · Public domain",
       "coverCreditUrl": "https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html",
       "preview": {
         "kind": "worries",
@@ -211,7 +212,7 @@
         "note": "Lectura cerrada",
         "blurb": "Todos los estudios del CIS que preguntan por los tres principales problemas del país, desde el primer otoño tras las elecciones de 2023 hasta el último estudio antes del 29-N, reponderados por el Observatorio. En qué se convirtió la agenda, si cada preocupación es de todos o de un solo electorado, y quién la carga.",
         "coverAlt": "Dibujo de Jacques-Louis David del Juramento del Juego de Pelota: los diputados llenan una sala desnuda con los brazos alzados para jurar, mientras los espectadores se asoman desde las ventanas altas",
-        "coverCredit": "Jacques-Louis David · 1791 · Dominio público",
+        "coverCredit": "Jacques-Louis David, El Juramento del Juego de Pelota, dibujo, 1791 · Dominio público",
         "facts": [
           {
             "k": "Periodo"
@@ -236,7 +237,7 @@
       "page": "02-born-abroad",
       "cover": "images/02-born-abroad-cover.webp",
       "coverAlt": "Ventura Álvarez Sala's Emigrants: emigrants with trunks, bundles and a baby crowd the deck of a tender and climb the gangway up the black hull of an ocean liner",
-      "coverCredit": "Ventura Álvarez Sala · 1908 · Museo del Prado",
+      "coverCredit": "Ventura Álvarez Sala, Emigrants, 1908 · Museo del Prado",
       "coverCreditUrl": "https://www.museodelprado.es/coleccion/obra-de-arte/emigrantes/6988460a-3fa4-4f35-aa2a-bf316134c249",
       "preview": {
         "kind": "abroad",
@@ -272,7 +273,8 @@
           {
             "k": "Entrevistas"
           }
-        ]
+        ],
+        "coverCredit": "Ventura Álvarez Sala, Emigrantes, 1908 · Museo del Prado"
       }
     },
     {
@@ -286,7 +288,7 @@
       "page": "02-who-votes",
       "cover": "images/02-who-votes-cover.webp",
       "coverAlt": "Norman Rockwell's 1948 cover: a husband and wife argue across the breakfast table, each holding up the newspaper with their own candidate's face, while their small son cries on the floor and the dog hides under her chair",
-      "coverCredit": "Norman Rockwell · 1948 · © SEPS",
+      "coverCredit": "Norman Rockwell, Breakfast Table Political Argument, 1948 · © SEPS",
       "coverCreditUrl": "https://www.ebay.co.uk/itm/173728026870",
       "preview": {
         "kind": "who",
@@ -322,7 +324,8 @@
           {
             "k": "Entrevistas"
           }
-        ]
+        ],
+        "coverCredit": "Norman Rockwell, Breakfast Table Political Argument, 1948 · © SEPS"
       }
     }
   ],
@@ -552,7 +555,7 @@
     }
   },
   "es": {
-    "title": "Leer la política española",
+    "title": "Leyendo la Política Española",
     "subtitle": "La política de un país, lectura a lectura"
   }
 }

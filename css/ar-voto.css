@@ -1,0 +1,40 @@
+/* ──────────────────────────────────────────────────────────────────
+   The vote, month by month — the second reading of Reading Argentine
+   Politics. It wears the first reading's stylesheet (css/ar-milei.css,
+   the Argentine readings' shared light) and adds only this.
+
+   Two parties carry colour, because the chart asks «whose»: La Libertad
+   Avanza in violet and Peronism in blue (dataviz validate_palette,
+   light, on #ffffff: all checks pass, CVD ΔE 9.6). Every other bloc is
+   Ink, in its own panel, so no figure ever asks the eye to tell five
+   hues apart. Direction on the margin is said by the sign and the side
+   of the zero line, never by a colour of its own.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --lla: #7a4fc0;
+  --per: #1f8fd0;
+}
+
+.sw-lla { --c: var(--lla); }
+.sw-per { --c: var(--per); }
+.sw-ink { --c: var(--ink); }
+
+/* The margin under the race: the same time axis, its own scale. */
+.am-gapchart { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--edge); }
+.am-gapchart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gap-side { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--muted); }
+
+/* The election that set the year up, drawn as a reference, not a poll. */
+.ref-mark { stroke: var(--card); stroke-width: 2; }
+.ref-lbl { font-size: 10px; font-weight: 600; fill: var(--ink-2); }
+
+.am-multiples.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 980px) {
+  .am-multiples.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .am-multiples.is-three { grid-template-columns: minmax(0, 1fr); }
+  .am-gapchart { display: none; }
+}

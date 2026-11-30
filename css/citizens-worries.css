@@ -156,7 +156,25 @@ body.cw-page :focus-visible {
   color: var(--ink-2);
 }
 
-.cw-plate { margin: 0; min-width: 0; }
+.cw-plate { position: relative; margin: 0; min-width: 0; }
+
+/* The credit in the picture's own corner; the full one is the caption
+   underneath. */
+.cw-plate-credit {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(21, 24, 29, 0.66);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
 
 .cw-plate img {
   display: block;

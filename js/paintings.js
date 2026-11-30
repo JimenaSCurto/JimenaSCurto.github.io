@@ -24,8 +24,8 @@ window.PAINTINGS = [
       es: "La joven de la perla · Johannes Vermeer, c.1665",
     },
     caption: {
-      en: "VERMEER · C.1665 · MAURITSHUIS, DEN HAAG",
-      es: "VERMEER · C.1665 · MAURITSHUIS, LA HAYA",
+      en: "GIRL WITH A PEARL EARRING · VERMEER · C.1665 · MAURITSHUIS, THE HAGUE",
+      es: "LA JOVEN DE LA PERLA · VERMEER · C.1665 · MAURITSHUIS, LA HAYA",
     },
     annotations: [
       { pos: "top:12.7%; left:3.5%",
@@ -56,8 +56,8 @@ window.PAINTINGS = [
       es: "Doña Juana la Loca · Francisco Pradilla Ortiz, 1877",
     },
     caption: {
-      en: "PRADILLA · 1877 · MUSEO DEL PRADO, MADRID",
-      es: "PRADILLA · 1877 · MUSEO DEL PRADO, MADRID",
+      en: "DOÑA JUANA LA LOCA · PRADILLA · 1877 · MUSEO DEL PRADO, MADRID",
+      es: "DOÑA JUANA LA LOCA · PRADILLA · 1877 · MUSEO DEL PRADO, MADRID",
     },
     annotations: [
       { pos: "top:11%; left:4%",
@@ -88,8 +88,8 @@ window.PAINTINGS = [
       es: "La rendición de Breda · Diego Velázquez, 1635",
     },
     caption: {
-      en: "VELÁZQUEZ · 1635 · MUSEO DEL PRADO, MADRID",
-      es: "VELÁZQUEZ · 1635 · MUSEO DEL PRADO, MADRID",
+      en: "THE SURRENDER OF BREDA · VELÁZQUEZ · 1635 · MUSEO DEL PRADO, MADRID",
+      es: "LA RENDICIÓN DE BREDA · VELÁZQUEZ · 1635 · MUSEO DEL PRADO, MADRID",
     },
     annotations: [
       { pos: "top:14%; right:5%",
@@ -120,8 +120,8 @@ window.PAINTINGS = [
       es: "El asesinato de Julio César · Karl Theodor von Piloty, 1865",
     },
     caption: {
-      en: "VON PILOTY · 1865 · NIEDERSÄCHSISCHES LANDESMUSEUM",
-      es: "VON PILOTY · 1865 · NIEDERSÄCHSISCHES LANDESMUSEUM",
+      en: "THE MURDER OF CAESAR · VON PILOTY · 1865 · LANDESMUSEUM HANNOVER",
+      es: "EL ASESINATO DE JULIO CÉSAR · VON PILOTY · 1865 · LANDESMUSEUM HANNOVER",
     },
     annotations: [
       { pos: "top:12%; right:4%",
@@ -152,8 +152,8 @@ window.PAINTINGS = [
       es: "El encuentro de Marco Antonio y Cleopatra · Sir Lawrence Alma-Tadema, 1885",
     },
     caption: {
-      en: "ALMA-TADEMA · 1885 · PRIVATE COLLECTION",
-      es: "ALMA-TADEMA · 1885 · COLECCIÓN PRIVADA",
+      en: "THE MEETING OF ANTONY AND CLEOPATRA · ALMA-TADEMA · 1885 · PRIVATE COLLECTION",
+      es: "EL ENCUENTRO DE MARCO ANTONIO Y CLEOPATRA · ALMA-TADEMA · 1885 · COLECCIÓN PRIVADA",
     },
     annotations: [
       { pos: "top:16%; right:4%",

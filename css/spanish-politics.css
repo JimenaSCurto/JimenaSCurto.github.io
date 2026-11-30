@@ -220,6 +220,14 @@ body.sp :focus-visible {
    bare wall above. */
 .sp-card[data-key="worries-23j-29n"] .sp-plate img { object-position: 50% 62%; }
 
+/* Svriz's Milei: the face and the raised hand sit right of centre in the
+   upper half, so the crop keeps them and gives up the paper below. */
+.sp-card[data-key="milei"] .sp-plate img { object-position: 52% 30%; }
+
+/* Luján's photograph: Milei waving left of centre, the flag on the right;
+   the crop keeps his face and hand and gives up the dark wings. */
+.sp-card[data-key="voto-nacional"] .sp-plate img { object-position: 45% 35%; }
+
 .sp-plate-blank {
   display: block;
   width: 100%;
@@ -724,4 +732,64 @@ html.sp-locked, html.sp-locked body { overflow: hidden; }
   background:
     radial-gradient(75% 95% at 84% 12%, color-mix(in srgb, var(--c2) 20%, transparent), transparent 62%),
     linear-gradient(135deg, color-mix(in srgb, var(--c1) 26%, var(--ink-2)) 0%, var(--ink-2) 68%);
+}
+
+/* ─── A hub whose plates cannot carry text ───────────────────────── */
+
+/* The Argentine hub's first cover is Svriz's Milei on pale paper, and
+   his face sits right where the title would land; no crop lifts it
+   clear without cutting the raised hand. So that hub (body.sp-stack)
+   does at every width what every hub does on a phone: the scrim goes,
+   and the words sit under the plate instead of on it. All its cards
+   follow, so a row never mixes the two compositions. */
+body.sp-stack .sp-scrim { display: none; }
+/* Cards end where their own words end: a credit line under one plate
+   must not stretch its neighbour in the row. */
+body.sp-stack .sp-readings { align-items: start; }
+body.sp-stack .sp-card-body {
+  position: static;
+  background: var(--ink-2);
+  padding: 20px clamp(20px, 2.2vw, 28px) 22px;
+}
+body.sp-stack .sp-card-title { color: var(--paper); font-size: clamp(24px, 2.4vw, 34px); }
+body.sp-stack .sp-card-line { color: var(--paper-2); }
+body.sp-stack .sp-facts { border-top-color: var(--line); }
+body.sp-stack .sp-fact i { color: var(--paper-3); }
+body.sp-stack .sp-fact b { color: var(--paper); }
+
+
+/* ─── The credit, on the plate ───────────────────────────────────── */
+
+/* A borrowed picture carries its credit in its own corner, under the
+   state pill, on the same frosted chip, so it is read with the picture
+   rather than found beneath it. It sits outside the card's link (a link
+   cannot hold a link), laid over the plate from the card itself. It
+   wraps instead of truncating: a credit cut off is not a credit. */
+.sp-card { position: relative; }
+
+.sp-card .sp-credit {
+  position: absolute;
+  z-index: 3;
+  top: calc(clamp(16px, 1.8vw, 24px) + 32px);
+  left: clamp(20px, 2.2vw, 30px);
+  max-width: calc(100% - 2 * clamp(20px, 2.2vw, 30px) - 56px);
+  margin: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: rgba(10, 10, 11, 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sp-card .sp-credit a { border-bottom-color: rgba(255, 255, 255, 0.4); }
+.sp-card .sp-credit a:hover { color: #fff; border-color: #fff; }
+.sp-card .sp-credit.is-missing { color: #ffb4a6; }
+
+@media (max-width: 760px) {
+  .sp-card .sp-credit { top: 48px; left: 20px; max-width: calc(100% - 96px); }
 }

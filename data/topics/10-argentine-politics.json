@@ -16,94 +16,221 @@
     "database": "Reading Argentine Politics/data/encuestas.sqlite",
     "datosAl": "2026-11-26"
   },
-  "credits": [],
+  "credits": [
+    {
+      "what": "Cover illustration",
+      "who": "RTVE (DatosRTVE)",
+      "where": "Photo composite from «Encuestas en Argentina: los últimos sondeos dan ganador al ultraderechista Milei, aunque habría segunda vuelta», RTVE Noticias, 14 October 2023, used with credit",
+      "url": "https://www.rtve.es/noticias/20231014/encuestas-elecciones-argentina-milei-massa-bullrich/2457862.shtml",
+      "es": {
+        "what": "Ilustración de portada",
+        "who": "RTVE (DatosRTVE)",
+        "where": "Composición fotográfica de «Encuestas en Argentina: los últimos sondeos dan ganador al ultraderechista Milei, aunque habría segunda vuelta», RTVE Noticias, 14 de octubre de 2023, usada citando la fuente"
+      }
+    },
+    {
+      "what": "Reading cover, Milei, month by month",
+      "who": "Illustration by Alejandra Svriz",
+      "where": "For Manuel Llamas's column «Sánchez vs Milei, comparaciones odiosas», The Objective, 23 November 2023, used with credit",
+      "url": "https://theobjective.com/elsubjetivo/opinion/2023-11-23/sanchez-milei-comparaciones-odiosas/",
+      "es": {
+        "what": "Portada de la lectura Milei, mes a mes",
+        "who": "Ilustración de Alejandra Svriz",
+        "where": "Para la columna de Manuel Llamas «Sánchez vs Milei, comparaciones odiosas», The Objective, 23 de noviembre de 2023, usada citando la fuente"
+      }
+    },
+    {
+      "what": "Reading cover, The vote, month by month",
+      "who": "Photograph by Carlos Luján, Europa Press",
+      "where": "Javier Milei at Vox's «Viva 24», Palacio de Vistalegre, Madrid, 19 May 2024; the lead image of AS's «Veda electoral en las Elecciones Legislativas 2025» (24 October 2025), used with credit",
+      "url": "https://as.com/actualidad/politica/veda-electoral-en-las-elecciones-legislativas-2025-restricciones-que-se-puede-hacer-y-que-no-el-dia-de-antes-del-26-o-en-argentina-f202510-n/",
+      "es": {
+        "what": "Portada de la lectura El voto, mes a mes",
+        "who": "Fotografía de Carlos Luján, Europa Press",
+        "where": "Javier Milei en el «Viva 24» de Vox, Palacio de Vistalegre, Madrid, 19 de mayo de 2024; imagen principal de «Veda electoral en las Elecciones Legislativas 2025» de AS (24 de octubre de 2025), usada citando la fuente"
+      }
+    }
+  ],
   "categories": [],
-  "publications": [],
+  "publications": [
+    {
+      "slug": "10-milei",
+      "num": "01",
+      "title": "Milei, Month by Month",
+      "desc": "After the worst stretch of his term, opinion of Milei found a floor and held it, May to November 2026.",
+      "status": "in-progress",
+      "date": "2026",
+      "section": "milei",
+      "category": ""
+    },
+    {
+      "slug": "10-intencion-de-voto",
+      "num": "02",
+      "title": "The Vote, Month by Month",
+      "desc": "A midterm lead lost in one spring, and a race inside the margin ever since.",
+      "status": "in-progress",
+      "date": "2026",
+      "section": "voto-nacional",
+      "category": ""
+    },
+    {
+      "slug": "10-presidencial-2027",
+      "num": "03",
+      "title": "The 2027 Race, Month by Month",
+      "desc": "A Milei–Kicillof runoff that went from a Milei lead to a near tie.",
+      "status": "in-progress",
+      "date": "2026",
+      "section": "presidencial-2027",
+      "category": ""
+    }
+  ],
   "facets": {},
   "sections": [
     {
+      "key": "milei",
+      "label": "Milei, Month by Month",
+      "full": "After the worst stretch of his term, opinion of Milei found a floor and held it, May to November 2026",
+      "carrera": "Imagen de Javier Milei · Aprobación de la gestión de Javier Milei",
+      "color": "#7a4fb5",
+      "color2": "#74acdf",
+      "page": "10-milei",
+      "cover": "images/10-milei-cover.webp",
+      "preview": {
+        "kind": "milei",
+        "data": "../data/argentina/milei.json"
+      },
+      "facts": [
+        {
+          "k": "Window",
+          "v": "May – Nov 2026"
+        },
+        {
+          "k": "Polls",
+          "v": "24"
+        },
+        {
+          "k": "Pollsters",
+          "v": "15"
+        }
+      ],
+      "es": {
+        "label": "Milei, mes a mes",
+        "full": "Tras el peor tramo de su mandato, la opinión sobre Milei encontró un suelo y lo sostuvo, de mayo a noviembre de 2026",
+        "facts": [
+          {
+            "k": "Periodo",
+            "v": "may – nov 2026"
+          },
+          {
+            "k": "Encuestas"
+          },
+          {
+            "k": "Consultoras"
+          }
+        ],
+        "coverAlt": "Ilustración: Javier Milei saludando, recortado sobre dos franjas celestes de la bandera argentina en un fondo de papel claro",
+        "coverCredit": "Ilustración: Alejandra Svriz · The Objective"
+      },
+      "coverAlt": "Illustration: Javier Milei waving, cut out over two blue bands of the Argentine flag on a pale paper ground",
+      "coverCredit": "Illustration: Alejandra Svriz · The Objective",
+      "coverCreditUrl": "https://theobjective.com/elsubjetivo/opinion/2023-11-23/sanchez-milei-comparaciones-odiosas/"
+    },
+    {
       "key": "voto-nacional",
-      "label": "National Vote by Political Space",
-      "full": "Who Argentines would vote for, by political space rather than by candidate",
+      "label": "The Vote, Month by Month",
+      "full": "A midterm lead lost in one spring, and a race inside the margin ever since, February to November 2026",
       "carrera": "Intención de voto nacional por espacio",
       "color": "#74acdf",
       "color2": "#f6b40e",
       "page": "10-intencion-de-voto",
-      "cover": "",
+      "cover": "images/10-intencion-de-voto-cover.webp",
       "facts": [
-        { "k": "Window", "v": "Feb – Nov 2026" },
-        { "k": "Polls", "v": "59" },
-        { "k": "Pollsters", "v": "18" }
+        {
+          "k": "Window",
+          "v": "Feb – Nov 2026"
+        },
+        {
+          "k": "Polls",
+          "v": "59"
+        },
+        {
+          "k": "Pollsters",
+          "v": "18"
+        }
       ],
       "es": {
-        "label": "Intención de voto nacional por espacio",
-        "full": "A quién votarían los argentinos, por espacio político y no por candidato",
-        "facts": [{ "k": "Periodo", "v": "feb – nov 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
-      }
-    },
-    {
-      "key": "imagen-milei",
-      "label": "Javier Milei's Image",
-      "full": "How Argentines see the President: positive, negative, regular",
-      "carrera": "Imagen de Javier Milei",
-      "color": "#7a4fb5",
-      "color2": "#74acdf",
-      "page": "10-imagen-de-milei",
-      "cover": "",
-      "facts": [
-        { "k": "Window", "v": "May – Nov 2026" },
-        { "k": "Polls", "v": "14" },
-        { "k": "Pollsters", "v": "11" }
-      ],
-      "es": {
-        "label": "Imagen de Javier Milei",
-        "full": "Cómo ven los argentinos al Presidente: positiva, negativa, regular",
-        "facts": [{ "k": "Periodo", "v": "may – nov 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
-      }
-    },
-    {
-      "key": "aprobacion-milei",
-      "label": "Approval of Milei's Government",
-      "full": "Not the man but the administration: whether its record is approved",
-      "carrera": "Aprobación de la gestión de Javier Milei",
-      "color": "#f6b40e",
-      "color2": "#7a4fb5",
-      "page": "10-aprobacion-de-milei",
-      "cover": "",
-      "facts": [
-        { "k": "Window", "v": "May – Oct 2026" },
-        { "k": "Polls", "v": "10" },
-        { "k": "Pollsters", "v": "7" }
-      ],
-      "es": {
-        "label": "Aprobación de la gestión de Javier Milei",
-        "full": "No el hombre sino el gobierno: si se aprueba su gestión",
-        "facts": [{ "k": "Periodo", "v": "may – oct 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
-      }
+        "label": "El voto, mes a mes",
+        "full": "Una ventaja de las legislativas perdida en una primavera, y una carrera dentro del margen desde entonces, de febrero a noviembre de 2026",
+        "facts": [
+          {
+            "k": "Periodo",
+            "v": "feb – nov 2026"
+          },
+          {
+            "k": "Encuestas"
+          },
+          {
+            "k": "Consultoras"
+          }
+        ],
+        "coverAlt": "Javier Milei saluda en un escenario, con una carpeta azul en la otra mano, junto a una pantalla con la bandera argentina y su Sol de Mayo",
+        "coverCredit": "Foto: Carlos Luján · Europa Press"
+      },
+      "preview": {
+        "kind": "voto",
+        "data": "../data/argentina/voto.json"
+      },
+      "coverAlt": "Javier Milei waving on stage, a blue folder in his other hand, beside a screen showing the Argentine flag and its Sun of May",
+      "coverCredit": "Photo: Carlos Luján · Europa Press",
+      "coverCreditUrl": "https://as.com/actualidad/politica/veda-electoral-en-las-elecciones-legislativas-2025-restricciones-que-se-puede-hacer-y-que-no-el-dia-de-antes-del-26-o-en-argentina-f202510-n/"
     },
     {
       "key": "presidencial-2027",
-      "label": "Presidential 2027",
-      "full": "The first head-to-head scenarios for the next presidential race",
-      "carrera": "Presidencial 2027",
+      "label": "The 2027 Race, Month by Month",
+      "full": "A Milei–Kicillof runoff that went from a Milei lead to a near tie, and a first round Milei leads but rarely wins outright",
+      "carrera": "Ballotage hipotético: Milei vs. Kicillof · Intención de voto a presidente por candidato · Presidencial 2027",
       "color": "#2f6fb0",
       "color2": "#f6b40e",
       "page": "10-presidencial-2027",
       "cover": "",
       "facts": [
-        { "k": "Window", "v": "Jul 2026" },
-        { "k": "Polls", "v": "4" },
-        { "k": "Scenarios", "v": "2" }
+        {
+          "k": "Window",
+          "v": "Feb – Oct 2026"
+        },
+        {
+          "k": "Polls",
+          "v": "63"
+        },
+        {
+          "k": "Pollsters",
+          "v": "16"
+        }
       ],
       "es": {
-        "label": "Presidencial 2027",
-        "full": "Los primeros escenarios mano a mano para la próxima presidencial",
-        "facts": [{ "k": "Periodo", "v": "jul 2026" }, { "k": "Encuestas" }, { "k": "Escenarios" }]
+        "label": "La carrera de 2027, mes a mes",
+        "full": "Un balotaje Milei–Kicillof que pasó de una ventaja de Milei a un casi empate, y una primera vuelta que Milei lidera pero rara vez gana sin balotaje",
+        "facts": [
+          {
+            "k": "Periodo",
+            "v": "feb – oct 2026"
+          },
+          {
+            "k": "Encuestas"
+          },
+          {
+            "k": "Consultoras"
+          }
+        ]
+      },
+      "preview": {
+        "kind": "r2027",
+        "data": "../data/argentina/r2027.json"
       }
     }
   ],
   "es": {
-    "title": "Leer la política argentina",
+    "title": "Leyendo la Política Argentina",
     "subtitle": "La política de un país, leída a través de sus encuestas, carrera a carrera",
     "country": "Argentina",
     "gateway": {

@@ -101,6 +101,16 @@
       img.loading = "lazy";
       img.decoding = "async";
       plate.appendChild(img);
+      // The portrait's provenance, in the plate's corner. An unresolved
+      // licence says so rather than hiding behind a credit line.
+      const c = artist.portraitCredit;
+      if (c) {
+        const cr = document.createElement("span");
+        cr.className = "plate-credit";
+        cr.textContent = (c.photographer ? "Photo: " + c.photographer : "Photographer unidentified") +
+          (c.licence && c.licence !== "UNRESOLVED" ? " · " + c.licence : " · licence unresolved");
+        plate.appendChild(cr);
+      }
     } else {
       const voidEl = document.createElement("div");
       voidEl.className = "plate-void";

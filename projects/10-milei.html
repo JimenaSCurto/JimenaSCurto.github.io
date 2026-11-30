@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Milei, mes a mes · Leyendo la Política Argentina">Milei, Month by Month · Reading Argentine Politics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="After the worst stretch of his term, opinion of Javier Milei found a floor and held it: May to November 2026, poll by poll, read in the order it happened and set against the news."
+        data-es-content="Tras el peor tramo de su mandato, la opinión sobre Javier Milei encontró un suelo y lo sostuvo: de mayo a noviembre de 2026, encuesta a encuesta, leído en el orden en que ocurrió y contrastado con las noticias.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
+
+  <!-- The first reading of Reading Argentine Politics, in World 2's
+       dashboard light. Nothing from the rest of the site is loaded. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/ar-milei.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="am-page">
+
+  <nav class="am-nav" aria-label="Site" data-es-aria="Sitio">
+    <a class="am-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="am-up" href="10-argentine-politics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-es="Leyendo la Política Argentina">Reading Argentine Politics</span></a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <!-- Everything inside #am is drawn by js/ar-milei.js from
+       data/argentina/milei.json, written by build/milei_snapshot.py in
+       the Reading Argentine Politics folder from its encuestas.sqlite. -->
+  <main id="am" class="am-wrap">
+
+    <header class="am-open">
+      <h1 class="am-title"><span>Milei,</span><span data-es="mes a mes">month by month</span></h1>
+      <p class="am-sub" data-es="Su imagen y la aprobación de su gobierno, de mayo a noviembre de 2026">His image and his government's approval, May to November 2026</p>
+      <p class="am-lede" id="am-lede"></p>
+      <ul class="am-key" id="am-key"></ul>
+      <div class="card am-strip" id="am-strip" aria-hidden="true"></div>
+    </header>
+
+    <!-- The spine. The chart stays put; the months scroll past it. -->
+    <section class="am-chrono" aria-labelledby="am-stage-h">
+      <div class="am-stage">
+        <div class="card am-stage-card">
+          <div class="am-stage-head">
+            <div>
+              <h2 id="am-stage-h"></h2>
+              <p class="am-scope" id="am-stage-scope"></p>
+            </div>
+            <div class="am-readout" id="am-readout"></div>
+          </div>
+          <div class="am-chart" id="am-chart"></div>
+        </div>
+      </div>
+      <div class="am-months" id="am-months"></div>
+    </section>
+
+    <!-- The record, read closely. -->
+    <header class="am-close-head">
+      <h2 id="am-close-h"></h2>
+      <p id="am-close-p"></p>
+    </header>
+
+    <section class="am-sec" id="published" aria-labelledby="published-h">
+      <div class="am-rail"><h3 id="published-h"></h3><p class="am-scope" id="published-scope"></p><div id="published-text"></div></div>
+      <div class="card am-fig" id="published-fig"></div>
+    </section>
+
+    <section class="am-sec" id="spread" aria-labelledby="spread-h">
+      <div class="am-rail"><h3 id="spread-h"></h3><p class="am-scope" id="spread-scope"></p><div id="spread-text"></div></div>
+      <div class="card am-fig" id="spread-fig"></div>
+    </section>
+
+    <section class="am-sec" id="gauge" aria-labelledby="gauge-h" hidden>
+      <div class="am-rail"><h3 id="gauge-h"></h3><p class="am-scope" id="gauge-scope"></p><div id="gauge-text"></div></div>
+      <div class="card am-fig" id="gauge-fig"></div>
+    </section>
+
+    <section class="am-sec" id="again" aria-labelledby="again-h">
+      <div class="am-rail"><h3 id="again-h"></h3><p class="am-scope" id="again-scope"></p><div id="again-text"></div></div>
+      <div class="card am-fig" id="again-fig"></div>
+    </section>
+
+    <section class="am-sec" id="man" aria-labelledby="man-h">
+      <div class="am-rail"><h3 id="man-h"></h3><p class="am-scope" id="man-scope"></p><div id="man-text"></div></div>
+      <div class="card am-fig" id="man-fig"></div>
+    </section>
+
+    <section class="am-sec" id="method" aria-labelledby="method-h">
+      <div class="am-rail">
+        <h3 id="method-h" data-es="Cómo se ha leído">How it was read</h3>
+      </div>
+      <div>
+        <div class="am-method" id="method-body"></div>
+        <div id="am-tables"></div>
+      </div>
+    </section>
+
+    <footer class="am-foot" id="am-foot"></footer>
+  </main>
+
+  <div class="am-tip" id="am-tip" role="tooltip"></div>
+
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/ar-milei.js"></script>
+</body>
+</html>

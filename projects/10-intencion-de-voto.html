@@ -2,54 +2,101 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title data-es="Intención de voto nacional por espacio · Leer la política argentina">National Vote by Political Space · Reading Argentine Politics</title>
+  <title data-es="El voto, mes a mes · Leyendo la Política Argentina">The Vote, Month by Month · Reading Argentine Politics</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Who Argentines would vote for, by political space rather than by candidate. A reading of Reading Argentine Politics, in build."
-        data-es-content="A quién votarían los argentinos, por espacio político y no por candidato. Una lectura de Leer la política argentina, en construcción.">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="description" content="National vote intention by political space in Argentina, February to November 2026: the lead La Libertad Avanza won at the midterms evaporated in spring and the race has been inside the margin ever since."
+        data-es-content="Intención de voto nacional por espacio en Argentina, de febrero a noviembre de 2026: la ventaja que La Libertad Avanza ganó en las legislativas se evaporó en primavera y desde entonces la carrera está dentro del margen.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
 
-  <!-- A reading of Reading Argentine Politics, laid out but not yet
-       written. It wears the hub's world until it gets a stylesheet of
-       its own. Nothing from the rest of the site is loaded. -->
+  <!-- The second reading of Reading Argentine Politics, in World 2's
+       dashboard light. It shares the first reading's stylesheet and
+       adds its own colours. Nothing from the rest of the site is loaded. -->
   <link rel="stylesheet" href="../css/archivo.css">
-  <link rel="stylesheet" href="../css/ar-reading.css">
+  <link rel="stylesheet" href="../css/ar-milei.css">
+  <link rel="stylesheet" href="../css/ar-voto.css">
   <link rel="stylesheet" href="../css/sp-lang.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
-<body class="ar" style="--c1:#74acdf;--c2:#f6b40e">
+<body class="am-page">
 
-  <nav class="ar-rail" aria-label="Site" data-es-aria="Sitio">
-    <a class="ar-home" href="../index.html">Jimena Sánchez Curto</a>
-    <div class="ar-rail-links">
-      <a class="ar-up" href="10-argentine-politics.html"><span data-es="Leer la política argentina">Reading Argentine Politics</span></a>
-      <div data-sp-lang></div>
-    </div>
+  <nav class="am-nav" aria-label="Site" data-es-aria="Sitio">
+    <a class="am-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="am-up" href="10-argentine-politics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-es="Leyendo la Política Argentina">Reading Argentine Politics</span></a>
+    <div data-sp-lang></div>
   </nav>
 
-  <!-- ▼▼▼ THE READING GOES HERE ▼▼▼
-       Source: Reading Argentine Politics/data/encuestas.sqlite,
-       carrera "Intención de voto nacional por espacio" (v_resultados). -->
-  <main class="ar-main">
-    <p class="ar-kicker"><i aria-hidden="true"></i><span data-es="Leer la política argentina · Lectura">Reading Argentine Politics · Reading</span></p>
-    <h1 class="ar-title" data-es="Intención de voto nacional por espacio">National Vote by Political Space</h1>
-    <p class="ar-sub" data-es="A quién votarían los argentinos, por espacio político y no por candidato">Who Argentines would vote for, by political space rather than by candidate</p>
+  <!-- Everything inside #am is drawn by js/ar-voto.js from
+       data/argentina/voto.json, written by build/voto_snapshot.py in
+       the Reading Argentine Politics folder from its encuestas.sqlite. -->
+  <main id="am" class="am-wrap">
 
-    <section class="ar-build" aria-label="In build" data-es-aria="En construcción">
-      <div>
-        <span class="ar-state" data-es="En construcción">In build</span>
-        <p data-es-html="Esta lectura está trazada pero aún no escrita. Se dibujará a partir de la carrera <i>Intención de voto nacional por espacio</i> tal como la registra <a href=&quot;https://encuestas-argentinas.com/encuestas/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;>encuestas-argentinas.com</a>.">This reading is laid out but not yet written. It will be drawn from the race <i>Intención de voto nacional por espacio</i> as <a href="https://encuestas-argentinas.com/encuestas/" target="_blank" rel="noopener noreferrer">encuestas-argentinas.com</a> records it.</p>
-        <p data-es="Datos al 26 de noviembre de 2026.">Data as of 26 November 2026.</p>
+    <header class="am-open">
+      <h1 class="am-title"><span data-es="El voto,">The vote,</span><span data-es="mes a mes">month by month</span></h1>
+      <p class="am-sub" data-es="Intención de voto nacional por espacio, de febrero a noviembre de 2026">National vote intention by political space, February to November 2026</p>
+      <p class="am-lede" id="am-lede"></p>
+      <ul class="am-key" id="am-key"></ul>
+      <div class="card am-strip" id="am-strip" aria-hidden="true"></div>
+    </header>
+
+    <section class="am-chrono" aria-labelledby="am-stage-h">
+      <div class="am-stage">
+        <div class="card am-stage-card">
+          <div class="am-stage-head">
+            <div>
+              <h2 id="am-stage-h"></h2>
+              <p class="am-scope" id="am-stage-scope"></p>
+            </div>
+            <div class="am-readout" id="am-readout"></div>
+          </div>
+          <div class="am-chart" id="am-chart"></div>
+          <div class="am-gapchart" id="am-gap"></div>
+        </div>
       </div>
-      <ul class="ar-facts">
-          <li><b data-es="feb – nov 2026">Feb – Nov 2026</b><i data-es="Periodo">Window</i></li>
-          <li><b>59</b><i data-es="Encuestas">Polls</i></li>
-          <li><b>18</b><i data-es="Consultoras">Pollsters</i></li>
-      </ul>
+      <div class="am-months" id="am-months"></div>
     </section>
+
+    <header class="am-close-head">
+      <h2 id="am-close-h"></h2>
+      <p id="am-close-p"></p>
+    </header>
+
+    <section class="am-sec" id="lean" aria-labelledby="lean-h">
+      <div class="am-rail"><h3 id="lean-h"></h3><p class="am-scope" id="lean-scope"></p><div id="lean-text"></div></div>
+      <div class="card am-fig" id="lean-fig"></div>
+    </section>
+
+    <section class="am-sec" id="again" aria-labelledby="again-h">
+      <div class="am-rail"><h3 id="again-h"></h3><p class="am-scope" id="again-scope"></p><div id="again-text"></div></div>
+      <div class="card am-fig" id="again-fig"></div>
+    </section>
+
+    <section class="am-sec" id="undecided" aria-labelledby="undecided-h">
+      <div class="am-rail"><h3 id="undecided-h"></h3><p class="am-scope" id="undecided-scope"></p><div id="undecided-text"></div></div>
+      <div class="card am-fig" id="undecided-fig"></div>
+    </section>
+
+    <section class="am-sec" id="field" aria-labelledby="field-h">
+      <div class="am-rail"><h3 id="field-h"></h3><p class="am-scope" id="field-scope"></p><div id="field-text"></div></div>
+      <div class="card am-fig" id="field-fig"></div>
+    </section>
+
+    <section class="am-sec" id="method" aria-labelledby="method-h">
+      <div class="am-rail">
+        <h3 id="method-h" data-es="Cómo se ha leído">How it was read</h3>
+      </div>
+      <div>
+        <div class="am-method" id="method-body"></div>
+        <div id="am-tables"></div>
+      </div>
+    </section>
+
+    <footer class="am-foot" id="am-foot"></footer>
   </main>
-  <!-- ▲▲▲ END OF THE READING ▲▲▲ -->
+
+  <div class="am-tip" id="am-tip" role="tooltip"></div>
 
   <script src="../js/sp-i18n.js"></script>
+  <script src="../js/ar-voto.js"></script>
 </body>
 </html>

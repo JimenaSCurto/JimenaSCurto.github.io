@@ -746,3 +746,21 @@ a { color: inherit; }
   .plate:hover { transform: none; }
   .shelf-strip { scroll-behavior: auto; }
 }
+
+
+/* The portrait's credit, in the plate's top corner (the name and the
+   years hold the foot). Wraps rather than truncating. */
+.plate-credit {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  padding: 3px 7px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.62);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.86);
+}

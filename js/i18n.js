@@ -47,7 +47,7 @@
     "work.title": "Trabajo",
     "work.loading": "Componiendo…",
     "work.group.highlighted": "Proyectos destacados",
-    "work.group.politics": "Leer la política",
+    "work.group.politics": "Leyendo la Política",
     "work.group.series": "Proyectos futuros",
     "work.group.standalone": "Otros proyectos",
     "work.filter.aria": "Filtrar proyectos",
