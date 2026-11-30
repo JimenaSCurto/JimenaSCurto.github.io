@@ -1,0 +1,182 @@
+/* ──────────────────────────────────────────────────────────────────
+   Reading Argentine Politics — a reading that is laid out, not yet
+   written.
+
+   The four readings of the Argentine hub exist as pages from day one
+   so the hub has somewhere to point. Until a reading is built, its
+   page wears the hub's own world (near-black, Archivo, the same rail)
+   and says plainly what it will be drawn from. When a reading is
+   written it gets its own stylesheet, the way each Spanish reading
+   has one, and stops loading this file.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ink: #0b0b0c;
+  --ink-2: #141416;
+  --paper: #f4f4f2;
+  --paper-2: #a4a4a8;
+  --paper-3: #8c8c93;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --r: 12px;
+  --gutter: clamp(20px, 4.4vw, 68px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+
+body.ar {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--paper); color: var(--ink); }
+body.ar a { color: inherit; text-decoration: none; }
+body.ar :focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 2px; }
+
+/* ─── The rail: home, back up to the hub, language ─────────────────── */
+
+.ar-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 21px var(--gutter);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.ar-home { color: var(--paper); }
+.ar-rail-links { display: flex; align-items: center; gap: 26px; }
+.ar-rail a { transition: color 0.3s var(--ease); }
+.ar-rail a:hover { color: var(--paper); }
+.ar-up::before { content: "← "; }
+
+.ar-rail .sp-lang { margin-left: 0; }
+.ar-rail .sp-lang button {
+  min-width: 28px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--paper-3);
+  opacity: 1;
+}
+.ar-rail .sp-lang button:hover,
+.ar-rail .sp-lang button.is-on { color: var(--paper); opacity: 1; }
+.ar-rail .sp-lang-sep { color: var(--paper-3); opacity: 0.6; }
+
+/* ─── The page ─────────────────────────────────────────────────────── */
+
+.ar-main { padding: clamp(14px, 2.4vw, 32px) var(--gutter) 96px; }
+
+.ar-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.ar-kicker i {
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c1, #74acdf) 50%, var(--c2, #f6b40e) 50%);
+}
+
+.ar-title {
+  margin: 0;
+  max-width: 14ch;
+  font-weight: 800;
+  font-size: clamp(44px, 8.6vw, 132px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+}
+
+.ar-sub {
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  max-width: 60ch;
+  font-size: clamp(14px, 1.5vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--paper-2);
+}
+
+/* What it will be drawn from: the hub card's facts, stood up. */
+.ar-build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px clamp(24px, 4vw, 64px);
+  align-items: end;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding: clamp(20px, 2.2vw, 30px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background:
+    radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--c2, #f6b40e) 10%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--c1, #74acdf) 14%, var(--ink-2)) 0%, var(--ink-2) 60%);
+}
+
+.ar-state {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.ar-build p { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.6; color: var(--paper-2); }
+.ar-build p + p { margin-top: 8px; }
+.ar-build code { font-size: 12.5px; color: var(--paper); }
+.ar-build a { border-bottom: 1px solid var(--line-2); transition: border-color 0.3s var(--ease); color: var(--paper); }
+.ar-build a:hover { border-color: var(--paper); }
+
+.ar-facts { display: flex; gap: 0 34px; margin: 0; padding: 0; list-style: none; }
+.ar-facts li { display: flex; flex-direction: column-reverse; gap: 3px; }
+.ar-facts b { font-weight: 600; font-size: 22px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ar-facts i {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+@media (max-width: 760px) {
+  .ar-build { grid-template-columns: minmax(0, 1fr); }
+  .ar-rail-links { gap: 18px; }
+}
+
+@media (max-width: 420px) {
+  .ar-rail { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .ar-facts { gap: 0 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-rail a, .ar-build a { transition: none; }
+}

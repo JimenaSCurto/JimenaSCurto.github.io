@@ -354,6 +354,9 @@ function highlightGuard(project) {
   if (project.series) {
     return "A publication inside a topic never appears on the home page, so it cannot be highlighted. Highlight its topic instead.";
   }
+  if (project.readingPolitics) {
+    return "This project is in Reading Politics, which has its own group on the home page. Untick Reading Politics first.";
+  }
   return null;
 }
 
@@ -473,6 +476,18 @@ function projectRow(p, index) {
           on: () => { renderLegend(); },
         }),
         h("span", { text: "show in Highlighted Projects" }))),
+
+    // One country's politics, read as a hub: its own group right under
+    // the highlighted one. It wins over Highlighted on the home page.
+    labelled("Reading Politics",
+      "one project per country · its own group under Highlighted",
+      h("label", { class: "inline" },
+        checkField(p, "readingPolitics", mark, {
+          guard: () => (p.series
+            ? "A publication inside a topic never appears on the home page, so it cannot join Reading Politics."
+            : null),
+        }),
+        h("span", { text: "show in Reading Politics" }))),
 
     labelled("Title", null, textField(p, "title", mark, { ph: "Project title" }), "span-3"),
     labelled("Page slug", "→ projects/<slug>.html", textField(p, "slug", mark, { ph: slug, mono: true })),

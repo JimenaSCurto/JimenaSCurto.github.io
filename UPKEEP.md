@@ -241,6 +241,24 @@ slots; a publication inside a topic cannot be highlighted at all, because it doe
 not appear on the home page in the first place. If `projects.json` is edited by
 hand past three, the site shows the first three and the admin says so on load.
 
+### Reading Politics
+
+Right under Highlighted Projects sits **Reading Politics**: one project per
+country, each a hub of readings with its own branding. Tick **Reading Politics**
+on a project row (`"readingPolitics": true`) to put it there. It wins over
+Highlighted, so a country never appears twice and never spends a highlight slot,
+and on the live site the group shows whatever the hubs' status.
+
+Today it holds **Reading Spanish Politics** and **Reading Argentine Politics**.
+Both hubs are drawn by the same `js/spanish-politics.js` and
+`css/spanish-politics.css`; a hub names its own manifest on its mount
+(`<main id="sp" data-manifest="../data/topics/<slug>.json">`) and its country
+in the manifest's `country` field. The Argentine readings are laid out but not
+written yet: their pages (`projects/10-*.html`) wear `css/ar-reading.css` until
+each gets a stylesheet of its own. Their data lives outside this repo, in
+`~/Desktop/Portfolio/Reading Argentine Politics/data/encuestas.sqlite`.
+The Argentine project is marked **Local** until it is ready to publish.
+
 ### The two project types
 
 The type difference, in full:

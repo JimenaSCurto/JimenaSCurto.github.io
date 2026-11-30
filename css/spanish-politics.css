@@ -713,3 +713,15 @@ html.sp-locked, html.sp-locked body { overflow: hidden; }
   .sp-card.is-live .sp-card-link:hover .sp-plate img { transform: none; }
   .sp-card.is-live .sp-card-link:hover .sp-open { transform: none; }
 }
+
+/* ─── A plate with no picture yet ────────────────────────────────── */
+
+/* The same hub draws every country on the Reading Politics shelf. A
+   reading with no cover yet gets its section's two colours, very low,
+   rather than a flat black hole: enough to tell the plates apart, too
+   little to pass for a picture. */
+.sp-plate-blank[style] {
+  background:
+    radial-gradient(75% 95% at 84% 12%, color-mix(in srgb, var(--c2) 20%, transparent), transparent 62%),
+    linear-gradient(135deg, color-mix(in srgb, var(--c1) 26%, var(--ink-2)) 0%, var(--ink-2) 68%);
+}

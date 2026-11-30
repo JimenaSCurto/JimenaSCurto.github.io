@@ -27,7 +27,7 @@
     "num": "02",
     "status": "in-progress",
     "type": "series",
-    "highlighted": true,
+    "highlighted": false,
     "series": "",
     "slug": "02-spanish-politics",
     "title": "Reading Spanish Politics",
@@ -38,7 +38,32 @@
     "img": "images/02-spanish-politics-cover.webp",
     "alt": "Pedro Sánchez, Alberto Núñez Feijóo and Santiago Abascal in a newsprint collage set against the Congreso and the Senado",
     "imgCredit": "The Objective, generated with AI",
-    "imgCreditUrl": "https://theobjective.com/elsubjetivo/opinion/2026-10-21/sanchez-dos-anos-articulo-daniel-capo/"
+    "imgCreditUrl": "https://theobjective.com/elsubjetivo/opinion/2026-10-21/sanchez-dos-anos-articulo-daniel-capo/",
+    "readingPolitics": true
+  },
+  {
+    "num": "10",
+    "status": "in-progress",
+    "type": "series",
+    "highlighted": false,
+    "series": "",
+    "slug": "10-argentine-politics",
+    "title": "Reading Argentine Politics",
+    "desc": "Argentina's politics read through its polls, race by race: the national vote by political space, Javier Milei's image and the approval of his government, and the first scenarios for 2027.",
+    "cat": "nlp-politics",
+    "catLabel": "NLP · Politics",
+    "tags": "Python · survey data · SQLite",
+    "img": "",
+    "alt": "",
+    "readingPolitics": true,
+    "local": true,
+    "localPaths": [
+      "projects/10-intencion-de-voto.html",
+      "projects/10-imagen-de-milei.html",
+      "projects/10-aprobacion-de-milei.html",
+      "projects/10-presidencial-2027.html",
+      "css/ar-reading.css"
+    ]
   },
   {
     "num": "01",

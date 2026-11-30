@@ -1,0 +1,114 @@
+{
+  "slug": "10-argentine-politics",
+  "title": "Reading Argentine Politics",
+  "subtitle": "A country's politics, read through its polls, one race at a time",
+  "country": "Argentina",
+  "accent": "#74acdf",
+  "gateway": {
+    "label": "The readings",
+    "note": "Each one is one race as encuestas-argentinas.com tracks it, with its own page and its own data. Open one.",
+    "unit": "reading",
+    "unitPlural": "readings"
+  },
+  "source": {
+    "name": "encuestas-argentinas.com (@_EncuestAR_)",
+    "url": "https://encuestas-argentinas.com/encuestas/",
+    "database": "Reading Argentine Politics/data/encuestas.sqlite",
+    "datosAl": "2026-11-26"
+  },
+  "credits": [],
+  "categories": [],
+  "publications": [],
+  "facets": {},
+  "sections": [
+    {
+      "key": "voto-nacional",
+      "label": "National Vote by Political Space",
+      "full": "Who Argentines would vote for, by political space rather than by candidate",
+      "carrera": "Intención de voto nacional por espacio",
+      "color": "#74acdf",
+      "color2": "#f6b40e",
+      "page": "10-intencion-de-voto",
+      "cover": "",
+      "facts": [
+        { "k": "Window", "v": "Feb – Nov 2026" },
+        { "k": "Polls", "v": "59" },
+        { "k": "Pollsters", "v": "18" }
+      ],
+      "es": {
+        "label": "Intención de voto nacional por espacio",
+        "full": "A quién votarían los argentinos, por espacio político y no por candidato",
+        "facts": [{ "k": "Periodo", "v": "feb – nov 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
+      }
+    },
+    {
+      "key": "imagen-milei",
+      "label": "Javier Milei's Image",
+      "full": "How Argentines see the President: positive, negative, regular",
+      "carrera": "Imagen de Javier Milei",
+      "color": "#7a4fb5",
+      "color2": "#74acdf",
+      "page": "10-imagen-de-milei",
+      "cover": "",
+      "facts": [
+        { "k": "Window", "v": "May – Nov 2026" },
+        { "k": "Polls", "v": "14" },
+        { "k": "Pollsters", "v": "11" }
+      ],
+      "es": {
+        "label": "Imagen de Javier Milei",
+        "full": "Cómo ven los argentinos al Presidente: positiva, negativa, regular",
+        "facts": [{ "k": "Periodo", "v": "may – nov 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
+      }
+    },
+    {
+      "key": "aprobacion-milei",
+      "label": "Approval of Milei's Government",
+      "full": "Not the man but the administration: whether its record is approved",
+      "carrera": "Aprobación de la gestión de Javier Milei",
+      "color": "#f6b40e",
+      "color2": "#7a4fb5",
+      "page": "10-aprobacion-de-milei",
+      "cover": "",
+      "facts": [
+        { "k": "Window", "v": "May – Oct 2026" },
+        { "k": "Polls", "v": "10" },
+        { "k": "Pollsters", "v": "7" }
+      ],
+      "es": {
+        "label": "Aprobación de la gestión de Javier Milei",
+        "full": "No el hombre sino el gobierno: si se aprueba su gestión",
+        "facts": [{ "k": "Periodo", "v": "may – oct 2026" }, { "k": "Encuestas" }, { "k": "Consultoras" }]
+      }
+    },
+    {
+      "key": "presidencial-2027",
+      "label": "Presidential 2027",
+      "full": "The first head-to-head scenarios for the next presidential race",
+      "carrera": "Presidencial 2027",
+      "color": "#2f6fb0",
+      "color2": "#f6b40e",
+      "page": "10-presidencial-2027",
+      "cover": "",
+      "facts": [
+        { "k": "Window", "v": "Jul 2026" },
+        { "k": "Polls", "v": "4" },
+        { "k": "Scenarios", "v": "2" }
+      ],
+      "es": {
+        "label": "Presidencial 2027",
+        "full": "Los primeros escenarios mano a mano para la próxima presidencial",
+        "facts": [{ "k": "Periodo", "v": "jul 2026" }, { "k": "Encuestas" }, { "k": "Escenarios" }]
+      }
+    }
+  ],
+  "es": {
+    "title": "Leer la política argentina",
+    "subtitle": "La política de un país, leída a través de sus encuestas, carrera a carrera",
+    "country": "Argentina",
+    "gateway": {
+      "label": "Las lecturas",
+      "note": "Cada una es una carrera tal como la sigue encuestas-argentinas.com, con su propia página y sus propios datos. Elige una."
+    }
+  }
+}

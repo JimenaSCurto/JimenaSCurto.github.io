@@ -20,6 +20,13 @@
        was edited by hand. A highlighted project is shown ONLY in that
        group — it is not repeated further down.
 
+   Reading Politics axis (projects.json → "readingPolitics"):
+     · a truthy "readingPolitics" puts the project in the READING
+       POLITICS group, right under the highlighted one: one project per
+       country, each a hub of readings with its own branding. It wins
+       over "highlighted", so a country is never on the page twice and
+       never spends a highlight slot.
+
    Local axis (projects.json → "local"):
      · a truthy "local" keeps the project off the published site while
        leaving it fully present here. The card shows, with a LOCAL ONLY
@@ -86,6 +93,7 @@ const filterRowEl = document.getElementById("filter-row");
 const gridEl = document.getElementById("project-grid");
 const seriesGridEl = document.getElementById("series-grid");
 const highlightGridEl = document.getElementById("highlight-grid");
+const politicsGridEl = document.getElementById("politics-grid");
 const countEl = document.getElementById("project-count");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -169,7 +177,13 @@ function statusOf(project) {
 // Tolerant of however the flag was written: the admin saves a real
 // boolean, but a hand-edited file may hold "true" or 1.
 function isHighlighted(project) {
-  return isTrue(project.highlighted);
+  return isTrue(project.highlighted) && !isReadingPolitics(project);
+}
+
+// One country's politics, read as a hub. See the "Reading Politics
+// axis" note at the top of this file.
+function isReadingPolitics(project) {
+  return isTrue(project.readingPolitics);
 }
 
 // Kept off the published site, kept here. See the "Local axis" note at
@@ -205,7 +219,8 @@ function renderGrid(animateIn = true) {
   // taken out of the two below it so the eye is never asked to read
   // the same card twice.
   const highlighted = filtered.filter(isHighlighted).slice(0, MAX_HIGHLIGHTED);
-  const rest = filtered.filter((p) => !highlighted.includes(p));
+  const politics = filtered.filter(isReadingPolitics);
+  const rest = filtered.filter((p) => !highlighted.includes(p) && !politics.includes(p));
   // Future Projects: ideas and work in progress. Other Projects: the
   // finished rest. Grouped by status, not type, so a topic that is
   // done and an article that is only planned each land where they belong.
@@ -220,6 +235,7 @@ function renderGrid(animateIn = true) {
     highlightGridEl.dataset.n = String(highlighted.length);
     fillGroup(highlightGridEl, highlighted, animateIn, false);
   }
+  if (politicsGridEl) fillGroup(politicsGridEl, politics, animateIn, false);
   fillGroup(seriesGridEl, series, animateIn, false);
   // The articles group carries the "nothing here" state for the whole
   // section, so it only claims to be empty when all three groups are.
@@ -452,7 +468,10 @@ async function init() {
     // site its cards are dropped before anything counts them, so the
     // group stays empty, hides its heading, and the page runs straight
     // from Highlighted Projects to Other Projects.
-    if (!IS_LOCAL) topLevel = topLevel.filter((p) => isHighlighted(p) || statusOf(p) === "completed");
+    // Reading Politics is a shelf of its own, published whatever the
+    // status of the hubs on it.
+    if (!IS_LOCAL) topLevel = topLevel.filter((p) =>
+      isHighlighted(p) || isReadingPolitics(p) || statusOf(p) === "completed");
   } catch (err) {
     console.error("Failed to load projects.json", err);
     allProjects = [];

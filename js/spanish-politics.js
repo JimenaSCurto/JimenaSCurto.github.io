@@ -21,9 +21,12 @@
 (function () {
   "use strict";
 
-  const MANIFEST = "../data/topics/02-spanish-politics.json";
   const mount = document.getElementById("sp");
   if (!mount) return;
+  // The same hub draws every country on the Reading Politics shelf. A
+  // page names its own manifest on the mount (data-manifest); without
+  // one it is the Spanish hub, as it always was.
+  const MANIFEST = mount.dataset.manifest || "../data/topics/02-spanish-politics.json";
 
   // The language engine is loaded first; without it the hub is English.
   const SPL = window.SPL || {
@@ -46,9 +49,10 @@
     .catch((err) => {
       console.error("spanish-politics:", err);
       mount.innerHTML = `
-        <h1 class="sp-title">${T("Reading Spanish Politics", "Leer la política española")}</h1>
+        <h1 class="sp-title">${esc(T(mount.dataset.title || "Reading Spanish Politics",
+          mount.dataset.titleEs || "Leer la política española"))}</h1>
         <p class="sp-fail">${T("This page could not load its manifest", "Esta página no ha podido cargar su manifiesto")}
-          (<code>data/topics/02-spanish-politics.json</code>).</p>`;
+          (<code>${esc(MANIFEST.replace(/^\.\.\//, ""))}</code>).</p>`;
     });
 
   // Same page, other language: redraw in place, with the panel left
@@ -89,7 +93,7 @@
         <h1 class="sp-title">${title(t.title)}</h1>
         <div class="sp-meta">
           <p class="sp-sub">${esc(t.subtitle || "")}</p>
-          <p class="sp-count">${n} ${n === 1 ? T("reading", "lectura") : T("readings", "lecturas")} · ${T("Spain", "España")}</p>
+          <p class="sp-count">${n} ${n === 1 ? T("reading", "lectura") : T("readings", "lecturas")} · ${esc(t.country || T("Spain", "España"))}</p>
         </div>
       </header>
 
@@ -323,7 +327,8 @@
             ${cover
               ? `<img src="../${esc(cover)}" alt="${esc(s.coverAlt || "")}"
                       loading="${i ? "lazy" : "eager"}" decoding="async">`
-              : `<span class="sp-plate-blank" role="img" aria-label="${T("Plate forthcoming", "Lámina en preparación")}"></span>`}
+              : `<span class="sp-plate-blank" role="img" aria-label="${T("Plate forthcoming", "Lámina en preparación")}"${
+                  s.color ? ` style="--c1:${esc(s.color)};--c2:${esc(s.color2 || s.color)}"` : ""}></span>`}
             <span class="sp-scrim"></span>
           </span>
 
