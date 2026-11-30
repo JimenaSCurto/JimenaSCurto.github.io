@@ -1,0 +1,1095 @@
+/* ──────────────────────────────────────────────────────────────────
+   Keeping up with the Surveys — one screen, no page scroll.
+
+   The other half of Reading Spanish Politics, in the other light. The
+   hub is near-black and spends everything on one name; this is a
+   working surface and spends everything on legibility: a pale ground,
+   white cards raised a hairline off it, a grey label over every figure,
+   and no colour at all except the parties' own.
+
+   Same face as the hub (Archivo), same radius, same label grammar.
+   That is what makes the two one project rather than two pages.
+
+   The no-scroll lock only applies where there is room for it. Below
+   1040 x 700 the same cards stack and the page scrolls, because a
+   dashboard nobody can reach is worse than one that scrolls.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ground: #eef0f3;
+  --card: #ffffff;
+  --card-2: #f7f8fa;
+  --edge: #e3e6eb;
+  --edge-2: #d3d8e0;
+  --ink: #15181d;
+  --ink-2: #434b58;
+  --muted: #626b7a;
+  --fig: #15181d;
+  --r: 12px;
+  --r-sm: 8px;
+  --lift: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --lift-2: 0 6px 16px -6px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gutter: clamp(14px, 1.9vw, 28px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--ground); -webkit-text-size-adjust: 100%; }
+
+body.dash-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection { background: var(--ink); color: var(--card); }
+
+body.dash-page a { color: inherit; text-decoration: none; }
+
+body.dash-page :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Scrollbars inside the cards are part of the design, not the OS. */
+.dash-table-wrap, .panel-body, .dash-rail { scrollbar-width: thin; scrollbar-color: var(--edge-2) transparent; }
+.dash-table-wrap::-webkit-scrollbar, .panel-body::-webkit-scrollbar, .dash-rail::-webkit-scrollbar { width: 9px; height: 9px; }
+.dash-table-wrap::-webkit-scrollbar-thumb, .panel-body::-webkit-scrollbar-thumb, .dash-rail::-webkit-scrollbar-thumb {
+  background: var(--edge-2); border-radius: 99px; border: 2px solid var(--card);
+}
+.dash-table-wrap::-webkit-scrollbar-track, .panel-body::-webkit-scrollbar-track, .dash-rail::-webkit-scrollbar-track { background: transparent; }
+
+/* The shared shape of every panel on the ground. */
+.card {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+}
+
+/* ─── The rail above everything ──────────────────────────────────── */
+
+.dash-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px var(--gutter) 9px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-home { color: var(--ink); }
+
+.dash-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.3s var(--ease);
+}
+
+.dash-icon { display: block; flex: 0 0 auto; }
+.dash-up .dash-icon { margin-right: 1px; }
+.dash-nav a:hover { color: var(--ink); }
+
+/* The EN / ES switch (css/sp-lang.css) closes the rail on the right,
+   after the way back up. Ink, so its quiet option still reads at 4.5:1. */
+.dash-up { margin-left: auto; }
+.dash-nav .sp-lang { margin: -8px -6px -8px 0; color: var(--ink); }
+
+/* ─── The frame ──────────────────────────────────────────────────── */
+
+.dash {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(220px, 1fr) auto;
+  gap: 10px;
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+/* Grid children are min-width:auto by default, so the widest thing on
+   the page (the poll table, ten columns of it) would stretch every
+   other panel and push the screen sideways. */
+.dash > * { min-width: 0; opacity: 0; }
+
+body.is-ready .dash > * { opacity: 1; transition: opacity 0.45s var(--ease); }
+body.is-ready .dash > *:nth-child(2) { transition-delay: 0.04s; }
+body.is-ready .dash > *:nth-child(3) { transition-delay: 0.08s; }
+body.is-ready .dash > *:nth-child(4) { transition-delay: 0.12s; }
+
+/* ─── Masthead ───────────────────────────────────────────────────── */
+
+.dash-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 2px 2px 8px;
+}
+
+.dash-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.dash-title h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+
+.dash-title p,
+.dash-meta {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-meta {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.dash-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--edge-2);
+  flex: 0 0 auto;
+}
+
+/* ─── The timeline ───────────────────────────────────────────────── */
+
+.dash-time {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+  padding: 11px 18px 7px;
+}
+
+.tl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+
+.tl-now { display: flex; align-items: baseline; gap: 11px; }
+
+.tl-now strong {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tl-now span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-rail {
+  position: relative;
+  height: 60px;
+  margin: 0 0 3px;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+/* Half a node's width at each end, so the first and last labels are
+   not cut off. Everything positioned by percentage lives in here,
+   which is what keeps the handle on its node. */
+.tl-inner { position: absolute; inset: 0 43px; }
+
+.tl-line,
+.tl-done {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--edge);
+}
+
+.tl-done {
+  right: auto;
+  background: var(--ink);
+  transition: width 0.4s var(--ease);
+}
+
+.tl-campaign {
+  position: absolute;
+  bottom: 19px;
+  height: 12px;
+  border-radius: 3px;
+  background: rgba(21, 24, 29, 0.07);
+  pointer-events: none;
+}
+
+.tl-campaign span {
+  position: absolute;
+  left: 7px;
+  bottom: 100%;
+  margin-bottom: 3px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tl-nodes { position: absolute; inset: 0; }
+
+.tl-node {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tl-node:disabled { cursor: default; }
+
+/* How many polls came out that week, drawn as the node itself. */
+.tl-bar {
+  position: relative;
+  width: 9px;
+  height: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 7px;
+}
+
+.tl-bar::after {
+  content: "";
+  width: 100%;
+  height: var(--h, 0%);
+  border-radius: 2px;
+  background: var(--edge-2);
+  transition: background-color 0.3s var(--ease);
+}
+
+.tl-bar i {
+  position: absolute;
+  bottom: calc(var(--h, 0%) + 4px);
+  font-style: normal;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.tl-node:hover .tl-bar i,
+.tl-node.is-on .tl-bar i { opacity: 1; }
+.tl-node:hover .tl-bar::after { background: var(--ink-2); }
+.tl-node.is-on .tl-bar::after { background: var(--ink); }
+
+.tl-tick {
+  width: 2px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--edge-2);
+  margin-bottom: 6px;
+}
+
+.tl-node.is-on .tl-tick { background: var(--ink); }
+
+.tl-when {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease);
+}
+
+.tl-node.is-on .tl-when { color: var(--ink); font-weight: 700; }
+.tl-node.is-empty { opacity: 0.45; }
+
+/* The last publishable day is one day, not a week: a different tick
+   so the eye does not read it as another week. */
+.tl-node.is-final .tl-tick {
+  height: 12px;
+  background: var(--ink);
+  margin-bottom: 0;
+}
+
+.tl-node.is-final .tl-when { color: var(--ink); }
+
+.tl-handle {
+  position: absolute;
+  bottom: 18px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  border: 3px solid var(--ink);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.25);
+  pointer-events: none;
+  transition: left 0.4s var(--ease);
+}
+
+.tl-slider { position: absolute; inset: 0; border-radius: var(--r-sm); }
+
+.tl-rule {
+  margin: 0;
+  text-align: right;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ─── The middle ─────────────────────────────────────────────────── */
+
+.dash-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  /* Without this the implicit row is auto, so it sizes to its content
+     and the two cards stop short of the space the screen gave them,
+     leaving the plot a third shorter than its card. */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.dash-figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+  padding: 11px 16px 9px;
+}
+
+.dash-figure figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+}
+
+.dash-legend i {
+  display: inline-block;
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--edge-2);
+  margin-left: 8px;
+}
+
+.dash-legend i.lg-ink { background: var(--ink); margin-left: 14px; }
+
+.dash-chart { flex: 1 1 0%; min-height: 120px; min-width: 0; overflow: hidden; }
+
+/* No pixel size on the element: the viewBox carries the geometry and the
+   box carries the size, so the plot can never sit in a card larger than
+   itself. Strokes and text are kept at their drawn size by vector-effect
+   and by the redraw that follows any real size change. */
+.dash-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s var(--ease);
+}
+
+.dash-chart svg text { vector-effect: non-scaling-stroke; }
+
+.ch-grid { stroke: var(--edge); stroke-width: 1; }
+
+.ch-ylab {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  text-anchor: end;
+}
+
+/* The plot lives in its own card, so it names its own weeks rather
+   than borrowing the rail's above it. */
+.ch-xlab {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+
+.ch-xlab.is-on { fill: var(--ink); font-weight: 700; }
+
+/* The week's lowest and highest house. A wide ribbon is houses
+   disagreeing, not chance. */
+.ch-band { fill: rgba(21, 24, 29, 0.06); stroke: none; }
+
+/* Everything that already happened is grey. Only the move into the
+   selected week carries the party's colour. */
+.ch-line {
+  fill: none;
+  stroke: rgba(21, 24, 29, 0.26);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ch-line.is-now { stroke: var(--c); stroke-width: 2.6; }
+.ch-dot { fill: var(--c); }
+
+/* Where a track changes hands (Sumar to Frente Amplio). */
+.ch-hand {
+  fill: var(--card);
+  stroke: var(--ink-2);
+  stroke-width: 1.3;
+  stroke-dasharray: 2 2;
+}
+
+.ch-name {
+  fill: var(--c);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.ch-val {
+  fill: var(--muted);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Hovering one party takes the other five back, so a line can be
+   read out of a crowded chart. The hit area is a fat invisible
+   stroke over each line, because a 2px line is not a pointer target. */
+.ch-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.ch-series { transition: opacity 0.22s var(--ease); }
+.dash-chart svg.is-focusing .ch-series { opacity: 0.16; }
+.dash-chart svg.is-focusing .ch-series.is-focus { opacity: 1; }
+.dash-chart svg.is-focusing .ch-series.is-focus .ch-line { stroke: var(--c); opacity: 0.55; }
+.dash-chart svg.is-focusing .ch-series.is-focus .ch-line.is-now { opacity: 1; }
+.dash-chart svg.is-focusing .ch-series.is-focus .ch-band { fill: var(--c); opacity: 0.12; }
+
+/* ─── The party cards ────────────────────────────────────────────── */
+
+.dash-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  gap: 8px;
+}
+
+.dash-rail {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* One card per force, on the ground, never nested. */
+.rail-row {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 12px 7px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--lift);
+  cursor: default;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.rail-row:hover,
+.rail-row.is-focus { border-color: var(--edge-2); box-shadow: var(--lift-2); }
+
+/* While one track is in hand, the other cards step back with it. */
+.dash-rail:has(.rail-row.is-focus) .rail-row:not(.is-focus) { opacity: 0.45; }
+.rail-row { transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.22s var(--ease); }
+.rail-row.is-quiet { opacity: 0.6; }
+
+.rail-head { display: flex; align-items: baseline; gap: 8px; }
+
+.rail-name {
+  flex: 1 1 auto;
+  position: relative;
+  padding-left: 14px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.rail-name::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+/* The figure. Grey label above, number below, which is the whole
+   KPI grammar this screen is built on. */
+.rail-val {
+  flex: 0 0 auto;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.rail-val i {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+.rail-move {
+  flex: 0 0 auto;
+  min-width: 36px;
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: help;
+}
+
+.rail-move.is-up, .rail-move.is-down { color: var(--fig); font-weight: 700; }
+.rail-move.is-flat, .rail-move.is-plain { color: var(--muted); }
+
+.rail-none { margin: 0; font-size: 10px; color: var(--muted); }
+
+/* The two uncertainties, which are different things: a solid inner
+   band for sampling error, open outer ticks for how far apart the
+   houses are, and a hairline where the 2023 result stands. */
+.rail-gauge { padding: 1px 0 0; }
+
+.g-track { position: relative; height: 10px; }
+
+.g-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4.5px;
+  height: 1px;
+  background: var(--edge);
+}
+
+.g-spread {
+  position: absolute;
+  top: 0;
+  height: 10px;
+  border-left: 1.5px solid var(--c);
+  border-right: 1.5px solid var(--c);
+  opacity: 0.5;
+}
+
+.g-moe {
+  position: absolute;
+  top: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0.28;
+}
+
+.g-ref { position: absolute; top: 0; width: 1px; height: 10px; background: var(--ink); opacity: 0.4; }
+
+.g-ref::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 5px;
+  height: 3px;
+  background: var(--ink);
+  opacity: 0.6;
+}
+
+.g-point {
+  position: absolute;
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--card);
+}
+
+/* What chance alone could do, how far the houses are from each other,
+   how many of them there were, and where this stood in 2023. */
+.rail-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rail-foot span { cursor: help; }
+.rail-foot .is-up, .rail-foot .is-down { color: var(--fig); font-weight: 600; }
+.rail-foot .is-na { border-bottom: 1px dotted var(--edge-2); }
+
+.dash-all {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--card);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.dash-all:hover { background: #000; transform: translateY(-1px); }
+.dash-all .dash-arrow { display: flex; transition: transform 0.3s var(--ease); }
+.dash-all:hover .dash-arrow { transform: translateX(4px); }
+
+/* ─── The week's polls ───────────────────────────────────────────── */
+
+.dash-bottom {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  max-height: 21vh;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+  padding: 12px 16px 14px;
+}
+
+.dash-bottom-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex: 0 0 auto;
+  padding-bottom: 9px;
+}
+
+.dash-bottom-head h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.dash-rule-line { flex: 0 0 36px; height: 1px; background: var(--edge-2); }
+
+.dash-bottom-head > span:not(.dash-rule-line) {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dash-bottom-head p {
+  margin: 0 0 0 auto;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: right;
+}
+
+.dash-bottom-head a { border-bottom: 1px solid var(--edge-2); color: var(--ink-2); }
+.dash-bottom-head a:hover { border-color: var(--ink); color: var(--ink); }
+
+/* The one thing on this screen that scrolls, and only inside itself. */
+.dash-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+}
+
+.dash-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+
+.dash-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card-2);
+  padding: 8px 11px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--edge);
+  white-space: nowrap;
+}
+
+.dash-table th.t-num { text-align: right; }
+.dash-table th[style*="--c"] { color: var(--c); }
+
+.dash-table td {
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--edge);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.dash-table tbody tr:last-child td { border-bottom: 0; }
+.dash-table tbody tr:hover td { background: var(--card-2); }
+
+.dash-table .t-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.dash-table .t-num.is-none { color: var(--edge-2); }
+.dash-table .t-house b { font-weight: 600; color: var(--ink); }
+.dash-table .t-house i { font-style: normal; color: var(--muted); margin-left: 7px; }
+
+.t-tag {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--edge);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: help;
+}
+
+.t-empty { padding: 26px 11px; text-align: center; color: var(--muted); }
+
+/* ─── The side panel ─────────────────────────────────────────────── */
+
+.dash-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(21, 24, 29, 0.3);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+body.panel-open .dash-scrim { opacity: 1; }
+
+.dash-panel {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 111;
+  width: min(440px, calc(100vw - 20px));
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.3);
+  transform: translateX(calc(100% + 16px));
+  transition: transform 0.4s var(--ease);
+  overflow: hidden;
+}
+
+.dash-panel.is-open { transform: translateX(0); }
+
+.panel-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.panel-head p {
+  margin: 6px 0 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.panel-close:hover { background: var(--card-2); border-color: var(--edge-2); }
+
+.panel-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 16px 20px 24px; }
+
+.panel-note { margin: 0 0 16px; font-size: 10.5px; line-height: 1.7; color: var(--muted); }
+
+.panel-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+
+.panel-table th {
+  padding: 7px 8px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 8.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--edge-2);
+}
+
+.panel-table th.t-num { text-align: right; }
+.panel-table td { padding: 8px; border-bottom: 1px solid var(--edge); color: var(--ink-2); }
+.panel-table .t-num { text-align: right; font-variant-numeric: tabular-nums; }
+.panel-table .is-tracked td { background: var(--card-2); }
+.panel-table .is-tracked b { color: var(--ink); font-weight: 700; }
+.panel-table .is-up, .panel-table .is-down { color: var(--fig); font-weight: 600; }
+.panel-table .is-na { color: var(--muted); cursor: help; }
+
+.panel-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 9px;
+  background: var(--c);
+}
+
+/* ─── While the timeline moves ───────────────────────────────────── */
+
+body.is-moving .dash-chart svg,
+body.is-moving .dash-rail,
+body.is-moving .dash-table-wrap { opacity: 0.55; }
+
+.dash-rail, .dash-table-wrap { transition: opacity 0.3s var(--ease); }
+
+/* ─── Failure ────────────────────────────────────────────────────── */
+
+.dash-fail {
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  max-width: 60ch;
+  margin: 0 auto;
+  padding: 60px 0;
+  opacity: 1 !important;
+}
+
+.dash-fail h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.dash-fail p { margin: 0; font-size: 13px; line-height: 1.7; }
+.dash-fail code { background: var(--card); border: 1px solid var(--edge); border-radius: 4px; padding: 1px 5px; }
+.dash-fail-why { color: var(--ink); font-weight: 600; }
+
+/* ─── The no-scroll lock, where there is room for it ─────────────── */
+
+@media (min-width: 1040px) and (min-height: 700px) {
+  html, body.dash-page { height: 100%; overflow: hidden; }
+}
+
+@media (max-width: 1240px) {
+  .dash-mid { grid-template-columns: minmax(0, 1fr) 276px; }
+  .rail-val { font-size: 21px; }
+}
+
+@media (max-width: 1039px), (max-height: 699px) {
+  .dash { grid-template-rows: none; }
+  .dash-mid { grid-template-columns: 1fr; }
+  .dash-rail { overflow: visible; }
+  .rail-row { padding: 12px 14px; }
+  .dash-chart { min-height: 300px; }
+  .dash-bottom { max-height: none; }
+  .dash-table-wrap { max-height: 60vh; }
+}
+
+@media (max-width: 760px) {
+  .dash-nav { font-size: 11px; gap: 12px; flex-wrap: wrap; row-gap: 2px; }
+  /* Three things will not share one narrow line: the name and the
+     switch keep the first, the way back up takes the second. */
+  .dash-home { order: 0; }
+  .dash-nav .sp-lang { order: 1; margin-left: auto; }
+  .dash-up { order: 2; flex: 1 0 100%; margin-left: 0; }
+  /* The count and the countdown may need two lines (the Spanish does),
+     so they wrap, and the dot that only separates them on one line goes. */
+  .dash-meta { flex: 1 1 100%; flex-wrap: wrap; gap: 4px 14px; }
+  .dash-meta .dash-dot { display: none; }
+  .dash-title h1 { white-space: normal; }
+  .tl-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .tl-rail { height: 84px; }
+  .tl-inner { inset: 0 22px; }
+  .tl-node { width: 40px; }
+  /* The band stays; its caption would sit under the poll-count bars,
+     and the campaign dates are in the masthead above anyway. */
+  .tl-campaign span { display: none; }
+
+  .tl-when { display: none; }
+  .tl-node:first-child .tl-when,
+  .tl-node:last-child .tl-when,
+  .tl-node.is-on .tl-when { display: block; font-size: 8px; }
+  .tl-node.is-on + .tl-node:last-child .tl-when { display: none; }
+  .tl-node:first-child .tl-when { transform: translateX(26%); }
+  .tl-node:last-child .tl-when { transform: translateX(-26%); }
+  .tl-rule { text-align: left; white-space: normal; line-height: 1.6; }
+  .dash-figure figcaption { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .dash-panel { top: 8px; right: 8px; bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash > *, .tl-done, .tl-handle, .dash-panel, .dash-scrim,
+  .dash-all, .dash-all .dash-arrow, .dash-chart svg, .dash-rail,
+  .dash-table-wrap, .ch-series, .rail-row { transition: none; }
+  body.is-moving .dash-chart svg,
+  body.is-moving .dash-rail,
+  body.is-moving .dash-table-wrap { opacity: 1; }
+  .dash-all:hover { transform: none; }
+}

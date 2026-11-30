@@ -1,136 +1,427 @@
 {
   "slug": "04-prado",
   "title": "A Computational Analysis of el Museo del Prado",
-  "subtitle": "Eight centuries of painting, read as a corpus",
+  "subtitle": "Eight centuries of painting, read by machine and by eye",
   "accent": "#a8562f",
-  "question": "If a collection is a corpus, what does it say when you read it whole?",
+  "layout": "roads",
+  "question": "There is no single right way through a collection. So which way in do you want?",
   "scope": [
-    "The Prado holds some eight thousand paintings and shows around a thousand. Everything written about it is written one canvas at a time — a catalogue entry, a monograph, a wall label. Nobody reads the collection as a body of text.",
-    "This topic does. Every work carries structured metadata (painter, date, school, genre) and unstructured metadata (its title, its catalogue description, the iconography it is indexed under), and every work is also an image with a measurable palette. Together that is enough to ask questions no single canvas can answer.",
-    "There is no single right way through a collection, so there is no single route through this topic. Five lenses cut the same corpus five ways; a publication can sit in more than one at once."
+    "The Prado holds some eight thousand paintings and shows around a thousand. Everything written about it is written one canvas at a time (a catalogue entry, a monograph, a wall label). Nobody reads the collection as a body.",
+    "This one does, and it does it by looking. The backbone is computer vision: the canvases themselves are the data (composition, palette, gesture, the arrangement of bodies in a frame), measured rather than described. Catalogue text and iconographic indexing come in alongside as a second signal, and the NLP side of the work is the direction it grows in next.",
+    "Seven roads leave from the same place and arrive at the same eight centuries. Which one you take changes what you see, which is the argument the topic is making as much as it is the navigation."
   ],
   "method": [
-    { "name": "Catalogue ingestion", "note": "Painter, date, school, genre and iconographic indexing, normalised into one table." },
-    { "name": "Description NLP", "note": "Entity and theme extraction over catalogue text — what a painting is said to be about." },
-    { "name": "Palette extraction", "note": "Per-canvas colour clustering in perceptual space, so palettes can be compared rather than described." },
-    { "name": "Diachronic comparison", "note": "Everything above, sliced by date, to see what changes and what refuses to." }
+    {
+      "name": "Vision over the canvases",
+      "note": "The plates are the corpus: composition, figure arrangement, gesture and gaze, measured per painting rather than read off a label."
+    },
+    {
+      "name": "Palette extraction",
+      "note": "Per-canvas colour clustering in perceptual space, so palettes can be compared rather than adjectivally described."
+    },
+    {
+      "name": "Catalogue ingestion",
+      "note": "Painter, date, school, genre and iconographic indexing, normalised into one table alongside the measurements."
+    },
+    {
+      "name": "Description NLP",
+      "note": "Entity and theme extraction over catalogue text: what a painting is *said* to be about, against what it can be *seen* to be about. The growth edge of the project."
+    },
+    {
+      "name": "Diachronic comparison",
+      "note": "Everything above, sliced by date, to see what changes and what refuses to."
+    }
   ],
   "corpus": [
-    { "k": "Institution", "v": "Museo Nacional del Prado" },
-    { "k": "Span", "v": "12th–19th c." },
-    { "k": "Unit", "v": "One canvas" },
-    { "k": "Status", "v": "Idea" }
+    {
+      "k": "Institution",
+      "v": "Museo Nacional del Prado"
+    },
+    {
+      "k": "Span",
+      "v": "12th–19th c."
+    },
+    {
+      "k": "Unit",
+      "v": "One canvas"
+    },
+    {
+      "k": "Backbone",
+      "v": "Computer vision"
+    },
+    {
+      "k": "Status",
+      "v": "Skeleton"
+    }
   ],
-  "lenses": [
+  "gateway": {
+    "label": "Seven ways through",
+    "note": "The same collection, entered seven ways. Each road is a different question about what a painting is.",
+    "unit": "road",
+    "unitPlural": "roads",
+    "emptyHint": "This road is laid out but nothing has been published along it yet."
+  },
+  "categories": [],
+  "sections": [
     {
       "key": "era",
       "label": "By era",
-      "kind": "facet",
-      "facet": "era",
-      "blurb": "The collection cut chronologically. The most conventional route, and the one that makes the others legible.",
-      "empty": "No period has a published study yet."
+      "full": "Chronology",
+      "color": "#8a6d3b",
+      "note": "12th–19th century",
+      "blurb": "The most conventional route, and the one that makes the other six legible. Take it first if you want the collection to behave.",
+      "categories": [
+        {
+          "key": "gothic",
+          "label": "Gothic & Early Flemish",
+          "note": "",
+          "blurb": "12th–15th century."
+        },
+        {
+          "key": "renaissance",
+          "label": "Renaissance",
+          "note": "",
+          "blurb": "15th–16th century."
+        },
+        {
+          "key": "golden-age",
+          "label": "Spanish Golden Age",
+          "note": "",
+          "blurb": "The 17th century, and the reason the collection exists in the shape it does."
+        },
+        {
+          "key": "baroque-late",
+          "label": "Late Baroque",
+          "note": "",
+          "blurb": "17th–18th century."
+        },
+        {
+          "key": "enlightenment",
+          "label": "Enlightenment & Goya",
+          "note": "",
+          "blurb": "18th–19th century."
+        },
+        {
+          "key": "nineteenth",
+          "label": "Nineteenth century",
+          "note": "",
+          "blurb": "The last room, and the one that looks most like us."
+        }
+      ]
     },
     {
       "key": "painter",
       "label": "By painter",
-      "kind": "facet",
-      "facet": "painter",
-      "blurb": "A single hand across a career — the closest this topic gets to a monograph, and the only lens where the unit is a person.",
-      "empty": "No painter has a published study yet."
+      "full": "The hand",
+      "color": "#7d3f2c",
+      "note": "One career at a time",
+      "blurb": "The closest this topic gets to a monograph, and the only road where the unit is a person rather than a property of the paint.",
+      "categories": [
+        {
+          "key": "velazquez",
+          "label": "Velázquez",
+          "note": "",
+          "blurb": "1599–1660."
+        },
+        {
+          "key": "goya",
+          "label": "Goya",
+          "note": "",
+          "blurb": "1746–1828."
+        },
+        {
+          "key": "el-greco",
+          "label": "El Greco",
+          "note": "",
+          "blurb": "1541–1614."
+        },
+        {
+          "key": "murillo",
+          "label": "Murillo",
+          "note": "",
+          "blurb": "1617–1682."
+        },
+        {
+          "key": "ribera",
+          "label": "Ribera",
+          "note": "",
+          "blurb": "1591–1652."
+        },
+        {
+          "key": "zurbaran",
+          "label": "Zurbarán",
+          "note": "",
+          "blurb": "1598–1664."
+        },
+        {
+          "key": "titian",
+          "label": "Titian",
+          "note": "",
+          "blurb": "c.1488–1576."
+        },
+        {
+          "key": "rubens",
+          "label": "Rubens",
+          "note": "",
+          "blurb": "1577–1640."
+        },
+        {
+          "key": "bosch",
+          "label": "Bosch",
+          "note": "",
+          "blurb": "c.1450–1516."
+        },
+        {
+          "key": "sorolla",
+          "label": "Sorolla",
+          "note": "",
+          "blurb": "1863–1923."
+        }
+      ]
     },
     {
       "key": "genre",
       "label": "By genre",
-      "kind": "facet",
-      "facet": "genre",
-      "blurb": "The academic hierarchy the collection was built under: history above portrait above landscape above still life. Worth testing rather than assuming.",
-      "empty": "No genre has a published study yet."
+      "full": "The hierarchy",
+      "color": "#6b5b3e",
+      "note": "History above still life",
+      "blurb": "The academic ladder the collection was assembled under: history above portrait above landscape above still life. Worth testing rather than assuming.",
+      "categories": [
+        {
+          "key": "history",
+          "label": "History painting",
+          "note": "",
+          "blurb": "The top of the ladder, by the rules of the academy."
+        },
+        {
+          "key": "religious",
+          "label": "Religious",
+          "note": "",
+          "blurb": "The largest single body of work in the building."
+        },
+        {
+          "key": "mythological",
+          "label": "Mythological",
+          "note": "",
+          "blurb": "Antiquity as licence."
+        },
+        {
+          "key": "portrait",
+          "label": "Portrait",
+          "note": "",
+          "blurb": "A face commissioned for a reason."
+        },
+        {
+          "key": "landscape",
+          "label": "Landscape",
+          "note": "",
+          "blurb": "Where the figure stops being the subject."
+        },
+        {
+          "key": "still-life",
+          "label": "Still life · bodegón",
+          "note": "",
+          "blurb": "The bottom of the ladder, and the most technically merciless."
+        }
+      ]
     },
     {
       "key": "subject",
       "label": "By subject",
-      "kind": "facet",
-      "facet": "subject",
-      "blurb": "What is actually depicted, taken from the catalogue's own iconographic indexing rather than from the title.",
-      "empty": "No subject has a published study yet."
+      "full": "What is depicted",
+      "color": "#9a7b4f",
+      "note": "From the iconographic index",
+      "blurb": "Not what a painting is called, but what is actually in it (taken from the catalogue's own indexing rather than from the title).",
+      "categories": [
+        {
+          "key": "court",
+          "label": "The court",
+          "note": "",
+          "blurb": "Power, painted by the people it paid."
+        },
+        {
+          "key": "war",
+          "label": "War & surrender",
+          "note": "",
+          "blurb": "Including the most famous act of clemency in Spanish painting."
+        },
+        {
+          "key": "death",
+          "label": "Death & mourning",
+          "note": "",
+          "blurb": "Vigil, martyrdom, and the dead as a compositional problem."
+        },
+        {
+          "key": "labour",
+          "label": "Labour",
+          "note": "",
+          "blurb": "Work, when it is allowed into the frame."
+        },
+        {
+          "key": "women",
+          "label": "Women depicted",
+          "note": "",
+          "blurb": "Depicted by whom, for whom, and looking where."
+        },
+        {
+          "key": "devotion",
+          "label": "Devotion",
+          "note": "",
+          "blurb": "The act of praying, as distinct from the thing prayed to."
+        },
+        {
+          "key": "childhood",
+          "label": "Childhood",
+          "note": "",
+          "blurb": "Infantas, infant Christs, and children painted as small adults."
+        },
+        {
+          "key": "the-crowd",
+          "label": "The crowd",
+          "note": "",
+          "blurb": "When the subject is a number of people rather than a person."
+        }
+      ]
     },
     {
       "key": "colour",
       "label": "By colour",
-      "kind": "facet",
-      "facet": "colour",
-      "blurb": "Palette clusters measured off the canvases themselves. The one lens the catalogue cannot give you.",
-      "empty": "No palette cluster has a published study yet."
+      "full": "The palette",
+      "color": "#c08a2e",
+      "note": "Measured off the canvas",
+      "blurb": "Palette clusters taken from the paintings themselves. The one road the catalogue cannot give you, and the clearest case for reading a collection by machine.",
+      "categories": [
+        {
+          "key": "earth",
+          "label": "Earth & bitumen",
+          "note": "",
+          "blurb": "The ground almost everything else is built on."
+        },
+        {
+          "key": "crimson",
+          "label": "Crimson lake",
+          "note": "",
+          "blurb": "Expensive, fugitive, and used where it would be noticed."
+        },
+        {
+          "key": "gold",
+          "label": "Gold & ochre",
+          "note": "",
+          "blurb": "Warmth as a claim about status."
+        },
+        {
+          "key": "ultramarine",
+          "label": "Ultramarine",
+          "note": "",
+          "blurb": "Priced by weight against silver, and spent accordingly."
+        },
+        {
+          "key": "black",
+          "label": "Spanish black",
+          "note": "",
+          "blurb": "A court that dressed in it, and a school that learned to paint it."
+        },
+        {
+          "key": "flesh",
+          "label": "Flesh tones",
+          "note": "",
+          "blurb": "The hardest mixture in the building."
+        },
+        {
+          "key": "verdigris",
+          "label": "Verdigris",
+          "note": "",
+          "blurb": "Green that eats the canvas it sits on."
+        }
+      ]
+    },
+    {
+      "key": "topic",
+      "label": "By topic",
+      "full": "The collection as an institution",
+      "color": "#5d6b73",
+      "note": "Patronage, market, canon",
+      "blurb": "Questions about the collection rather than about the paintings: who paid, what survived, what was hung where, and who decided.",
+      "categories": [
+        {
+          "key": "patronage",
+          "label": "Patronage",
+          "note": "",
+          "blurb": "Who commissioned, and what the commission asked for."
+        },
+        {
+          "key": "market",
+          "label": "The market",
+          "note": "",
+          "blurb": "Prices, dealers, and paintings as moveable wealth."
+        },
+        {
+          "key": "provenance",
+          "label": "Provenance & restoration",
+          "note": "",
+          "blurb": "What a canvas has been through since it was wet."
+        },
+        {
+          "key": "canon",
+          "label": "The canon",
+          "note": "",
+          "blurb": "What gets hung, what gets stored, and how that has changed."
+        },
+        {
+          "key": "attribution",
+          "label": "Attribution",
+          "note": "",
+          "blurb": "Where the label says 'workshop of', and what the pixels say."
+        }
+      ]
+    },
+    {
+      "key": "symbology",
+      "label": "By symbology",
+      "full": "What a thing stands for",
+      "color": "#8c1c2b",
+      "note": "Attributes and their grammar",
+      "blurb": "Iconography read as a language rather than a glossary: which attributes travel together, which ones shift meaning, and which are doing work the title never admits to.",
+      "categories": [
+        {
+          "key": "attributes",
+          "label": "Attributes & saints",
+          "note": "",
+          "blurb": "The keys, the wheel, the gridiron: identification as visual shorthand."
+        },
+        {
+          "key": "vanitas",
+          "label": "Vanitas",
+          "note": "",
+          "blurb": "Skull, candle, fruit going over. Death, itemised."
+        },
+        {
+          "key": "gesture",
+          "label": "Gesture",
+          "note": "",
+          "blurb": "The hand as the most codified thing in the frame."
+        },
+        {
+          "key": "heraldry",
+          "label": "Heraldry & status",
+          "note": "",
+          "blurb": "Cloth, armour, dogs, and the arithmetic of rank."
+        },
+        {
+          "key": "animals",
+          "label": "Animals",
+          "note": "",
+          "blurb": "Loyalty, lust, sacrifice: rarely just an animal."
+        },
+        {
+          "key": "flora",
+          "label": "Flowers & fruit",
+          "note": "",
+          "blurb": "Botanically precise and almost never innocent."
+        }
+      ]
     }
   ],
-  "facets": {
-    "era": {
-      "label": "Period",
-      "order": ["gothic", "renaissance", "golden-age", "baroque-late", "enlightenment", "nineteenth"],
-      "values": {
-        "gothic":        { "label": "Gothic & Early Flemish", "full": "12th–15th century", "color": "#6b5b3e" },
-        "renaissance":   { "label": "Renaissance",            "full": "15th–16th century", "color": "#8a6d3b" },
-        "golden-age":    { "label": "Spanish Golden Age",     "full": "17th century",      "color": "#a8562f" },
-        "baroque-late":  { "label": "Late Baroque",           "full": "17th–18th century", "color": "#7d3f2c" },
-        "enlightenment": { "label": "Enlightenment & Goya",   "full": "18th–19th century", "color": "#9a7b4f" },
-        "nineteenth":    { "label": "Nineteenth century",     "full": "19th century",      "color": "#5d6b73" }
-      }
-    },
-    "painter": {
-      "label": "Painter",
-      "order": ["velazquez", "goya", "el-greco", "murillo", "ribera", "zurbaran", "titian", "rubens", "bosch", "sorolla"],
-      "values": {
-        "velazquez": { "label": "Velázquez",  "full": "Diego Velázquez, 1599–1660" },
-        "goya":      { "label": "Goya",       "full": "Francisco de Goya, 1746–1828" },
-        "el-greco":  { "label": "El Greco",   "full": "Doménikos Theotokópoulos, 1541–1614" },
-        "murillo":   { "label": "Murillo",    "full": "Bartolomé Esteban Murillo, 1617–1682" },
-        "ribera":    { "label": "Ribera",     "full": "José de Ribera, 1591–1652" },
-        "zurbaran":  { "label": "Zurbarán",   "full": "Francisco de Zurbarán, 1598–1664" },
-        "titian":    { "label": "Titian",     "full": "Tiziano Vecellio, c.1488–1576" },
-        "rubens":    { "label": "Rubens",     "full": "Peter Paul Rubens, 1577–1640" },
-        "bosch":     { "label": "Bosch",      "full": "Hieronymus Bosch, c.1450–1516" },
-        "sorolla":   { "label": "Sorolla",    "full": "Joaquín Sorolla, 1863–1923" }
-      }
-    },
-    "genre": {
-      "label": "Genre",
-      "order": ["history", "religious", "mythological", "portrait", "landscape", "still-life"],
-      "values": {
-        "history":      { "label": "History painting" },
-        "religious":    { "label": "Religious" },
-        "mythological": { "label": "Mythological" },
-        "portrait":     { "label": "Portrait" },
-        "landscape":    { "label": "Landscape" },
-        "still-life":   { "label": "Still life (bodegón)" }
-      }
-    },
-    "subject": {
-      "label": "Subject",
-      "order": ["court", "war", "death", "labour", "women", "devotion", "childhood", "the-crowd"],
-      "values": {
-        "court":     { "label": "The court" },
-        "war":       { "label": "War & surrender" },
-        "death":     { "label": "Death & mourning" },
-        "labour":    { "label": "Labour" },
-        "women":     { "label": "Women depicted" },
-        "devotion":  { "label": "Devotion" },
-        "childhood": { "label": "Childhood" },
-        "the-crowd": { "label": "The crowd" }
-      }
-    },
-    "colour": {
-      "label": "Palette cluster",
-      "order": ["earth", "crimson", "gold", "ultramarine", "black", "flesh", "verdigris"],
-      "values": {
-        "earth":       { "label": "Earth & bitumen", "color": "#6b5138" },
-        "crimson":     { "label": "Crimson lake",    "color": "#8c1c2b" },
-        "gold":        { "label": "Gold & ochre",    "color": "#c08a2e" },
-        "ultramarine": { "label": "Ultramarine",     "color": "#2a4a7c" },
-        "black":       { "label": "Spanish black",   "color": "#22201e" },
-        "flesh":       { "label": "Flesh tones",     "color": "#c9a08a" },
-        "verdigris":   { "label": "Verdigris",       "color": "#4a6b56" }
-      }
-    }
-  },
-  "publications": []
+  "publications": [],
+  "facets": {}
 }

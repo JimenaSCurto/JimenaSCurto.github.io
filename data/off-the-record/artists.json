@@ -1,0 +1,4 @@
+{
+  "_note": "The roster. One line per artist whose reading is published. Adding an artist means adding a file beside this one and a slug here, in the order they should appear.",
+  "artists": ["tyler-the-creator"]
+}

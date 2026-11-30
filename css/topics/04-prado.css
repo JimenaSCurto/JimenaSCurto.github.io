@@ -1,0 +1,241 @@
+/* ──────────────────────────────────────────────────────────────────
+   Museo del Prado — the roads skin.
+
+   Two things have to be true of this page at once: it has to feel
+   like the collection (warm ground, the light of a gallery wall,
+   serif set large), and it has to feel like the instrument that is
+   being pointed at it (measured rules, monospaced coordinates, a
+   drawn diagram rather than a decorative one).
+
+   The fusion is deliberate and structural rather than thematic: the
+   routes are real geometry, measured off the cards; the cards are
+   hung like plates on a wall, each with its own tombstone label.
+   ────────────────────────────────────────────────────────────────── */
+
+body[data-layout="roads"] {
+  --tp-paper: #f7f2e9;
+  --tp-paper-2: #f0e8da;
+  --tp-ink: #1c1510;
+  --tp-ink-2: #4a3d33;
+  --tp-muted: #8c7a64;
+  --tp-line: rgba(28, 21, 16, 0.14);
+  --wall: #efe6d6;
+}
+
+/* Gallery light: a warm wash from above, the way a hung wall is lit. */
+body[data-layout="roads"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 50% -10%, rgba(168, 86, 47, 0.10), transparent 70%),
+    radial-gradient(70% 50% at 50% 110%, rgba(28, 21, 16, 0.08), transparent 70%);
+}
+
+body[data-layout="roads"] .topic-wrap { position: relative; z-index: 1; }
+
+/* ─── The fan of routes ──────────────────────────────────────────── */
+
+.tp-roads {
+  position: relative;
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  gap: 0;
+  padding: 18px 0 8px;
+}
+
+.tp-roads-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.tp-road-line {
+  fill: none;
+  stroke: var(--swatch, var(--accent));
+  stroke-width: 1.2;
+  opacity: 0.4;
+  transition: opacity 0.45s var(--tp-ease), stroke-width 0.45s var(--tp-ease);
+}
+
+@keyframes roadInk { to { stroke-dashoffset: 0; } }
+
+/* Choosing a road is choosing — the others go quiet rather than
+   staying equally available. */
+.tp-roads[data-lit=""] .tp-road-line { opacity: 0.4; }
+.tp-roads:not([data-lit=""]) .tp-road-line { opacity: 0.12; }
+.tp-roads:not([data-lit=""]) .tp-road { opacity: 0.55; }
+
+.tp-roads .tp-road-line.is-lit {
+  opacity: 1;
+  stroke-width: 2;
+}
+
+/* ─── The origin ─────────────────────────────────────────────────── */
+
+.tp-roads-origin {
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 128px;
+}
+
+.tp-roads-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.tp-roads-origin-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  text-align: center;
+}
+
+/* ─── A road ─────────────────────────────────────────────────────── */
+
+.tp-roads-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tp-road {
+  --swatch: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 18px;
+  background: var(--wall);
+  border: 1px solid var(--tp-line);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.6s var(--tp-ease),
+    box-shadow 0.6s var(--tp-ease),
+    opacity 0.45s var(--tp-ease),
+    background-color 0.45s var(--tp-ease);
+}
+
+/* Hung, not printed: a plate lifts off the wall and casts. */
+.tp-road:hover,
+.tp-road:focus-visible {
+  transform: translateY(-3px);
+  background: #f5eee1;
+  box-shadow: 0 22px 44px -28px rgba(28, 21, 16, 0.75);
+  opacity: 1 !important;
+}
+
+.tp-road::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 34px;
+  height: 3px;
+  background: var(--swatch);
+  transition: width 0.55s var(--tp-ease);
+}
+
+.tp-road:hover::before { width: 76px; }
+
+.tp-road-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--swatch);
+}
+
+.tp-road-label {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.06;
+  color: var(--tp-ink);
+}
+
+/* The tombstone line, exactly as a wall label sets it. */
+.tp-road-full {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--tp-muted);
+}
+
+.tp-road-blurb {
+  margin-top: 13px;
+  font-size: 11.5px;
+  line-height: 1.72;
+  color: var(--tp-ink-2);
+}
+
+.tp-road-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.tp-road-cats i {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--swatch) 32%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--swatch) 74%, var(--tp-ink));
+}
+
+.tp-road-cats .tp-road-more {
+  border-style: dashed;
+  color: var(--tp-muted);
+}
+
+.tp-road-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-road-go { color: var(--swatch); white-space: nowrap; }
+.tp-road-go .tp-arrow { display: inline-block; transition: transform 0.5s var(--tp-ease); }
+.tp-road:hover .tp-road-go .tp-arrow { transform: translateX(4px); }
+
+/* ─── Section pages inherit the wall ─────────────────────────────── */
+
+body[data-layout="roads"] .tp-waiting li,
+body[data-layout="roads"] .tp-section { background: var(--wall); }
+
+@media (max-width: 900px) {
+  .tp-roads { grid-template-columns: 1fr; gap: 26px; }
+  .tp-roads-origin { flex-direction: row; width: auto; justify-content: flex-start; }
+  .tp-roads-lines { display: none; }   /* nothing left to connect */
+  .tp-roads-grid { grid-template-columns: 1fr; }
+}

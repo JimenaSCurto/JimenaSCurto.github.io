@@ -1,0 +1,412 @@
+/* ──────────────────────────────────────────────────────────────────
+   Quién vota a cada partido.
+
+   The fourth reading of Reading Spanish Politics, in the dashboard's
+   light, as a long read. It opens on the whole adult population as one
+   bar, then follows one party at a time through its portrait, age,
+   sex, social map, what separates the vote, and ideology.
+
+   Each section is a finding set in a rail beside its chart, with two or
+   three facts under it. The followed party wears its own colour in
+   every figure; every other party is ink at a quarter of its strength.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ground: #eef0f3;
+  --card: #ffffff;
+  --card-2: #f7f8fa;
+  --edge: #e3e6eb;
+  --edge-2: #d3d8e0;
+  --ink: #15181d;
+  --ink-2: #434b58;
+  --muted: #626b7a;
+  --faint: rgba(21, 24, 29, 0.22);
+  --party: #15181d;           /* the followed party's colour, set by js */
+  --party-ink: #15181d;       /* its darkened ink, for letters */
+  --r: 12px;
+  --r-sm: 8px;
+  --lift: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
+  --lift-2: 0 6px 16px -6px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gutter: clamp(16px, 3.2vw, 44px);
+  --measure: 1280px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--ground); -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+
+body.wv-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--ink); color: var(--card); }
+body.wv-page a { color: inherit; text-decoration: none; }
+body.wv-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+button { font: inherit; color: inherit; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  box-shadow: var(--lift);
+}
+
+/* ─── The rail ───────────────────────────────────────────────────── */
+
+.wv-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 15px var(--gutter) 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wv-home { color: var(--ink); }
+.wv-up { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; transition: color 0.3s var(--ease); }
+/* The EN / ES switch closes the rail, just after the way back up. Its
+   buttons pad 6px, so the last letter lands on the gutter. */
+.wv-nav .sp-lang { margin: -8px -6px -8px 4px; color: var(--ink); }
+.wv-up svg { display: block; transition: transform 0.3s var(--ease); }
+.wv-nav a:hover { color: var(--ink); }
+.wv-up:hover svg { transform: translateX(-3px); }
+
+.wv {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(64px, 8vw, 112px);
+}
+
+/* ─── The opening ────────────────────────────────────────────────── */
+
+.wv-open { padding: clamp(14px, 2.6vw, 34px) 0 clamp(18px, 2.2vw, 28px); }
+
+.wv-title {
+  margin: 0;
+  font-size: clamp(48px, 7.6vw, 96px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.wv-title span { display: block; }
+
+.wv-sub {
+  margin: 0.32em 0 0;
+  font-size: clamp(18px, 2.4vw, 34px);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink-2);
+}
+
+.wv-lede { margin: 14px 0 0; max-width: 64ch; font-size: clamp(14px, 1.2vw, 16px); line-height: 1.55; color: var(--ink-2); }
+
+/* ─── Headings, scopes and facts ─────────────────────────────────── */
+
+.wv h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.wv h2 .pt { color: var(--party-ink); }
+
+/* In a rail the finding is shorter and set smaller than the opening's,
+   so it stays within about three lines beside its chart. */
+.wv-rail h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.08; }
+
+/* The followed party's figure for the section, under a rule in its colour. */
+.wv-now {
+  display: grid;
+  gap: 3px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 2px solid var(--party);
+}
+.wv-now .lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+.wv-now .fig { font-size: clamp(26px, 2.6vw, 36px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); }
+.wv-now .sub { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.wv-now + .wv-facts { margin-top: 12px; }
+/* Cramér's V measures the whole vote, so its figure is ruled in Ink. */
+.wv-now.is-ink { border-top-color: var(--ink); }
+
+.wv-scope { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.wv-scope:empty { display: none; }
+
+.wv-facts { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.wv-facts li {
+  padding-top: 10px;
+  border-top: 1px solid var(--edge-2);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.wv-facts li b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wv-facts .pn { font-weight: 650; }
+
+/* ─── 1.1 · All adults, one bar ──────────────────────────────────── */
+
+.wv-hero { padding: clamp(16px, 2vw, 26px) clamp(16px, 2vw, 28px) clamp(14px, 1.6vw, 20px); }
+
+.wv-hero-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 14px clamp(24px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+.wv-facts-row { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.wv-facts-row li { font-size: 13px; }
+
+/* ─── Follow a party ─────────────────────────────────────────────── */
+
+.wv-follow {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: clamp(18px, 2vw, 28px) calc(-1 * var(--gutter)) 0;
+  padding: 10px var(--gutter);
+  background: rgba(238, 240, 243, 0.96);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.wv-follow.is-stuck { border-bottom-color: var(--edge); box-shadow: 0 8px 18px -14px rgba(16, 24, 40, 0.3); }
+
+.wv-follow-label {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.wv-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 12px 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.wv-chip:hover { border-color: var(--edge-2); color: var(--ink); }
+.wv-chip .sq { width: 9px; height: 9px; border-radius: 2px; }
+.wv-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); }
+.wv-chip[aria-pressed="true"] .sq { box-shadow: 0 0 0 1.5px var(--card); }
+
+/* ─── A section: the rail and its figure ─────────────────────────── */
+
+.wv-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: start;
+  margin-top: clamp(48px, 6vw, 88px);
+}
+
+.wv-follow + .wv-sec { margin-top: clamp(28px, 3.4vw, 44px); }
+
+.wv-rail { position: sticky; top: 76px; }
+
+.wv-card { margin: 0; padding: clamp(16px, 1.8vw, 24px) clamp(16px, 1.8vw, 26px); min-width: 0; }
+
+.wv-chart { position: relative; min-width: 0; }
+.wv-chart svg { display: block; overflow: visible; }
+
+.sq { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+
+/* SVG atoms shared by every figure. */
+.wv-svg text { font-family: var(--sans); }
+.wv-svg .grid line { stroke: var(--edge); stroke-width: 1; shape-rendering: crispEdges; }
+.wv-svg .axis text { font-size: 10.5px; font-weight: 500; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.wv-svg .axis .strong { fill: var(--ink); font-weight: 700; }
+.wv-svg .cap { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; fill: var(--muted); text-transform: uppercase; }
+.wv-svg .lab { font-size: 12px; font-weight: 500; fill: var(--ink-2); }
+.wv-svg .lab.on { font-weight: 700; }
+.wv-svg .val { font-size: 11.5px; font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wv-svg .val.on { fill: var(--ink); font-weight: 700; }
+.wv-svg .zero { stroke: var(--ink-2); stroke-width: 1; shape-rendering: crispEdges; }
+.wv-svg .hit { fill: transparent; }
+.wv-svg [data-tip] { cursor: default; }
+
+/* A trait block title inside the portrait. */
+.wv-svg .trait { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; fill: var(--ink); text-transform: uppercase; }
+
+/* ─── The social map: a table, the followed party's column lit ──── */
+
+.wv-map { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.wv-map th, .wv-map td { padding: 6px 8px; text-align: right; white-space: nowrap; }
+.wv-map thead th {
+  position: sticky;
+  top: 58px;
+  z-index: 1;
+  background: var(--card);
+  border-bottom: 1px solid var(--edge);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.wv-map th:first-child, .wv-map td:first-child { text-align: left; }
+.wv-map tbody th { font-weight: 500; color: var(--ink-2); }
+.wv-map .grp th { padding-top: 14px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--edge); }
+.wv-map td { color: var(--ink-2); border-bottom: 1px solid var(--card-2); }
+.wv-map td small { display: inline-block; min-width: 2.6em; margin-left: 6px; font-size: 10.5px; color: var(--muted); }
+.wv-map td.lead { font-weight: 700; color: var(--ink); }
+.wv-map td.on { position: relative; color: var(--ink); font-weight: 600; }
+.wv-map td.on .wash { position: absolute; inset: 2px 3px; border-radius: 4px; z-index: 0; }
+.wv-map td.on span { position: relative; z-index: 1; }
+.wv-map th.on { color: var(--party-ink); }
+.wv-map tbody tr:hover th, .wv-map tbody tr:hover td { background: var(--card-2); }
+
+/* ─── Ideology: a strip, then a pair ─────────────────────────────── */
+
+.wv-ideo { display: grid; gap: 22px; }
+.wv-ideo-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); padding-top: 18px; border-top: 1px solid var(--edge); }
+
+/* ─── Tooltip ────────────────────────────────────────────────────── */
+
+.wv-tip {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  top: 0;
+  max-width: 290px;
+  padding: 10px 12px 11px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-sm);
+  box-shadow: var(--lift-2);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.wv-tip h4 { margin: 0 0 5px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.wv-tip table { border-collapse: collapse; width: 100%; }
+.wv-tip td { padding: 1.5px 0; }
+.wv-tip td + td { padding-left: 14px; text-align: right; font-weight: 600; color: var(--ink); }
+.wv-tip p { margin: 5px 0 0; color: var(--muted); font-size: 11.5px; }
+
+/* ─── Method and numbers ─────────────────────────────────────────── */
+
+.wv-method { margin-top: clamp(56px, 7vw, 100px); }
+.wv-method h2 { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 16px; }
+
+.wv-defs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: clamp(8px, 1vw, 12px) clamp(18px, 2.2vw, 30px);
+}
+
+.wv-def { padding: 16px 0 18px; border-bottom: 1px solid var(--edge); }
+.wv-def:nth-last-child(-n+2) { border-bottom: 0; }
+.wv-defs dt { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+.wv-defs dd { margin: 0; max-width: 62ch; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.wv-defs dd b { font-weight: 650; color: var(--ink); }
+.wv-defs dd q { quotes: "«" "»"; font-style: italic; }
+.wv-defs code { font-family: inherit; font-size: 13px; padding: 1px 6px; border-radius: var(--r-sm); background: var(--card-2); border: 1px solid var(--edge); }
+
+.wv-numbers { margin-top: 14px; }
+.wv-numbers summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.wv-numbers summary::-webkit-details-marker { display: none; }
+.wv-numbers summary svg { transition: transform 0.3s var(--ease); }
+.wv-numbers[open] summary svg { transform: rotate(90deg); }
+.wv-numbers summary:hover { color: var(--ink); }
+
+.wv-table-wrap { margin-top: 10px; overflow-x: auto; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: var(--lift); }
+.wv-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.wv-table caption { caption-side: top; text-align: left; padding: 12px 14px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); }
+.wv-table th { padding: 8px 14px; background: var(--card-2); border-bottom: 1px solid var(--edge); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: right; white-space: nowrap; }
+.wv-table th:first-child, .wv-table td:first-child { text-align: left; }
+.wv-table td { padding: 6px 14px; border-bottom: 1px solid var(--edge); text-align: right; color: var(--ink-2); white-space: nowrap; }
+.wv-table td:first-child { color: var(--ink); font-weight: 600; }
+
+.wv-fail { margin: 40px 0; font-size: 15px; }
+
+/* ─── Narrow ─────────────────────────────────────────────────────── */
+
+@media (max-width: 1020px) {
+  .wv-sec { grid-template-columns: minmax(0, 1fr); }
+  .wv-rail { position: static; }
+  .wv-hero-head { grid-template-columns: minmax(0, 1fr); }
+  .wv-defs { grid-template-columns: minmax(0, 1fr); }
+  .wv-def:nth-last-child(2) { border-bottom: 1px solid var(--edge); }
+}
+
+@media (max-width: 700px) {
+  .wv-facts-row { grid-template-columns: minmax(0, 1fr); }
+  .wv-follow-label { display: none; }
+  .wv-chips { gap: 5px; }
+  .wv-chip { padding: 6px 10px 7px; font-size: 12.5px; }
+  .wv-ideo-pair { grid-template-columns: minmax(0, 1fr); }
+  .wv-map-wrap { overflow-x: auto; }
+  .wv-map thead th { top: 0; }
+}
+
+/* The rail holds three things; when they no longer fit on one line the
+   name and the switch keep the top row and the way back drops below. */
+@media (max-width: 640px) {
+  .wv-nav { flex-wrap: wrap; row-gap: 6px; }
+  .wv-nav .sp-lang { order: 2; margin-left: auto; }
+  .wv-up { order: 3; flex-basis: 100%; margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

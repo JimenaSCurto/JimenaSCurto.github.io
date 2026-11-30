@@ -1,0 +1,27 @@
+# Caching rules for portfolio.jimenascurto.com (IONOS web space, Apache).
+#
+# Files keep their names when deploy/publicar.sh replaces them, and Apache
+# sends no Cache-Control of its own, so a browser guesses how long a saved
+# copy stays good, and can go on showing a version from days ago. These
+# rules stop the guessing:
+#
+#   pages, scripts, styles, data and drawn covers: kept, but checked with
+#   the server before every use (a tiny "not modified" answer when nothing
+#   changed, the new file the moment a publish replaces it);
+#   pictures: the same check, after at most an hour;
+#   fonts: kept for a week (they never change under the same name).
+#
+# Inside IfModule, so a server without mod_headers ignores the rules
+# instead of failing.
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|js|mjs|css|json|svg|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|jpe?g|png|gif|ico)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

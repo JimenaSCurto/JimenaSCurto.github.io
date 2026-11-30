@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Españoles nacidos fuera · Jimena Sánchez Curto">Spaniards Born Abroad · Jimena Sánchez Curto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Spaniards born abroad vote, country by country: from 23-J to now, against their region and continent, on a globe you can turn. Corrected CIS microdata."
+        data-es-content="Cómo votan los españoles nacidos fuera, país a país: del 23-J a hoy, frente a su región y su continente, en un globo que se puede girar. Microdatos del CIS corregidos.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
+
+  <!-- The project's own branding, in the dashboard's light. Nothing
+       from the rest of the site is loaded. See UPKEEP.md. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/born-abroad.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="ba-page">
+
+  <nav class="ba-nav" aria-label="Site" data-es-aria="Sitio">
+    <a class="ba-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="ba-up" href="02-spanish-politics.html"><span data-es="Leer la política española">Reading Spanish Politics</span></a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <!-- Everything below is drawn by js/born-abroad.js from
+       data/spain/born-abroad.json and data/spain/born-abroad-globe.json,
+       both written by build/born_abroad_29n.py. -->
+  <main id="ba" class="ba">
+
+    <section class="ba-left" aria-labelledby="ba-title">
+      <header class="ba-head">
+        <h1 class="ba-title" id="ba-title" data-es="Españoles nacidos fuera">Spaniards Born Abroad</h1>
+        <p class="ba-sub" data-es="Cómo votan, país a país, desde el 23-J">How they vote, country by country, since 23-J</p>
+        <!-- Rewritten by js/born-abroad.js in the visitor's language. -->
+        <p class="ba-note" id="ba-note">The CIS interviews Spanish nationals only: these are Spaniards
+          born abroad, by descent or naturalised, not foreign residents.</p>
+      </header>
+
+      <div class="ba-globe" id="ba-globe">
+        <canvas id="ba-canvas" tabindex="0" role="img"
+                aria-label="A globe. Each country on this page is tied to Madrid by an arc and coloured by the party its Spaniards lead with now. Arrow keys turn it; the list on the right selects a country."
+                data-es-aria="Un globo terráqueo. Cada país de esta página está unido a Madrid por un arco y coloreado con el partido que encabeza hoy el voto de sus españoles. Las flechas lo giran; la lista de la derecha selecciona un país."></canvas>
+        <div class="ba-pin" id="ba-pin" aria-hidden="true"></div>
+      </div>
+
+      <div class="ba-legend" id="ba-legend"></div>
+    </section>
+
+    <section class="ba-right" id="ba-panel" aria-live="polite"></section>
+
+  </main>
+
+  <div class="ba-tip" id="ba-tip" role="tooltip" hidden></div>
+
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/born-abroad.js"></script>
+</body>
+</html>

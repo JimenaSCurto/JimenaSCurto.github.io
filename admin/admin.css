@@ -1,263 +1,316 @@
-/* Admin page — reuses the site's color/type tokens, adds editor-specific layout */
+/* ──────────────────────────────────────────────────────────────────
+   Portfolio admin — self-contained.
 
-.admin-body {
-  padding: 40px 56px 96px;
-  max-width: 980px;
-  margin: 0 auto;
+   This file is the whole look of the console. It deliberately does NOT
+   import css/styles.css or any web font: the admin is a tool that runs
+   on your Mac, and it should paint the moment you open it. The site's
+   own typography lives on the site.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ink: #1a1610;
+  --ink-2: #5d5346;
+  --ink-3: #8a7f70;
+  --paper: #f6f2e9;
+  --card: #fffdf8;
+  --line: rgba(26, 22, 16, 0.14);
+  --line-soft: rgba(26, 22, 16, 0.07);
+  --gold: #a87b18;
+  --gold-soft: rgba(184, 144, 42, 0.12);
+  --go: #2f6b46;
+  --warn: #9a3412;
+  --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 6px;
 }
 
-.admin-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid rgba(26, 22, 16, 0.1);
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-.admin-header h1 {
-  font-family: "Cormorant Garamond", serif;
-  font-style: italic;
-  font-weight: 600;
-  font-size: 34px;
-  margin: 0 0 8px;
-  color: #1a1610;
-}
-
-.admin-header p {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: #6a5e50;
-  line-height: 1.7;
-  max-width: 480px;
+body {
   margin: 0;
-}
-
-.admin-header code {
-  background: rgba(184, 144, 42, 0.12);
-  padding: 1px 5px;
-  border-radius: 2px;
-}
-
-.admin-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-}
-
-.admin-status {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  color: #b8902a;
-  letter-spacing: 0.05em;
-}
-
-.admin-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.admin-card {
-  background: #ede7d8;
-  border: 1px solid rgba(26, 22, 16, 0.1);
-  padding: 18px 20px 22px;
-}
-
-.admin-card.dragging {
-  opacity: 0.4;
-}
-
-.admin-card-row.admin-card-handle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.drag-grip {
-  cursor: grab;
-  color: #8a7a6a;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
   font-size: 14px;
-  user-select: none;
+  line-height: 1.5;
 }
 
-.card-index {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  color: #8a7a6a;
-  letter-spacing: 0.12em;
-  flex: 1;
+h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0; }
+h3 { font-size: 13px; margin: 0 0 6px; }
+code, kbd, pre { font-family: var(--mono); }
+code { background: var(--gold-soft); padding: 1px 5px; border-radius: 3px; font-size: 0.88em; }
+a { color: var(--gold); }
+
+/* ── Top bar ─────────────────────────────────────────────────────── */
+
+.bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 20px;
+  padding: 10px 24px;
+  background: rgba(246, 242, 233, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-id { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.bar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+.chip {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 7px; border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.chip-live { color: var(--go); border-color: rgba(47, 107, 70, 0.4); background: rgba(47, 107, 70, 0.08); }
+.chip-read { color: var(--warn); border-color: rgba(154, 52, 18, 0.35); background: rgba(154, 52, 18, 0.07); }
+.chip-wait { color: var(--ink-3); }
+
+.tabs { display: flex; gap: 2px; }
+.tab {
+  font: inherit; font-size: 13px; color: var(--ink-2);
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  padding: 6px 14px; cursor: pointer; border-radius: var(--r) var(--r) 0 0;
+}
+.tab:hover { background: var(--gold-soft); }
+.tab.is-on { color: var(--ink); border-bottom-color: var(--gold); font-weight: 600; }
+
+.status { font-family: var(--mono); font-size: 11px; color: var(--ink-3); min-width: 0; }
+.status.is-err { color: var(--warn); }
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+
+.btn {
+  font: inherit; font-size: 13px; line-height: 1;
+  padding: 8px 13px; border: 1px solid var(--line); border-radius: var(--r);
+  background: var(--card); color: var(--ink); cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { border-color: var(--gold); }
+.btn:disabled { opacity: 0.42; cursor: default; border-color: var(--line); }
+.btn-go { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-go:disabled { background: var(--card); color: var(--ink-3); }
+.btn-quiet { background: transparent; color: var(--ink-2); }
+.btn-tiny { font-size: 11px; padding: 4px 8px; }
+.btn-danger { color: var(--warn); }
+kbd { font-size: 10px; opacity: 0.6; }
+
+/* ── Layout ──────────────────────────────────────────────────────── */
+
+main { padding: 24px; max-width: 1180px; margin: 0 auto; }
+.view { display: none; }
+.view.is-on { display: block; }
+.head { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 18px; }
+.head p { margin: 0; color: var(--ink-2); font-size: 12.5px; max-width: 70ch; }
+.head p + p { margin-top: 8px; }
+.head p.sub { color: var(--ink-3); font-size: 12px; }
+.head-actions { margin-left: auto; display: flex; gap: 8px; flex: none; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 14px 16px;
+}
+.note { margin-top: 20px; color: var(--ink-2); font-size: 12.5px; }
+.note p { margin: 0 0 8px; }
+
+/* ── Legend / counts ─────────────────────────────────────────────── */
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+}
+.legend b { color: var(--ink); font-weight: 600; }
+
+/* ── Project cards ───────────────────────────────────────────────── */
+
+.row {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
+}
+.row.dragging { opacity: 0.35; }
+.row.is-open { border-color: var(--gold); }
+
+.row-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; cursor: pointer;
+}
+.grip { cursor: grab; color: var(--ink-3); font-size: 13px; letter-spacing: -2px; }
+.row-num {
+  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+  width: 22px; flex: none;
+}
+.row-title { font-weight: 600; font-size: 13.5px; }
+.row-sub {
+  font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+}
+.row-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dot-completed   { background: #c9a45c; }
+.dot-in-progress { background: #3d6b8c; }
+.dot-idea        { background: #b9b0a1; }
+
+.tag {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.05em; padding: 2px 6px; border-radius: 3px;
+  border: 1px solid var(--line); color: var(--ink-3);
+}
+.tag-ok   { color: var(--go); border-color: rgba(47, 107, 70, 0.35); }
+.tag-miss { color: var(--warn); border-color: rgba(154, 52, 18, 0.3); }
+/* The one row state worth spotting with the card collapsed. */
+.tag-star { color: #8a6a1e; border-color: rgba(138, 106, 30, 0.4); background: rgba(201, 164, 92, 0.13); }
+.tag-star::before { content: "★ "; }
+.tag[hidden] { display: none; }
+
+.row-body { display: none; padding: 4px 14px 16px; border-top: 1px solid var(--line-soft); }
+.row.is-open .row-body { display: block; }
+
+/* ── Fields ──────────────────────────────────────────────────────── */
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 12px; margin-top: 12px; }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: span 3; }
+.span-4 { grid-column: span 4; }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--ink-2); }
+label > span.hint { font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+.inline { flex-direction: row; align-items: center; gap: 6px; font-size: 12px; }
+.inline input[type="checkbox"] { width: auto; flex: none; margin: 0; }
+
+input[type="text"], input[type="date"], input[type="number"], select, textarea {
+  font: inherit; font-size: 13px; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 4px;
+  padding: 6px 8px; width: 100%; min-width: 0;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold-soft); border-color: var(--gold); }
+textarea { resize: vertical; line-height: 1.5; }
+input[type="color"] { width: 42px; height: 30px; padding: 2px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+select[multiple] { height: auto; min-height: 66px; }
+.mono { font-family: var(--mono); font-size: 12px; }
+
+.field-row { display: flex; gap: 8px; align-items: flex-end; }
+.field-row .btn { flex: none; }
+
+/* ── Cover picker ────────────────────────────────────────────────── */
+
+.cover { display: flex; gap: 14px; align-items: flex-start; margin-top: 12px;
+         padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.cover-thumb {
+  width: 108px; height: 76px; flex: none; border: 1px solid var(--line);
+  border-radius: 4px; background: #efe9dc center/cover no-repeat;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 9px; color: var(--ink-3); text-align: center;
+}
+.cover-fields { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ── Actions inside a card ───────────────────────────────────────── */
+
+.row-foot {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft);
+  font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+}
+.row-foot .spacer { margin-left: auto; }
+
+/* ── Topics ──────────────────────────────────────────────────────── */
+
+.split { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: start; }
+.rail { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 76px; }
+.rail button {
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: var(--r);
+  padding: 8px 10px; color: var(--ink-2);
+}
+.rail button:hover { background: var(--gold-soft); }
+.rail button.is-on { background: var(--card); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+.rail small { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); font-weight: 400; }
+.rail .rail-empty { color: var(--ink-3); font-size: 12px; padding: 8px 10px; }
+
+.pane { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.block { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.block > summary, .block-head {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  font-weight: 600; font-size: 13px; cursor: pointer; list-style: none;
+}
+.block > summary::-webkit-details-marker { display: none; }
+.block > summary::before { content: "▸"; color: var(--ink-3); font-size: 10px; }
+.block[open] > summary::before { content: "▾"; }
+.block > summary .count,
+.block-head .count { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); font-weight: 400; }
+.block-body { padding: 0 14px 14px; border-top: 1px solid var(--line-soft); }
+.block-body > .grid:first-child { margin-top: 12px; }
+
+.mini {
+  border: 1px solid var(--line-soft); border-radius: 4px;
+  padding: 10px 12px; margin-top: 10px; background: #fdfbf5;
+}
+.mini-head {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+}
+.mini-head .spacer { margin-left: auto; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line); flex: none; }
+
+.accent-row { display: flex; align-items: center; gap: 8px; }
+
+/* ── Publish ─────────────────────────────────────────────────────── */
+
+.destination { font-family: var(--mono); font-size: 12px; line-height: 1.8; }
+.destination .k { color: var(--ink-3); display: inline-block; min-width: 92px; }
+.publish-actions { display: flex; align-items: center; gap: 12px; margin: 16px 0; flex-wrap: wrap; }
+.out {
+  background: #1e1b16; color: #e6ddcb; padding: 14px 16px; border-radius: var(--r);
+  font-size: 11.5px; line-height: 1.6; max-height: 420px; overflow: auto;
+  white-space: pre-wrap; word-break: break-word;
+}
+.snippet {
+  background: #f1ece0; border: 1px solid var(--line-soft); border-radius: 4px;
+  padding: 10px 12px; font-size: 11.5px; margin: 0; white-space: pre-wrap;
 }
 
-.remove-btn {
-  color: #a14b3a !important;
-}
+/* ── Banners ─────────────────────────────────────────────────────── */
 
-.admin-card-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px 16px;
+.banner {
+  border: 1px solid rgba(154, 52, 18, 0.3); background: rgba(154, 52, 18, 0.06);
+  color: var(--warn); border-radius: var(--r); padding: 12px 14px;
+  font-size: 12.5px; margin-bottom: 16px;
 }
+.banner b { display: block; margin-bottom: 4px; }
+.banner pre { margin: 8px 0 0; font-size: 11.5px; white-space: pre-wrap; }
 
-.admin-card-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  color: #8a7a6a;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* ── The blocked state ───────────────────────────────────────────
+   Shown when the console cannot read anything at all (almost always
+   because edit.html was opened from Finder instead of being served).
+   It takes the whole page on purpose: a tool that looks empty with a
+   small warning in a corner is the failure this screen exists to end.
+   ──────────────────────────────────────────────────────────────── */
+
+body.is-blocked .tabs,
+body.is-blocked .bar-actions .btn-go,
+body.is-blocked .status { display: none; }
+
+.gate { display: flex; justify-content: center; padding-top: 6vh; }
+.gate-card {
+  max-width: 660px; width: 100%;
+  background: var(--card); border: 1px solid var(--line);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--r); padding: 28px 32px 30px;
 }
+.gate-card h1 { margin-bottom: 14px; }
+.gate-card p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; }
+.gate-card p.sub { font-size: 12.5px; color: var(--ink-3); margin-top: 18px; }
+.gate-card b { color: var(--ink); }
 
-.admin-card-grid label.span-2 {
-  grid-column: span 2;
+.cmd { margin: 18px 0 4px; }
+.cmd-label {
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 6px;
 }
+.cmd .snippet { margin-bottom: 8px; }
 
-.admin-card-grid input,
-.admin-card-grid select,
-.admin-card-grid textarea {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  color: #1a1610;
-  background: #f6f1e8;
-  border: 1px solid rgba(26, 22, 16, 0.18);
-  padding: 8px 10px;
-  resize: vertical;
-}
-
-.admin-card-grid input:focus,
-.admin-card-grid select:focus,
-.admin-card-grid textarea:focus {
-  outline: 2px solid rgba(184, 144, 42, 0.5);
-  outline-offset: 1px;
-}
-
-.field-hint {
-  text-transform: none;
-  letter-spacing: 0;
-  color: #b8902a;
-  opacity: 0.8;
-}
-
-.admin-cover {
-  grid-column: span 2;
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.cover-preview-wrap {
-  position: relative;
-  width: 160px;
-  height: 108px;
-  background: #f6f1e8;
-  border: 1px solid rgba(26, 22, 16, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.cover-preview {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-.cover-empty {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  color: #a89a88;
-  letter-spacing: 0.08em;
-}
-
-.cover-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cover-file {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  color: #6a5e50;
-}
-
-.cover-file::file-selector-button {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  color: #1a1610;
-  background: #f6f1e8;
-  border: 1px solid rgba(26, 22, 16, 0.25);
-  padding: 6px 12px;
-  margin-right: 10px;
-  cursor: pointer;
-}
-
-.cover-file::file-selector-button:hover {
-  border-color: #b8902a;
-  color: #b8902a;
-}
-
-.admin-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed rgba(26, 22, 16, 0.14);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-}
-
-.admin-card-actions .page-status {
-  flex: 1;
-  color: #6a5e50;
-}
-
-.admin-card-actions .btn-link {
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  color: #b8902a;
-  letter-spacing: 0.05em;
-}
-
-.admin-card-actions .btn-link:hover {
-  color: #1a1610;
-}
-
-.admin-preview {
-  margin-top: 14px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  color: #8a7a6a;
-  word-break: break-all;
-}
-
-@media (max-width: 720px) {
-  .admin-body {
-    padding: 28px 20px 64px;
-  }
-  .admin-header {
-    flex-direction: column;
-  }
-  .admin-card-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .admin-cover {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .span-3, .span-4 { grid-column: span 2; }
+  .split { grid-template-columns: 1fr; }
+  .rail { position: static; flex-direction: row; flex-wrap: wrap; }
+  .cover-fields { grid-template-columns: 1fr; }
 }

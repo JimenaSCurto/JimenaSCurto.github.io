@@ -1,0 +1,558 @@
+{
+  "slug": "02-spanish-politics",
+  "title": "Reading Spanish Politics",
+  "subtitle": "A country's politics, taken one reading at a time",
+  "accent": "#a33a2a",
+  "question": "Spanish politics is reported by the hour and understood by the decade. What does it look like if you <em>watch the record instead of the news</em>?",
+  "scope": [
+    "This topic is not a commentary. It is a set of instruments, each built for one question about Spanish politics and each kept running while the thing it measures is still moving.",
+    "A reading here is a working piece, not a post: it has its own page, its own data behind it, and a method you can argue with. Some of them are live and change as new evidence arrives. Others close the moment their subject does (a campaign ends, a result is counted) and are left exactly as they stood.",
+    "The readings are listed below. There is no index of articles because there are no articles: each one is a place you can go and look at something yourself."
+  ],
+  "method": [
+    {
+      "name": "Primary sources only",
+      "note": "A figure enters a reading from the house or the institution that published it, never from a summary of it."
+    },
+    {
+      "name": "The record, kept",
+      "note": "Every reading stores what it was told and when, so a number can always be traced back to the day it appeared."
+    },
+    {
+      "name": "Uncertainty shown",
+      "note": "Sampling error and disagreement between sources are drawn, not averaged away into a single confident line."
+    },
+    {
+      "name": "Built to be replayed",
+      "note": "Where a subject moves through time, the reading can be wound back to any point and read as it stood that day."
+    }
+  ],
+  "corpus": [
+    {
+      "k": "Country",
+      "v": "Spain"
+    },
+    {
+      "k": "Readings",
+      "v": "04"
+    },
+    {
+      "k": "Cadence",
+      "v": "Rolling"
+    },
+    {
+      "k": "Status",
+      "v": "In progress"
+    }
+  ],
+  "gateway": {
+    "label": "The readings",
+    "note": "Each one is its own working instrument, with its own page and its own data. Open one.",
+    "unit": "reading",
+    "unitPlural": "readings",
+    "emptyHint": "This reading has its own page rather than a list of pieces."
+  },
+  "credits": [
+    {
+      "what": "Cover illustration",
+      "who": "The Objective (generated with AI)",
+      "where": "From Daniel Capó's column of 21 October 2026, used with credit",
+      "url": "https://theobjective.com/elsubjetivo/opinion/2026-10-21/sanchez-dos-anos-articulo-daniel-capo/",
+      "es": {
+        "what": "Ilustración de portada",
+        "who": "The Objective (generada con IA)",
+        "where": "De la columna de Daniel Capó del 21 de octubre de 2026, usada citando la fuente"
+      }
+    },
+    {
+      "what": "Reading cover",
+      "who": "Collage by Mario Trigo over a photograph by Darío Ribelo",
+      "where": "For «Maricarmen convoca elecciones» by Pere Ortín, Catalunya Plural, 7 October 2026, used with credit",
+      "url": "https://catalunyaplural.es/maricarmen-convoca-elecciones/",
+      "es": {
+        "what": "Portada de lectura",
+        "who": "Collage de Mario Trigo sobre una fotografía de Darío Ribelo",
+        "where": "Para «Maricarmen convoca elecciones», de Pere Ortín, Catalunya Plural, 7 de octubre de 2026, usada citando la fuente"
+      }
+    },
+    {
+      "what": "Reading cover",
+      "who": "Jacques-Louis David, The Tennis Court Oath, 20 June 1789 (drawing, 1791)",
+      "where": "Musée du Louvre, on deposit at the Château de Versailles (MV 8409). Public domain; reproduction via Meisterdrucke",
+      "url": "https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html",
+      "es": {
+        "what": "Portada de lectura",
+        "who": "Jacques-Louis David, El juramento del Juego de Pelota, 20 de junio de 1789 (dibujo, 1791)",
+        "where": "Musée du Louvre, en depósito en el Château de Versailles (MV 8409). Dominio público; reproducción vía Meisterdrucke"
+      }
+    },
+    {
+      "what": "Reading cover",
+      "who": "Ventura Álvarez Sala, Emigrants (1908)",
+      "where": "Museo Nacional del Prado (P006838). Public domain; photograph © Museo Nacional del Prado",
+      "url": "https://www.museodelprado.es/coleccion/obra-de-arte/emigrantes/6988460a-3fa4-4f35-aa2a-bf316134c249",
+      "es": {
+        "what": "Portada de lectura",
+        "who": "Ventura Álvarez Sala, Emigrantes (1908)",
+        "where": "Museo Nacional del Prado (P006838). Dominio público; fotografía © Museo Nacional del Prado"
+      }
+    },
+    {
+      "what": "Reading cover",
+      "who": "Norman Rockwell, Breakfast Table Political Argument (1948)",
+      "where": "Cover of The Saturday Evening Post, 30 October 1948. © SEPS, used with credit; reproduced from a print listing",
+      "url": "https://www.ebay.co.uk/itm/173728026870",
+      "es": {
+        "what": "Portada de lectura",
+        "who": "Norman Rockwell, Breakfast Table Political Argument (1948)",
+        "where": "Portada de The Saturday Evening Post, 30 de octubre de 1948. © SEPS, usada citando la fuente; reproducida de una lámina a la venta"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "key": "instrument",
+      "label": "Instrument",
+      "note": "live, and it moves",
+      "blurb": "A reading that keeps running: it takes in new evidence and can be wound back to any day it has covered."
+    },
+    {
+      "key": "closed",
+      "label": "Closed reading",
+      "note": "its subject is over",
+      "blurb": "A reading whose subject has finished. Left exactly as it stood, because that is the point of it."
+    }
+  ],
+  "sections": [
+    {
+      "key": "surveys-29n",
+      "label": "Keeping up with the Surveys",
+      "full": "The 29-N campaign, poll by poll",
+      "color": "#a33a2a",
+      "color2": "#e0a33a",
+      "note": "Instrument · live",
+      "blurb": "Every poll published for the general election of 29 November 2026, from the day the Prime Minister announced it to the day the law stops them. A weekly timeline you can scrub: the parties, their margins, how far the houses disagree, and what each house actually printed.",
+      "page": "02-keeping-up-with-the-surveys",
+      "cover": "images/02-keeping-up-with-the-surveys-cover.jpg",
+      "coverAlt": "Collage: a hand posting a ballot into a polling station drawn as a ballot box, beside a pile of evicted furniture, on an orange ground",
+      "coverCredit": "Mario Trigo · Darío Ribelo · Catalunya Plural",
+      "coverCreditUrl": "https://catalunyaplural.es/maricarmen-convoca-elecciones/",
+      "preview": {
+        "kind": "surveys",
+        "data": "../data/spain/surveys-29n.json"
+      },
+      "facts": [
+        {
+          "k": "Window",
+          "v": "4 Oct – 23 Nov 2026"
+        },
+        {
+          "k": "Polls",
+          "v": "90"
+        },
+        {
+          "k": "Houses",
+          "v": "21"
+        }
+      ],
+      "es": {
+        "label": "Al día con las encuestas",
+        "full": "La campaña del 29-N, encuesta a encuesta",
+        "note": "Instrumento · en vivo",
+        "blurb": "Todas las encuestas publicadas para las generales del 29 de noviembre de 2026, desde el día en que el presidente del Gobierno las anunció hasta el día en que la ley las prohíbe. Una línea de tiempo semanal que se puede recorrer: los partidos, sus márgenes, cuánto discrepan las encuestadoras y lo que publicó cada una.",
+        "coverAlt": "Collage: una mano introduce una papeleta en un colegio electoral dibujado como una urna, junto a un montón de muebles desahuciados, sobre un fondo naranja",
+        "facts": [
+          {
+            "k": "Periodo"
+          },
+          {
+            "k": "Encuestas"
+          },
+          {
+            "k": "Encuestadoras"
+          }
+        ]
+      }
+    },
+    {
+      "key": "worries-23j-29n",
+      "label": "Citizen's Worries",
+      "full": "From 23-J to 29-N, what Spaniards name as the country's main problems",
+      "color": "#8a5c2e",
+      "color2": "#c29866",
+      "note": "Closed reading",
+      "blurb": "Every CIS study that asks for the country's three main problems, from the first autumn after the 2023 election to the last study before 29-N, reweighted by the Observatorio. What the agenda became, whether each worry belongs to everyone or to one electorate, and who carries it.",
+      "page": "02-citizens-worries",
+      "cover": "images/02-citizens-worries-cover.webp",
+      "coverAlt": "Jacques-Louis David's drawing of the Tennis Court Oath: deputies crowd a bare hall with their arms raised to swear, while spectators lean in from the high windows",
+      "coverCredit": "Jacques-Louis David · 1791 · Public domain",
+      "coverCreditUrl": "https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html",
+      "preview": {
+        "kind": "worries",
+        "data": "../data/spain/worries-23j-29n.json"
+      },
+      "facts": [
+        {
+          "k": "Window",
+          "v": "Oct 2023 – Oct 2026"
+        },
+        {
+          "k": "Studies",
+          "v": "35"
+        },
+        {
+          "k": "Interviews",
+          "v": "120,707"
+        }
+      ],
+      "es": {
+        "label": "Preocupaciones ciudadanas",
+        "full": "Del 23-J al 29-N, lo que los españoles señalan como los principales problemas del país",
+        "note": "Lectura cerrada",
+        "blurb": "Todos los estudios del CIS que preguntan por los tres principales problemas del país, desde el primer otoño tras las elecciones de 2023 hasta el último estudio antes del 29-N, reponderados por el Observatorio. En qué se convirtió la agenda, si cada preocupación es de todos o de un solo electorado, y quién la carga.",
+        "coverAlt": "Dibujo de Jacques-Louis David del Juramento del Juego de Pelota: los diputados llenan una sala desnuda con los brazos alzados para jurar, mientras los espectadores se asoman desde las ventanas altas",
+        "coverCredit": "Jacques-Louis David · 1791 · Dominio público",
+        "facts": [
+          {
+            "k": "Periodo"
+          },
+          {
+            "k": "Estudios"
+          },
+          {
+            "k": "Entrevistas"
+          }
+        ]
+      }
+    },
+    {
+      "key": "born-abroad",
+      "label": "Spaniards Born Abroad",
+      "full": "Country by country: how they vote, and how their vote has moved since 23-J",
+      "color": "#15181d",
+      "color2": "#63B22F",
+      "note": "Instrument · one screen",
+      "blurb": "A globe of the eighteen countries whose Spaniards the CIS interviews often enough to read, each tied to Madrid. Pick one and read how its vote moved from 23-J to now, how it sits against its region and continent, and who those voters are.",
+      "page": "02-born-abroad",
+      "cover": "images/02-born-abroad-cover.webp",
+      "coverAlt": "Ventura Álvarez Sala's Emigrants: emigrants with trunks, bundles and a baby crowd the deck of a tender and climb the gangway up the black hull of an ocean liner",
+      "coverCredit": "Ventura Álvarez Sala · 1908 · Museo del Prado",
+      "coverCreditUrl": "https://www.museodelprado.es/coleccion/obra-de-arte/emigrantes/6988460a-3fa4-4f35-aa2a-bf316134c249",
+      "preview": {
+        "kind": "abroad",
+        "data": "../data/spain/born-abroad.json"
+      },
+      "facts": [
+        {
+          "k": "Window",
+          "v": "Apr 2024 – Oct 2026"
+        },
+        {
+          "k": "Countries",
+          "v": "18"
+        },
+        {
+          "k": "Interviews",
+          "v": "13,939"
+        }
+      ],
+      "es": {
+        "label": "Españoles nacidos fuera",
+        "full": "País a país: cómo votan y cómo se ha movido su voto desde el 23-J",
+        "note": "Instrumento · una pantalla",
+        "blurb": "Un globo con los dieciocho países cuyos españoles el CIS entrevista lo bastante a menudo como para leerlos, cada uno unido a Madrid. Elige uno y lee cómo se movió su voto del 23-J a hoy, cómo se sitúa frente a su región y su continente, y quiénes son esos votantes.",
+        "coverAlt": "Emigrantes, de Ventura Álvarez Sala: emigrantes con baúles, hatillos y un bebé se agolpan en la cubierta de una barcaza y suben por la escala el casco negro de un trasatlántico",
+        "facts": [
+          {
+            "k": "Periodo"
+          },
+          {
+            "k": "Países"
+          },
+          {
+            "k": "Entrevistas"
+          }
+        ]
+      }
+    },
+    {
+      "key": "who-votes",
+      "label": "Who Votes for Each Party",
+      "full": "Every electorate against the adults it is drawn from",
+      "color": "#1C7CD6",
+      "color2": "#D62B2B",
+      "note": "Closed reading",
+      "blurb": "The size of every electorate, the undecided included, then one party at a time: its portrait against the population, age, sex, class, religion, what separates the vote, and ideology, over three years of CIS studies.",
+      "page": "02-who-votes",
+      "cover": "images/02-who-votes-cover.webp",
+      "coverAlt": "Norman Rockwell's 1948 cover: a husband and wife argue across the breakfast table, each holding up the newspaper with their own candidate's face, while their small son cries on the floor and the dog hides under her chair",
+      "coverCredit": "Norman Rockwell · 1948 · © SEPS",
+      "coverCreditUrl": "https://www.ebay.co.uk/itm/173728026870",
+      "preview": {
+        "kind": "who",
+        "data": "../data/spain/who-votes.json"
+      },
+      "facts": [
+        {
+          "k": "Window",
+          "v": "Oct 2023 – Oct 2026"
+        },
+        {
+          "k": "Studies",
+          "v": "78"
+        },
+        {
+          "k": "Interviews",
+          "v": "329,394"
+        }
+      ],
+      "es": {
+        "label": "Quién vota a cada partido",
+        "full": "Cada electorado frente a los adultos de los que sale",
+        "note": "Lectura cerrada",
+        "blurb": "El tamaño de cada electorado, indecisos incluidos, y después partido a partido: su retrato frente a la población, la edad, el sexo, la clase, la religión, lo que separa el voto y la ideología, en tres años de estudios del CIS.",
+        "coverAlt": "La portada de Norman Rockwell de 1948: marido y mujer discuten en el desayuno, cada uno con el periódico de su candidato en alto, mientras su hijo pequeño llora en el suelo y el perro se esconde bajo la silla de ella",
+        "facts": [
+          {
+            "k": "Periodo"
+          },
+          {
+            "k": "Estudios"
+          },
+          {
+            "k": "Entrevistas"
+          }
+        ]
+      }
+    }
+  ],
+  "publications": [
+    {
+      "slug": "02-keeping-up-with-the-surveys",
+      "num": "01",
+      "title": "Keeping up with the Surveys",
+      "desc": "Every poll of the 29-N campaign, replayed week by week.",
+      "status": "in-progress",
+      "date": "2026",
+      "section": "surveys-29n",
+      "category": "instrument"
+    },
+    {
+      "slug": "02-citizens-worries",
+      "num": "02",
+      "title": "Citizen's Worries",
+      "desc": "What Spaniards name as the country's main problems, from 23-J to 29-N.",
+      "status": "completed",
+      "date": "2026",
+      "section": "worries-23j-29n",
+      "category": "closed"
+    },
+    {
+      "slug": "02-born-abroad",
+      "num": "03",
+      "title": "Españoles nacidos fuera",
+      "desc": "How Spaniards born abroad vote, country by country, on a globe.",
+      "status": "completed",
+      "date": "2026",
+      "section": "born-abroad",
+      "category": "instrument"
+    },
+    {
+      "slug": "02-who-votes",
+      "num": "04",
+      "title": "Quién vota a cada partido",
+      "desc": "Who votes for each party, against the adults each electorate is drawn from.",
+      "status": "completed",
+      "date": "2026",
+      "section": "who-votes",
+      "category": "closed"
+    }
+  ],
+  "facets": {},
+  "correction": {
+    "title": "Every CIS figure in these readings is corrected.",
+    "body": [
+      "The CIS's microdata has to be cleaned before it can be used. Weighted the way the CIS weights it, its respondents remember a 23-J the PSOE won by eleven points; the PP won it by 1.4.",
+      "So no reading here uses the CIS's own estimates. Every interview in its microdata is reweighted, edition by edition, before a single figure is drawn."
+    ],
+    "evidence": "I showed why in a published analysis, and the Junta Electoral has since warned the CIS.",
+    "button": "Understand my correction",
+    "article": {
+      "label": "Read the analysis",
+      "title": "Caso Tezanos: ¿ha cambiado el comportamiento predictivo del CIS tras 2018?",
+      "where": "Substack, 15 October 2026",
+      "url": "https://jimenascurto.substack.com/p/caso-tezanos-ha-cambiado-el-comportamiento?r=92ksq2"
+    },
+    "panel": {
+      "title": "How the CIS is corrected",
+      "lede": "Seven steps, from what is wrong with the raw microdata to what is never invented. The CIS's published estimate is not used anywhere in these readings.",
+      "steps": [
+        {
+          "title": "The sample does not vote like Spain did",
+          "text": "Asked how they voted on 23 July 2023, the CIS's respondents, weighted as the CIS weights them, put the PSOE far ahead. In the ballot box the PP won.",
+          "bars": {
+            "unit": "%",
+            "max": 40,
+            "note": "Recalled 23-J vote, average of the 31 barometers since 23-J, against the official result.",
+            "rows": [
+              {
+                "label": "PSOE · CIS sample",
+                "value": 38.1
+              },
+              {
+                "label": "PSOE · 23-J result",
+                "value": 31.7,
+                "strong": true
+              },
+              {
+                "label": "PP · CIS sample",
+                "value": 27.4
+              },
+              {
+                "label": "PP · 23-J result",
+                "value": 33.1,
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "title": "The gap grows, in one direction",
+          "text": "The PSOE's excess was 1.1 points in October 2023 and 8.5 in September 2026, and the PP's shortfall grew by the same amount: one shift, not two errors. A fixed correction factor cannot follow it, so every edition is corrected with its own composition."
+        },
+        {
+          "title": "The CIS's own weight makes it worse",
+          "text": "Its weight corrects sex, age, region and education, but no political variable. Applied, it adds PSOE in 31 editions out of 31, about two points on average, to a sample that already leaned that way."
+        },
+        {
+          "title": "The fix: rake every edition to three targets",
+          "text": "Each interview is reweighted until the edition matches, at once, the official 23-J result in recalled vote, the census by sex and age (INE) and the labour force survey by education (EPA). Afterwards each sample reproduces the 23-J result to within 0.01 points."
+        },
+        {
+          "title": "Tested against the market, not against the CIS",
+          "text": "With no general election since 23-J, the test is the distance from the rest of the polling market, which takes no part in the correction.",
+          "bars": {
+            "unit": " pt",
+            "max": 4,
+            "decimals": 2,
+            "note": "Mean absolute distance from the rest of the market, PSOE, PP, VOX and Sumar, 26 editions. Lower is closer.",
+            "rows": [
+              {
+                "label": "Published by the CIS",
+                "value": 3.12
+              },
+              {
+                "label": "Raw microdata",
+                "value": 3.36
+              },
+              {
+                "label": "Corrected by recalled vote",
+                "value": 1.59
+              },
+              {
+                "label": "Raked, as used here",
+                "value": 1.51,
+                "strong": true
+              }
+            ]
+          }
+        },
+        {
+          "title": "Editions that fail a check stay out",
+          "text": "An edition is flagged red when, for example, its undecided pool or its PSOE excess runs two standard deviations past the series. It is still drawn, but kept out of every cumulative figure."
+        },
+        {
+          "title": "What is never invented",
+          "text": "The undecided are not shared out, sympathy is not counted as vote, and hidden vote and non-response are declared, not imputed. The CIS's published estimate stays the CIS's, scored like any pollster's in the Observatorio; it is simply not used here."
+        }
+      ],
+      "foot": "The full method, its tests and its alarms are documented on the Observatorio's Barómetro CIS page."
+    },
+    "es": {
+      "title": "Todas las cifras del CIS en estas lecturas están corregidas.",
+      "body": [
+        "Los microdatos del CIS hay que limpiarlos antes de poder usarlos. Ponderados como los pondera el CIS, sus encuestados recuerdan un 23-J que el PSOE ganó por once puntos; lo ganó el PP, por 1,4.",
+        "Por eso ninguna lectura usa las estimaciones del propio CIS. Cada entrevista de sus microdatos se repondera, edición a edición, antes de dibujar una sola cifra."
+      ],
+      "evidence": "Lo expliqué en un análisis publicado, y la Junta Electoral le ha llamado la atención al CIS desde entonces.",
+      "button": "Entender mi corrección",
+      "article": {
+        "label": "Leer el análisis",
+        "where": "Substack, 15 de octubre de 2026"
+      },
+      "panel": {
+        "title": "Cómo se corrige el CIS",
+        "lede": "Siete pasos, de lo que falla en los microdatos en bruto a lo que nunca se inventa. La estimación publicada por el CIS no se usa en ninguna de estas lecturas.",
+        "steps": [
+          {
+            "title": "La muestra no vota como votó España",
+            "text": "Preguntados por su voto del 23 de julio de 2023, los encuestados del CIS, ponderados como los pondera el CIS, ponen al PSOE muy por delante. En las urnas ganó el PP.",
+            "bars": {
+              "note": "Recuerdo de voto del 23-J, media de los 31 barómetros desde el 23-J, frente al resultado oficial.",
+              "rows": [
+                {
+                  "label": "PSOE · muestra del CIS"
+                },
+                {
+                  "label": "PSOE · resultado del 23-J"
+                },
+                {
+                  "label": "PP · muestra del CIS"
+                },
+                {
+                  "label": "PP · resultado del 23-J"
+                }
+              ]
+            }
+          },
+          {
+            "title": "La brecha crece, y en una sola dirección",
+            "text": "El exceso del PSOE era de 1,1 puntos en octubre de 2023 y de 8,5 en septiembre de 2026, y el déficit del PP creció lo mismo: un solo desplazamiento, no dos errores. Un factor de corrección fijo no puede seguirlo, así que cada edición se corrige con su propia composición."
+          },
+          {
+            "title": "La ponderación del propio CIS lo empeora",
+            "text": "Su ponderación corrige sexo, edad, comunidad y estudios, pero ninguna variable política. Aplicada, añade PSOE en 31 ediciones de 31, unos dos puntos de media, a una muestra que ya se inclinaba hacia ese lado."
+          },
+          {
+            "title": "La corrección: ajustar cada edición a tres objetivos",
+            "text": "Cada entrevista se repondera hasta que la edición reproduce a la vez el resultado oficial del 23-J en recuerdo de voto, el censo por sexo y edad (INE) y la Encuesta de Población Activa por nivel de estudios (EPA). Después, cada muestra reproduce el resultado del 23-J con un margen de 0,01 puntos."
+          },
+          {
+            "title": "Contrastado con el mercado, no con el CIS",
+            "text": "Sin elecciones generales desde el 23-J, la prueba es la distancia al resto del mercado de encuestas, que no interviene en la corrección.",
+            "bars": {
+              "note": "Distancia media absoluta al resto del mercado en PSOE, PP, VOX y Sumar, 26 ediciones. Cuanto menor, más cerca.",
+              "rows": [
+                {
+                  "label": "Publicada por el CIS"
+                },
+                {
+                  "label": "Microdatos en bruto"
+                },
+                {
+                  "label": "Corregida por recuerdo de voto"
+                },
+                {
+                  "label": "Raking, la que se usa aquí"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Las ediciones que no pasan un control quedan fuera",
+            "text": "Una edición se marca en rojo cuando, por ejemplo, su bolsa de indecisos o el exceso del PSOE se alejan más de dos desviaciones típicas de la serie. Se sigue dibujando, pero queda fuera de toda cifra acumulada."
+          },
+          {
+            "title": "Lo que nunca se inventa",
+            "text": "Los indecisos no se reparten, la simpatía no cuenta como voto, y el voto oculto y la no respuesta se declaran, no se imputan. La estimación publicada por el CIS sigue siendo del CIS, puntuada como la de cualquier encuestadora en el Observatorio; simplemente, aquí no se usa."
+          }
+        ],
+        "foot": "El método completo, sus pruebas y sus alarmas están documentados en la página Barómetro CIS del Observatorio."
+      }
+    }
+  },
+  "es": {
+    "title": "Leer la política española",
+    "subtitle": "La política de un país, lectura a lectura"
+  }
+}

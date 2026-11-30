@@ -1,97 +1,125 @@
 {
   "slug": "08-philosophers",
-  "title": "Vectorizing Philosophers",
-  "subtitle": "How the language a thinker spoke shifted under them",
+  "title": "Moral Drift: Ethics, Word by Word",
+  "subtitle": "How the meaning of a word moves while the word stays put",
   "accent": "#6a5a8c",
-  "question": "When a philosopher says <em>substance</em>, how much of what they mean is theirs, and how much is just the century talking?",
+  "layout": "branches",
+  "question": "When a philosopher says <em>duty</em>, how much of what they mean is theirs, and how much is just the century talking?",
   "scope": [
-    "Every philosopher inherits a vocabulary and hands on a different one. The words survive — substance, reason, freedom, subject — while what they point at moves underneath, which is why reading an old argument in a modern sense is the most reliable way to misread it.",
-    "This topic measures that drift instead of asserting it. Texts are embedded in vector space, so a term can be located rather than glossed: near what, in whose work, in which century. A concept becomes a trajectory you can plot.",
-    "Three lenses, because the drift has three shapes. A concept moving across everyone. A thinker moving across a life. A century moving across its own vocabulary."
+    "Every moral philosopher inherits a vocabulary and hands on a different one. The words survive (good, virtue, duty, happiness) while what they point at moves underneath, which is why reading an old argument in a modern sense is the most reliable way to misread it.",
+    "This topic measures that drift instead of asserting it. A large corpus of moral philosophy is embedded and sliced by decade, so a carefully chosen term can be located rather than glossed: near what, in whose work, in which decade. Two questions fall straight out of it (how far has this word travelled, and have these two words moved together or apart) and both are answerable in a number rather than an adjective.",
+    "The next step is to stop asking. Unsupervised structure over the same space should surface drifts nobody thought to look for: clusters of terms that move as a bloc, a decade where a whole region of the vocabulary shifts at once, a word that quietly changes company.",
+    "Three traditions, because a moral word does not drift the same way in all of them. <em>Duty</em> is a role well played for Aristotle, a law reason gives itself for Kant, and a means to the greatest happiness for Mill, and reading them as one word is the error the whole project is built to avoid."
   ],
   "method": [
-    { "name": "Corpus assembly", "note": "Public-domain editions, aligned by work and date of composition rather than date of printing." },
-    { "name": "Diachronic embeddings", "note": "Time-sliced vector spaces, aligned so that a term's position is comparable across centuries." },
-    { "name": "Semantic drift", "note": "Measuring how far a concept travels, and which neighbours it swaps along the way." },
-    { "name": "Translation control", "note": "Comparing translations of the same source, so drift in the translator is not read as drift in the thinker." }
+    {
+      "name": "Corpus assembly",
+      "note": "Public-domain editions, aligned by date of composition rather than date of printing, so a decade means what it says."
+    },
+    {
+      "name": "Diachronic embeddings",
+      "note": "Decade-sliced vector spaces, aligned to each other so a term's position is comparable across the corpus. The decade is the working unit, and it can move."
+    },
+    {
+      "name": "Drift & distance",
+      "note": "How far a term travelled between slices, and whether two terms converged or separated: the two measurements everything else is built on."
+    },
+    {
+      "name": "Unsupervised structure",
+      "note": "Clustering over the aligned spaces to find drifts that were never hypothesised. Where the project is going."
+    },
+    {
+      "name": "Translation control",
+      "note": "Comparing translations of the same source, so drift in the translator is never read as drift in the thinker."
+    }
   ],
   "corpus": [
-    { "k": "Span", "v": "Ancient — 20th c." },
-    { "k": "Unit", "v": "Work · term" },
-    { "k": "Languages", "v": "grc · la · de · fr · en" },
-    { "k": "Status", "v": "Idea" }
-  ],
-  "lenses": [
     {
-      "key": "topic",
-      "label": "By concept",
-      "kind": "facet",
-      "facet": "topic",
-      "blurb": "One concept, tracked across everyone who used it. The lens that makes the drift visible in a single line.",
-      "empty": "No concept has a published trajectory yet."
+      "k": "Span",
+      "v": "Ancient – 20th c."
+    },
+    {
+      "k": "Unit",
+      "v": "Decade · term"
+    },
+    {
+      "k": "Languages",
+      "v": "grc · la · de · fr · en"
+    },
+    {
+      "k": "Method",
+      "v": "Diachronic embeddings"
+    },
+    {
+      "k": "Status",
+      "v": "Skeleton"
+    }
+  ],
+  "gateway": {
+    "label": "Three traditions",
+    "note": "The same method, run over the three great families of moral argument. A term is read inside a tradition, never across all three at once.",
+    "unit": "tradition",
+    "unitPlural": "traditions",
+    "emptyHint": "The tradition is set up; nothing has been published in it yet."
+  },
+  "categories": [
+    {
+      "key": "concept",
+      "label": "Concept trajectories",
+      "note": "one word, many decades",
+      "blurb": "One term, tracked across the whole tradition. The shape the project was built to draw."
     },
     {
       "key": "philosopher",
-      "label": "By philosopher",
-      "kind": "facet",
-      "facet": "philosopher",
-      "blurb": "One thinker's vocabulary across their own career — early work against late, and what they stopped saying.",
-      "empty": "No philosopher has a published profile yet."
+      "label": "Philosopher profiles",
+      "note": "one author",
+      "blurb": "One thinker's vocabulary against their own century: what they used oddly, and what they stopped saying."
     },
     {
-      "key": "era",
-      "label": "By era",
-      "kind": "facet",
-      "facet": "era",
-      "blurb": "A century read as a single speaker. What its philosophy could say, and what it had no word for yet.",
-      "empty": "No period has a published study yet."
+      "key": "period",
+      "label": "Period studies",
+      "note": "one stretch of time",
+      "blurb": "A stretch of decades read as a single speaker: what this tradition could say then, and what it had no word for yet."
+    },
+    {
+      "key": "pairs",
+      "label": "Words against words",
+      "note": "distance between terms",
+      "blurb": "Two terms measured against each other over time: converging, separating, or trading places."
+    },
+    {
+      "key": "misc",
+      "label": "Miscellaneous",
+      "note": "",
+      "blurb": "Method notes, corpus problems, and results that belong to the tradition without belonging to a category."
     }
   ],
-  "facets": {
-    "topic": {
-      "label": "Concept",
-      "order": ["substance", "reason", "freedom", "subject", "justice", "nature", "language", "time"],
-      "values": {
-        "substance": { "label": "Substance", "full": "οὐσία · substantia" },
-        "reason":    { "label": "Reason",    "full": "λόγος · ratio · Vernunft" },
-        "freedom":   { "label": "Freedom",   "full": "ἐλευθερία · libertas · Freiheit" },
-        "subject":   { "label": "The subject", "full": "subiectum · Subjekt" },
-        "justice":   { "label": "Justice",   "full": "δικαιοσύνη · iustitia" },
-        "nature":    { "label": "Nature",    "full": "φύσις · natura" },
-        "language":  { "label": "Language",  "full": "Sprache · langage" },
-        "time":      { "label": "Time",      "full": "χρόνος · tempus · Zeit" }
-      }
+  "sections": [
+    {
+      "key": "virtue",
+      "label": "Virtue Ethics",
+      "full": "Character and the good life",
+      "color": "#7d6ba6",
+      "note": "virtue · character · flourishing",
+      "blurb": "Where the vocabulary is oldest and the drift is hardest to see, because the words are still in everyday use. Virtue, excellence, happiness: terms that feel transparent and are not."
     },
-    "philosopher": {
-      "label": "Philosopher",
-      "order": ["plato", "aristotle", "aquinas", "descartes", "spinoza", "hume", "kant", "hegel", "nietzsche", "wittgenstein", "arendt", "rawls"],
-      "values": {
-        "plato":        { "label": "Plato",        "full": "c.428–348 BCE" },
-        "aristotle":    { "label": "Aristotle",    "full": "384–322 BCE" },
-        "aquinas":      { "label": "Aquinas",      "full": "1225–1274" },
-        "descartes":    { "label": "Descartes",    "full": "1596–1650" },
-        "spinoza":      { "label": "Spinoza",      "full": "1632–1677" },
-        "hume":         { "label": "Hume",         "full": "1711–1776" },
-        "kant":         { "label": "Kant",         "full": "1724–1804" },
-        "hegel":        { "label": "Hegel",        "full": "1770–1831" },
-        "nietzsche":    { "label": "Nietzsche",    "full": "1844–1900" },
-        "wittgenstein": { "label": "Wittgenstein", "full": "1889–1951" },
-        "arendt":       { "label": "Arendt",       "full": "1906–1975" },
-        "rawls":        { "label": "Rawls",        "full": "1921–2002" }
-      }
+    {
+      "key": "duty",
+      "label": "Deontology",
+      "full": "Duty, law and the will",
+      "color": "#5a4a7a",
+      "note": "duty · obligation · dignity",
+      "blurb": "The tradition that defines its words most carefully, and the most deceptive for it: duty and obligation look stable because they are defined, and move anyway when the arguments around them move."
     },
-    "era": {
-      "label": "Period",
-      "order": ["ancient", "medieval", "early-modern", "enlightenment", "nineteenth", "twentieth"],
-      "values": {
-        "ancient":       { "label": "Ancient",       "full": "to 500 CE",   "color": "#8c7a5a" },
-        "medieval":      { "label": "Medieval",      "full": "500–1400",    "color": "#6a5a3e" },
-        "early-modern":  { "label": "Early modern",  "full": "1400–1700",   "color": "#6a5a8c" },
-        "enlightenment": { "label": "Enlightenment", "full": "1700–1800",   "color": "#7d6ba6" },
-        "nineteenth":    { "label": "Nineteenth c.", "full": "1800–1900",   "color": "#5a4a7a" },
-        "twentieth":     { "label": "Twentieth c.",  "full": "1900–2000",   "color": "#4a4a6b" }
-      }
+    {
+      "key": "consequence",
+      "label": "Consequentialism",
+      "full": "Outcomes, pleasure and utility",
+      "color": "#4a4a6b",
+      "note": "utility · pleasure · welfare",
+      "blurb": "The youngest vocabulary and the fastest to drift, because it keeps borrowing from economics. Utility, interest, welfare: words whose meaning was rebuilt more than once in a century."
     }
-  },
-  "publications": []
+  ],
+  "publications": [],
+  "facets": {}
 }

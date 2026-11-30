@@ -1,0 +1,173 @@
+# Off the Record — words the topic model does not get to name a theme with.
+#
+# This is an editorial document, not cleanup. Filtering vocabulary changes what
+# the model can find, so the list is committed and the page says it exists.
+#
+# Three kinds of entry, and only three:
+#
+#   1. Vocal filler. Sung sounds, not subjects. Without these the model finds
+#      hooks instead of themes, because a chorus repeats a sound forty times.
+#
+#   2. Structure markers. LRCLIB transcriptions leave [Verse], [Chorus] and
+#      similar in the text. They describe the transcription, not the song.
+#
+#   3. Slurs. Tyler's early records, Bastard and Goblin above all, use racial
+#      and homophobic slurs heavily, and he has talked publicly about that
+#      period of his writing. An unfiltered top-terms list would therefore put
+#      a slur in 40pt type on a portfolio page. Removing them from the THEME
+#      LABELS is not pretending the words are absent: the page can still say
+#      the early work is saturated with them, as a finding, in prose that
+#      frames it. What it must not do is let a model print one as a heading.
+#
+# Add a word here only if it belongs to one of those three. Do not use this
+# list to tidy away subjects that are uncomfortable but real: money, violence,
+# sex, drugs, grief and loneliness all stay in, because they are what the
+# records are about.
+
+# ── 1. vocal filler ──────────────────────────────────────────────────
+yeah
+yea
+ooh
+ooo
+uh
+uhh
+huh
+hmm
+mm
+mmm
+na
+nah
+la
+lala
+da
+doo
+woo
+whoa
+oh
+ohh
+ay
+ayy
+aye
+ha
+haha
+yo
+uh-huh
+mhm
+skrrt
+brr
+boom
+bam
+ugh
+psh
+shh
+hey
+okay
+ok
+alright
+aight
+yep
+yup
+nope
+gonna
+gotta
+wanna
+tryna
+finna
+ain
+aint
+cause
+cuz
+em
+im
+ive
+dont
+doesn
+didn
+wont
+cant
+couldn
+shouldn
+wouldn
+youre
+youve
+theyre
+thats
+whats
+lets
+gon
+bout
+til
+till
+nigg
+like
+just
+know
+get
+got
+go
+going
+went
+come
+comes
+coming
+came
+say
+says
+said
+tell
+told
+make
+makes
+made
+take
+takes
+took
+want
+wants
+wanted
+need
+needs
+needed
+let
+yeah yeah
+oh oh
+na na
+la la
+
+# ── 2. structure markers left in by transcribers ─────────────────────
+verse
+chorus
+hook
+bridge
+intro
+outro
+interlude
+refrain
+prechorus
+pre-chorus
+post-chorus
+instrumental
+spoken
+sample
+produced
+feat
+featuring
+ft
+
+# ── 3. slurs — excluded from theme labels, see the note at the top ───
+# Listed in the forms that appear in transcriptions, including the
+# variant spellings, because a filter that misses a spelling does nothing.
+nigga
+niggas
+niggaz
+nigger
+niggers
+faggot
+faggots
+fag
+fags
+f_ggot
+retard
+retarded
+tranny
+dyke

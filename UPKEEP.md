@@ -15,7 +15,10 @@ data/projects.json ──(slug)──► projects/<slug>.html
    builds the cards           shared top nav + ← Prev / Next → bar
 
    a TOPIC's page additionally reads its own manifest:
-data/topics/<slug>.json ──► js/topic.js ──► scope · lenses · publications
+data/topics/<slug>.json ──► js/topic.js ──► scope · sections · categories
+                                 │
+                        js/topics/<layout>.js   how the gateway is drawn
+                        css/topics/<slug>.css   how the topic looks
 ```
 
 - **`data/projects.json`** — the list of projects. Controls the cards on the home page
@@ -23,28 +26,58 @@ data/topics/<slug>.json ──► js/topic.js ──► scope · lenses · publi
 - **`projects/<slug>.html`** — one page per project. The body is a blank canvas you
   design freely; the shared header and prev/next bar are injected automatically.
 - **`images/`** — cover images and any other pictures.
-- **`admin/edit.html`** — the control panel. It never saves by itself: it prepares
-  files for you to download and move into the folders above.
-
-The folders you ever move files into: **`data/`**, **`data/topics/`**, **`projects/`**, **`images/`**.
+- **`data/maps/world-110m.svg`** — the world map the Electoral topic is entered
+  through, generated once and committed. One `<path data-iso="ES">` per country,
+  Natural Earth 1 projection. Nothing fetches it at build time; it is just a file.
+- **`admin/edit.html`** — the control panel. Run with `admin/servidor.py` behind it, it
+  writes straight into the folders above: **Save** rewrites `data/projects.json` and any
+  topic manifest you touched, covers land in `images/`, and a new page appears in
+  `projects/`. Nothing goes through the Downloads folder any more.
 
 ---
 
 ## Opening the admin
 
-The admin needs to load `data/projects.json`, which browsers block when you open the
-file directly. So run a tiny local server from the project folder:
+**Double-click `admin/Abrir admin.command`.** It starts the local server and opens the
+console in your browser. Leave the Terminal window it opens alone while you work, and
+close it (or press `Ctrl+C` in it) when you are done.
+
+The same thing, typed:
 
 ```bash
 cd /Users/jimenasanchezcurto/Desktop/GAD3/JimenaSCurto.github.io
-python3 -m http.server 8731
+python3 admin/servidor.py
 ```
 
-Then open **http://localhost:8731/admin/edit.html** in your browser.
-When you're done, stop the server with `Ctrl+C` in that terminal.
+Either way the site is served at **http://127.0.0.1:8731** and the console is at
+**http://127.0.0.1:8731/admin/edit.html** — worth a bookmark. Starting it twice is
+harmless: the second run notices the first and just opens the browser. If 8731 happens
+to be taken by something else, it moves to the next free port and prints the address.
 
-> Everything the admin "downloads" lands in your **Downloads** folder. Your job is to
-> move each downloaded file into the right project folder, then commit.
+> **Never open `admin/edit.html` by double-clicking it in Finder.** A page opened that
+> way runs on `file://`, where the browser forbids it from reading `data/projects.json`,
+> so the console comes up completely empty. If that happens the page now says so in full
+> and tells you what to do instead, rather than looking broken.
+
+The console has three tabs:
+
+| Tab | What it edits |
+| --- | --- |
+| **Projects** | `data/projects.json` — the home page cards and the ← Prev / Next → chain |
+| **Topics** | `data/topics/<slug>.json` — one topic's scope, sections, categories and publications |
+| **Publish** | runs `deploy/publicar.sh` to send the folder to IONOS |
+
+**Save** (or `⌘S`) writes every file you changed, straight into the repo. The button
+says how many files are waiting; when it says *Saved*, the disk matches the screen. The
+browser will also stop you leaving the page with unsaved changes.
+
+> **Read-only mode.** If you open the console any other way — `python3 -m http.server`,
+> or the file double-clicked in Finder — the chip by the title says `read-only`.
+> Everything still edits, but Save hands you files to move by hand and Publish is off.
+> The chip is the thing to check if a save ever seems not to stick.
+
+> The admin never reaches the web: `deploy/publicar.sh` leaves the whole `admin/` folder
+> out of every upload, and the server only answers requests coming from this Mac.
 
 ---
 
@@ -57,17 +90,16 @@ When you're done, stop the server with `Ctrl+C` in that terminal.
    - **Page slug** — the page's filename. Leave it blank to auto-fill from the title,
      or type your own (lowercase, words separated by hyphens, e.g. `07-elections`).
      This becomes `projects/<slug>.html`.
-3. **Set the cover image:** under the card, click the **Cover image** picker and choose
-   a picture.
-   - The preview updates instantly.
-   - The image path is set automatically (e.g. `images/07-elections-cover.png`).
-   - A correctly-named copy **downloads**. → **Move it into the `images/` folder.**
-4. Click **Download projects.json** (top toolbar). → **Replace `data/projects.json`**
-   with the downloaded file.
-5. On that project's card, click **download page HTML**. → **Move the downloaded
-   `<slug>.html` into the `projects/` folder.**
+   - **Status** and **Type** — see TASK 5 and TASK 6. A new row starts as a *planned
+     article*; change it before you forget, because Type decides what kind of page you get.
+3. **Set the cover image:** click **Choose a cover** and pick a picture. It is renamed
+   `<slug>-cover.<ext>`, written into `images/`, and the path is filled in for you.
+4. Click **create the page** at the foot of the card. `projects/<slug>.html` appears —
+   a blank canvas for an article, the topic shell plus a starter manifest for a topic.
+   It refuses to overwrite a page that already exists, so the button is always safe.
+5. Press **Save** (`⌘S`).
 6. Open `projects/<slug>.html` in your editor and build the page — see **TASK 4**.
-7. Commit and push — see **Publishing** at the bottom.
+7. Commit, and publish — see **Publishing** at the bottom.
 
 After this, the new card shows on the home page, links to the new page, and the
 ← Prev / Next → links on the neighbouring pages update on their own.
@@ -76,11 +108,11 @@ After this, the new card shows on the home page, links to the new page, and the
 
 ## TASK 2 — Change a cover, title, tags, or description (no page rewrite)
 
-1. Open the admin. Edit the fields on the card.
-2. To swap the cover: use the **Cover image** picker again → move the downloaded image
-   into `images/`.
-3. Click **Download projects.json** → replace `data/projects.json`.
-4. Commit and push.
+1. Open the admin. Click the card to expand it, and edit the fields.
+2. To swap the cover: use **Choose a cover** again — the new file is written into
+   `images/` under the same name-from-slug rule.
+3. Press **Save** (`⌘S`).
+4. Commit, and publish.
 
 (You do **not** touch the page file for data-only edits like these.)
 
@@ -88,13 +120,13 @@ After this, the new card shows on the home page, links to the new page, and the
 
 ## TASK 3 — Reorder or remove a project
 
-**Reorder:** drag a card by the `⠿` handle into the position you want. Then
-**Download projects.json** → replace `data/projects.json` → commit. The cards **and**
-the Prev/Next order both follow the new order.
+**Reorder:** drag a card by the `⠿` handle into the position you want, then **Save**.
+The cards **and** the Prev/Next order both follow the new order.
 
-**Remove:** click **remove** on the card → **Download projects.json** → replace
-`data/projects.json`. Then delete the leftover `projects/<slug>.html` file yourself
-(the admin can't delete files). Commit.
+**Remove:** click **remove project** at the foot of the card, then **Save**. The row
+leaves `projects.json`; the page and the cover stay on disk, on purpose. Delete
+`projects/<slug>.html` yourself if you really want it gone — the admin never deletes a
+page you might have spent a week designing.
 
 ---
 
@@ -145,7 +177,7 @@ link is whether `projects/<slug>.html` exists: no page, and the card reads
 "forthcoming" and cannot be clicked.
 
 That is deliberate. A topic is worth showing while it is still an idea — its
-scope and its index of lenses are readable work in their own right. An article
+scope and its index of ways in are readable work in their own right. An article
 you are not ready to show simply has no page yet.
 
 > **To keep something genuinely unpublished, leave its page out of
@@ -158,16 +190,67 @@ you are not ready to show simply has no page yet.
 
 ---
 
-## TASK 6 — The two project types
+## TASK 6 — The four things that decide where a project shows up
 
-Every project is one of two things, and the difference is not cosmetic.
+Every project row carries four independent settings. They do different jobs and
+none of them is cosmetic.
+
+| Axis | Values | What it decides |
+|---|---|---|
+| **Status** | completed · in progress · planned | The orb and the word on the card. A label, never a gate. |
+| **Type** | standalone article · topic | Which kind of page it has, and which group it falls into. |
+| **Highlighted** | on / off, **three at most** | Whether it is lifted to the top of the home page. |
+| **Local** | on / off | Whether the project exists on the published site at all. |
+
+### Local only
+
+`"local": true` on a project row keeps that work on this Mac and off
+`portfolio.jimenascurto.com`. Both halves of that are real, and they are two
+different mechanisms, so neither can be forgotten:
+
+- **The card.** `js/gallery.js` draws it here, with a dashed *LOCAL ONLY* tag at
+  its top right, and does not draw it on the live site at all. It is dropped
+  before anything counts it, so the project count, the filters and the group
+  headings never hint that something is missing. "Here" means `file://`,
+  `localhost`, `127.0.0.1` or a `.local` / `.test` host. Anything else is
+  treated as public, which is the safe way round: a new domain hides the
+  local-only work by default rather than exposing it.
+- **The files.** `deploy/publicar.sh` reads the same flag and adds
+  `projects/<slug>.html`, `data/topics/<slug>.json`, `css/topics/<slug>.css` and
+  `images/<slug>-*` to its exclude list, so the page is not reachable by typing
+  its URL either. The rehearsal prints which slugs it is holding back.
+
+Today exactly one project uses it: **01 Mapping the Rhetoric**, parked while the
+Congress work is rebuilt. It is a normal project here in every other respect.
+
+> If you ever publish from somewhere other than `deploy/publicar.sh`, this second
+> half does not happen. Use the script (or the admin's Publish tab, which runs it).
+
+### Highlighted projects
+
+The home page's §01 has three groups, in this order:
+
+1. **Highlighted Projects** (up to three), chosen by hand. Either type may be here.
+2. **Topics** — the recurrent publications.
+3. **Selected Works** — the standalone articles.
+
+Ticking **Highlighted** on a project row moves it into the first group *and takes
+it out of the group it would otherwise sit in*, so no card is ever on the page
+twice. The admin refuses a fourth tick and tells you which three are spending the
+slots; a publication inside a topic cannot be highlighted at all, because it does
+not appear on the home page in the first place. If `projects.json` is edited by
+hand past three, the site shows the first three and the admin says so on load.
+
+### The two project types
+
+The type difference, in full:
 
 | | **Standalone article** | **Topic** (recurrent publication) |
 |---|---|---|
 | What it is | One finished piece of work | A bank of publications, each with its own page |
 | Type field | `article` | `series` |
-| Card on the home page | **Square**, under *Standalone Articles* | **Wide**, under *Topics* |
-| Its page | A blank canvas you design | The topic shell, driven by a manifest (TASK 9) |
+| Card on the home page | **Square**, under *Selected Works* | **Wide**, under *Topics* |
+| Its page | A blank canvas you design | The topic shell, driven by a manifest (TASK 7) |
 | Card says | "read →" | "enter the topic →" |
 
 A third thing exists: a **publication of a topic**. That is an `article` whose
@@ -188,108 +271,205 @@ the scope and the index are worth reading before any publication exists.
 
 ## TASK 7 — Add or change a topic's manifest
 
-A topic page is nearly empty HTML. Everything it shows lives in
-**`data/topics/<slug>.json`**. Editing a topic means editing that file.
+A topic page is nearly empty HTML. Everything it **says** lives in
+**`data/topics/<slug>.json`** — and that file has its own tab in the admin.
+Everything it **looks like** beyond the shared shell lives in
+`css/topics/<slug>.css`.
+
+Open **Topics**, pick the topic in the left rail, and every part of the manifest is a
+panel: *Masthead*, *Scope*, *Method*, *The corpus*, *Gateway*, *Sections*,
+*Categories*, *Facets*, *Publications*. Add and remove rows with the buttons,
+reorder with ▲ ▼, then **Save**.
+
+### The model: sections, then categories
+
+A topic has **two levels**, and it may use one or both.
 
 ```
+SECTION      the first choice the reader makes
+             a country · a road through the collection · a branch of philosophy
+   └─ CATEGORY   the kinds of piece that section holds
+                 post-election analysis · tracking · party leaders · …
+        └─ PUBLICATION   names one section and one category
+```
+
+A topic with **no sections** — *Mapping the Rhetoric* — puts its categories
+straight on the page and skips the first choice entirely.
+
+**The rule about empty things**, and it is the important one:
+
+- A **category** with nothing published in it is **never printed. Anywhere.**
+  Not as a heading, not as an empty list. The page only ever shows what is
+  really there. When *every* category on a page is empty, the page says so once,
+  properly, and prints what it is waiting for as a quiet index.
+- A **section** is **always** listed in the gateway, empty or not — that is what
+  keeps the structure of a topic walkable before any of it is written. An empty
+  one is marked quiet and says "laid out" rather than "open".
+
+The practical consequence: **categories can be as aspirational as you like.**
+An empty one costs the reader nothing, so declare the shape of a topic on day one.
+
+### The manifest, key by key
+
+```jsonc
 {
   "title", "subtitle"       what the masthead says
-  "accent"                  one hex. Tints every rule, pill and swatch
-                            on the page. This is the topic's identity.
+  "accent"                  one hex — tints every rule and swatch on the page
+  "layout"                  how the gateway is DRAWN (below)
   "question"                the standfirst, set large against the accent rule
   "scope"                   an array of paragraphs — why this is a topic
   "method"                  [{ name, note }] — the sidebar's method list
   "corpus"                  [{ k, v }] — the little facts grid
-  "lenses"                  the ways in (below)
-  "facets"                  the taxonomy each lens groups by (below)
+  "gateway"                 the wording around the first choice (below)
+  "sections"                the first level (below)
+  "categories"              the second level (below)
+  "facets"                  extra taxonomy a page's own script may read (below)
   "publications"            what has actually been published (below)
 }
 ```
 
-### Lenses — the ways into a topic
+### Layouts — how the gateway is drawn
 
-A lens is an axis a reader can explore the topic along. Two kinds:
+`"layout"` picks the picture the first choice is drawn as. Each one is a script at
+`js/topics/<layout>.js`, loaded by the page *before* `js/topic.js`:
+
+| layout | Used by | The gateway is… |
+|---|---|---|
+| `map` | Electoral Analysis | A world map. Countries with a section are coloured; hovering one says what is in it. |
+| `roads` | Museo del Prado | Seven routes curving out of one origin to seven plates. |
+| `branches` | Vectorizing Philosophers | Three cards, each with its own schematic drift figure. |
+| `chamber` | Mapping the Rhetoric | *No gateway* — the categories are the page. The hemicycle is the background. |
+
+> **Reading Spanish Politics is not in this table.** It does not use the topic
+> shell at all: it has its own pages, its own stylesheet and its own face. See
+> *A project with its own branding*, below.
+
+A layout whose script is missing degrades to a plain index of sections, so a
+half-finished layout never breaks a page.
+
+### Sections — the first choice
 
 ```jsonc
-// Group publications by the values of one facet.
-{ "key": "party", "label": "By party", "kind": "facet", "facet": "party",
-  "blurb": "shown under the switcher", "empty": "shown when nothing is published" }
-
-// A flat list of publications whose "kind" matches.
-{ "key": "notes", "label": "Notes", "kind": "kind", "match": "note",
-  "blurb": "…", "empty": "…",
-  "link": { "label": "Read the Substack", "href": "https://…" } }
+"sections": [
+  { "key": "es",                    // used by publications and by the URL: …#/es
+    "label": "Spain",
+    "full": "España",               // the small line under the name
+    "color": "#c60b1e",             // takes over the page when this section is open
+    "color2": "#f1bf00",            // optional — the other half of the flag bar
+    "iso": "ES",                    // the "map" layout only: ISO 3166-1 alpha-2
+    "note": "General · autonómicas · europeas",
+    "blurb": "the paragraph on the card and at the top of its page",
+    "categories": [ … ] }           // optional — overrides the topic's list
+]
 ```
 
-The first lens in the array is the one the page opens on.
+Opening a section is `#/<key>` on the same page — one document, two views.
+Its `color` becomes the page's accent while it is open, which is what makes the
+Spain page red and the *By symbology* page crimson without a line of per-page CSS.
 
-### Facets — the taxonomy
+**Own categories.** A section may carry its own `categories`, which replace the
+topic's for that section only. The Prado's roads use this: *by era* holds periods,
+*by painter* holds painters. Everywhere else, leave it empty and the topic's list
+applies to every section.
+
+### Categories — the kinds of piece
 
 ```jsonc
-"facets": {
-  "party": {
-    "label": "Parliamentary group",
-    "order": ["PSOE", "PP"],          // controls display order
-    "values": {
-      "PSOE": { "label": "PSOE", "full": "Partido Socialista…",
-                "color": "#E30613" }   // optional; tints this cell
-    }
-  }
-}
+"categories": [
+  { "key": "post-election",              // what a publication names
+    "label": "Post-election analysis",   // the heading
+    "note": "with official results",     // the small line beside it
+    "blurb": "one or two lines underneath" }
+]
 ```
-
-A facet lens prints its whole taxonomy whether or not anything is published
-under it, so the page is a navigable index of the topic's structure from day
-one and fills in as work lands.
-
-**Borrowed colours.** A lens can take its accents from *another* facet with
-`"accentFrom"`. That is how each deputy in *Mapping the Rhetoric* is tinted with
-the colour of the group they sit with: the deputy's entry carries
-`"party": "PSOE"`, the lens carries `"accentFrom": "party"`, and the colour is
-looked up there. Anything with no colour falls back to the topic's accent.
-
-> The party colours in `01-congress.json` are the usual brand values, typed by
-> hand. If any is wrong, it is one hex in that file.
 
 ### Publications
 
 ```jsonc
 "publications": [
-  { "slug": "09-psoe-framing",   // → projects/09-psoe-framing.html
+  { "slug": "09-generales-2023",   // → projects/09-generales-2023.html
     "num": "01", "title": "…", "desc": "…",
-    "status": "completed",       // "idea" hides it everywhere
-    "kind": "finding",           // matched by a kind lens
+    "status": "completed",         // "idea" hides it everywhere
     "date": "2026",
-    "facets": { "party": ["PSOE"], "deputy": ["…"] } }
+    "section": "es",               // which country / road / branch
+    "category": "post-election" }  // which heading it appears under
 ]
 ```
 
-A publication appears under every facet value it lists, so one piece can sit in
-several lenses at once. It becomes a link only once its page exists.
+A publication becomes a link only once its page exists. The admin flags one that
+names no section or no category, because such a publication has nowhere to appear.
 
 **Two lists, one job:** a publication listed here also needs a row in
 `data/projects.json` (Type = *standalone article*, Part of topic = the topic's
 slug) if you want its ← Prev / Next → bar to chain properly. The manifest drives
 the topic page; `projects.json` drives navigation.
 
+### Facets — extra taxonomy
+
+`"facets"` is a place to keep structured data a topic's *own script* wants. The
+shared engine never prints it. Today exactly one thing uses it: the Congress
+hemicycle is drawn from the `party` facet's colours and seat counts.
+
+```jsonc
+"facets": {
+  "party": {
+    "label": "Parliamentary group",
+    "order": ["PP", "PSOE"],                       // display order
+    "values": {
+      "PSOE": { "label": "PSOE", "full": "Partido Socialista…",
+                "color": "#E30613", "seats": 121 }
+    }
+  }
+}
+```
+
+> The party colours and seat counts in `01-congress.json` are typed by hand from
+> the current legislature. If one is wrong, it is one line in that file — and the
+> hemicycle redraws itself from it, because the picture is generated, not drawn.
+
 ---
 
 ## TASK 8 — Start a new topic
 
 1. In the admin, add a project and set **Type = topic (recurrent publication)**.
-2. Give it a slug, then **Download page HTML**. You get *two* files:
-   - `<slug>.html` → move into `projects/`
-   - `<slug>.json` → move into `data/topics/`
-3. Open the JSON and fill in the scope, the accent, and at least one lens.
-4. Commit. The topic is live, with an honest empty state, before a single
-   publication exists.
+2. Give it a title and a slug, then click **create the page**. You get *two* files at
+   once: `projects/<slug>.html` (the shell) and `data/topics/<slug>.json` (a starter
+   manifest with two categories and no publications).
+3. Switch to **Topics** — the new topic is in the rail. Fill in the scope, the accent,
+   the categories, and the sections if the topic has any.
+4. Pick a **Layout** in *Masthead*. `chamber` (no gateway) is the default and needs
+   nothing else; the other three each want their script to already exist.
+5. Optionally write `css/topics/<slug>.css` to give the topic its own look. The page
+   already links it; until the file exists the topic simply wears the shared shell,
+   which is a complete, finished page. Write it against
+   `body[data-layout="<layout>"]`, which `js/topic.js` sets from the manifest.
+6. **Save**, then commit. The topic is live, with an honest empty state, before a
+   single publication exists.
+
+### Adding a publication to a topic
+
+A publication needs a row in **two** places, and the admin keeps them together:
+
+1. In **Topics → Publications**, click **+ add publication** and fill it in. Give it the
+   slug its page will have.
+2. Click **add its row to projects.json** on that publication — it creates the matching
+   project row with *Part of topic* already pointing at this topic, so the ← Prev / Next →
+   bar chains between the topic's publications rather than the home page's projects.
+3. In **Projects**, find that new row and click **create the page**.
+4. **Save.** Until the page exists the publication reads *forthcoming* and cannot be
+   clicked, so nothing on the site ever leads to a 404.
 
 ---
 
 ## TASK 9 — Add a painting to the hero
 
-The hero cycles through a roster of paintings. The scanner bar takes 12 seconds
-to sweep the canvas; when it reaches the bottom, the next painting fades in.
+The hero cycles through a roster of paintings. The scanner bar takes **15 seconds**
+to sweep the canvas; when it reaches the bottom the next painting takes over —
+the outgoing plate drifts up and softens as the incoming one settles out of a
+blur, a single pass of light crosses the canvas, and the read-outs are held back
+a beat so they land on a picture that is already in focus. All of that is one
+swap, timed off `--scan-dur` in `css/styles.css`. Change that one value and the
+whole rotation changes pace with it.
 
 1. Crop the picture to **924 × 1072** (the portrait frame) keeping the main
    subject in view, save it as a `.webp` under about 260 KB, and drop it in
@@ -308,6 +488,14 @@ to sweep the canvas; when it reaches the bottom, the next painting fades in.
 
 Nothing else changes: the order in the array is the order they appear.
 
+### The note in the margin
+
+Under the frame there is a pencilled aside with an arrow curling back up into the
+picture, saying that the scanner is the next project and is not finished. It is
+plain markup in `index.html` (`.plate-aside`) with its Spanish in `js/i18n.js`
+under `hero.aside` — change the sentence, the link, or delete the whole `<aside>`
+and nothing else notices.
+
 ---
 
 ## TASK 10 — Change the English or the Spanish
@@ -324,6 +512,22 @@ Anything without a Spanish entry simply stays in English, so a half-finished
 translation never breaks the page. Project cards come from `data/projects.json`
 and are **not** translated yet — they read in English in both languages.
 
+**Reading Spanish Politics works differently**, because its pages load nothing from
+the rest of the site (see *A project with its own branding*). Its five pages share
+**`js/sp-i18n.js`**, which keeps the same choice under the same key, so a visitor who
+picks ES on the home page lands on the hub in Spanish, and the other way round.
+
+- **Words written in a page's HTML** carry their Spanish on the same element:
+  `<p data-es="Texto">Text</p>`, or `data-es-html` when the Spanish holds markup
+  (`<i>`, `<a>`), and `data-es-alt`, `data-es-aria`, `data-es-title`,
+  `data-es-content` for those attributes. Edit the pair together.
+- **Words the page's script draws** (headings written by rule, chart labels, the
+  tooltips) are in that page's own script, each as an English and Spanish pair.
+- **Words that come from data**: the hub manifest gives each object an `es` block
+  holding only its Spanish words (`"es": {"label": "…"}`); a snapshot carries its
+  labels in both languages, written by its build script.
+- `?lang=es` (or `?lang=en`) on a link opens the page in that language for that visit.
+
 ---
 
 ## Two rules that keep everything working
@@ -333,47 +537,362 @@ and are **not** translated yet — they read in English in both languages.
    rename the other. The admin keeps them in sync automatically; just don't rename a
    file by hand without updating its slug.
 2. **Commit the JSON and the page file together.** A card whose page file is missing
-   will 404; a page file with no matching card gets no Prev/Next links.
+   reads *forthcoming*; a page file with no matching card gets no Prev/Next links. The
+   Projects tab counts both for you: the legend at the top says how many rows are
+   without a page.
 
 ---
 
-## Publishing (commit & push)
+## Publishing
 
-The site deploys from the `main` branch via GitHub Pages. After moving your downloaded
-files into place:
+Two separate acts, in whichever order you like.
+
+**Onto the web.** The live site is the IONOS web space behind
+`portfolio.jimenascurto.com`. From the admin's **Publish** tab: click
+**Rehearse** first — it lists exactly what would be uploaded and writes nothing — read
+the list, then click **Publish to IONOS**. On a normal day the list is the handful of
+files you actually touched. If it lists hundreds and you changed one, stop and find out
+why. The same thing from a terminal, if you prefer:
+
+```bash
+bash deploy/publicar.sh --ensayo   # rehearsal
+bash deploy/publicar.sh            # for real
+```
+
+Full details, including what is never uploaded and what to do when it complains, are in
+**PUBLICAR.md**.
+
+**Why a visitor never sees yesterday's version.** `.htaccess` at the root of the
+repository goes up with everything else and tells browsers how long they may trust a
+saved copy: pages, scripts, styles, data and drawn covers are checked with the server
+before every use (a tiny "not modified" answer when nothing changed), pictures after
+at most an hour, fonts after a week. Without it Apache sends no rule and a browser
+guesses, which once kept a days-old version on screen. Leave it in place; if you ever
+replace a picture under the same name, it can take up to an hour to show.
+
+**Into history.** GitHub is your way back, and IONOS never looks at it:
 
 ```bash
 cd /Users/jimenasanchezcurto/Desktop/GAD3/JimenaSCurto.github.io
 git add -A
-git status          # check the files you moved are staged
+git status          # check what you changed is staged
 git commit -m "Add/update project: <short description>"
 git push
 ```
-
-Give GitHub Pages a minute, then refresh the live site.
-
----
-
-## Quick reference — where each downloaded file goes
-
-| The admin downloads… | You move it to… |
-| --- | --- |
-| `projects.json` | `data/projects.json` (replace) |
-| `<slug>.html` | `projects/` |
-| `<slug>-cover.<ext>` (cover image) | `images/` |
 
 ## Quick reference — which files do what
 
 | File | Role | Edit by hand? |
 | --- | --- | --- |
 | `data/projects.json` | Project list + order | No — use the admin |
+| `data/topics/<slug>.json` | One topic: scope, sections, categories, publications | No — use the admin's Topics tab |
+| `data/maps/world-110m.svg` | The world map the Electoral topic is entered through | No — generated once |
 | `projects/<slug>.html` | One project's page | Yes — the body only |
 | `images/` | Covers & pictures | Drop files in |
-| `admin/edit.html` | Control panel | No |
+| `admin/edit.html`, `admin/admin.js` | The control panel | No |
+| `admin/servidor.py` | The local server behind it — never uploaded | No |
+| `admin/Abrir admin.command` | Double-click launcher for the two above | No |
+| `deploy/publicar.sh` | Sends the folder to IONOS — see PUBLICAR.md | No |
 | `js/header.js`, `css/header.css` | Shared header + nav | No |
 | `js/gallery.js` | Home-page cards | No |
-| `js/topic.js`, `css/topic.css` | The topic page shell | No |
-| `data/topics/<slug>.json` | One topic: scope, lenses, publications | Yes — see TASK 7 |
+| `js/topic.js`, `css/topic.css` | The topic page shell — shared by all four | No |
+| `js/topics/<layout>.js` | How one kind of gateway is drawn | No |
+| `css/topics/<slug>.css` | One topic's own look | Yes — see TASK 7 |
+| `build/surveys_29n.py` | Writes `data/spain/surveys-29n.json` from the portfolio's copy of the Observatorio | Yes |
+| `build/copy_observatorio.py` | Refreshes that copy from the Observatorio, on request only | No |
+| `build/observatorio/` | The copy itself (method code and CIS data), never uploaded or committed | No |
+| `js/sp-i18n.js`, `css/sp-lang.css` | English / Spanish on the five Reading Spanish Politics pages | No |
+| `js/surveys-29n.js`, `css/surveys-29n.css` | The *Keeping up with the Surveys* screen | Yes |
+| `js/spanish-politics.js`, `css/spanish-politics.css` | The *Reading Spanish Politics* hub | Yes |
+| `css/archivo.css`, `assets/fonts/` | Archivo, self-hosted; that project's only face | No |
+| `DESIGN.md` | Both visual worlds, and which files each governs | No |
 | `js/orbs.js` | Status orbs | No |
 | `js/paintings.js` | Hero painting roster | Yes — see TASK 9 |
 | `js/i18n.js` | The Spanish half of the site | Yes — see TASK 10 |
+
+---
+
+## Pictures that are not yours
+
+Any cover that came from somewhere else carries its source **on the picture**, the
+way a newspaper prints a credit under a photograph. Two fields do it:
+
+```jsonc
+// in data/projects.json, on the project row
+"img":          "images/02-spanish-politics-cover.webp",
+"imgCredit":    "The Objective (illustration generated with AI)",
+"imgCreditUrl": "https://theobjective.com/…"
+```
+
+and, on a *Reading Spanish Politics* reading, `coverCredit` / `coverCreditUrl` on
+its section in the manifest. A topic may also list anything borrowed in a `credits` block in its
+manifest, which prints in the aside under *The corpus*:
+
+```jsonc
+"credits": [
+  { "what": "Cover illustration", "who": "The Objective (generated with AI)",
+    "where": "From Daniel Capó's column of 21 October 2026, used with credit",
+    "url": "https://…" }
+]
+```
+
+**A picture with no credit says so, in red.** The card and the plate both print
+*CREDIT PENDING* where the source should be, because a borrowed picture going up
+silently is the one failure worth making impossible to miss. A `.svg` cover is
+assumed to be drawn here and is never asked for a credit.
+
+Every cover in *Reading Spanish Politics* is borrowed and credited, on its card and
+in the hub's *Pictures* list:
+
+- the topic's own: The Objective's (AI-generated, from Daniel Capó's column);
+- *Keeping up with the Surveys*: a collage by **Mario Trigo** over a photograph by
+  **Darío Ribelo**, made for Pere Ortín's «Maricarmen convoca elecciones»
+  (Catalunya Plural, 7 October 2026);
+- *Citizen's Worries*: Jacques-Louis David's *Tennis Court Oath* drawing (1791),
+  public domain;
+- *Spaniards Born Abroad*: Ventura Álvarez Sala's *Emigrantes* (1908), Museo del
+  Prado, public domain (the photograph is the Prado's);
+- *Who Votes for Each Party*: Norman Rockwell's *Breakfast Table Political
+  Argument*, the *Saturday Evening Post* cover of 30 October 1948. **This one is
+  still under copyright** (© SEPS, licensed through Curtis Licensing): the credit
+  names it, but a credit is not a licence.
+
+Each borrowed picture has a `.webp.json` beside it in `images/` recording where it
+came from and what was done to it. A credit that names two people and a paper is
+long, which is why `.tp-plate-credit` is set at 8px and tight: it has to fit whole.
+If you ever lengthen one, check it on the plate rather than trusting the ellipsis.
+
+---
+
+## A project with its own branding
+
+Most project pages wear the site's world: the parchment, Cormorant, the shared
+header. **Reading Spanish Politics does not.** Its two pages are a separate piece
+of design with their own face and their own palette, and they load none of the
+site's stylesheets or scripts:
+
+```
+projects/02-spanish-politics.html          the hub
+  css/archivo.css                          the face, self-hosted, shared
+  css/spanish-politics.css                 near-black, the title set to the measure
+  js/spanish-politics.js                   reads data/topics/02-spanish-politics.json
+
+projects/02-keeping-up-with-the-surveys.html   the reading
+  css/archivo.css
+  css/surveys-29n.css                      pale ground, white cards
+  js/surveys-29n.js                        reads data/spain/surveys-29n.json
+
+projects/02-citizens-worries.html          the second reading
+  css/archivo.css
+  css/citizens-worries.css                 the dashboard's light, as a long read
+  js/citizens-worries.js                   reads data/spain/worries-23j-29n.json
+
+projects/02-born-abroad.html               the third reading
+  css/archivo.css
+  css/born-abroad.css                      the dashboard's light, one screen, a globe
+  js/born-abroad.js                        reads data/spain/born-abroad.json
+                                           and data/spain/born-abroad-globe.json
+
+projects/02-who-votes.html                 the fourth reading
+  css/archivo.css
+  css/who-votes.css                        the dashboard's light, a long read
+  js/who-votes.js                          reads data/spain/who-votes.json
+```
+
+All five also load `js/sp-i18n.js` and `css/sp-lang.css`: the EN / ES switch at
+the right of each page's top bar (see TASK 10).
+
+One face (**Archivo**, variable, served from `assets/fonts/`), two lights: the hub
+near-black, the dashboard pale. That is what makes them one project while they
+look nothing like each other, and nothing like the rest of the site.
+
+**What this means in practice.**
+
+- `js/topic.js`, `css/topic.css` and `js/header.js` are not involved. Editing them
+  cannot change these two pages, and changing these two pages cannot break the
+  other topics. The old `dossier` gateway layout was deleted when the hub stopped
+  using the shell.
+- The hub still says only what **`data/topics/02-spanish-politics.json`** says, so
+  the admin's Topics tab still owns the content. It reads `title`, `subtitle`,
+  `credits`, `correction`, and each `sections` entry (`label`, `full`, `cover`,
+  `coverAlt`, `coverCredit`, `coverCreditUrl`, `page`, `facts`, `preview`). Each of
+  those carries its Spanish in an `es` block beside it; the admin edits the English
+  and keeps the `es` blocks as they are, so change a Spanish line in the file itself.
+- A reading's figures on the hub card are read **live from the reading's own data
+  file** (`preview.data`), so the card cannot claim 82 polls on a week the
+  snapshot says 94. The `facts` in the manifest are the fallback if that file
+  cannot be read.
+- There is no prev/next bar on either page. The hub is reached from the home page;
+  the reading is reached from the hub, and goes back to it from the top left.
+- The design system behind all of this is recorded in **DESIGN.md**, which
+  describes both worlds and says which files each one governs.
+
+---
+
+## The portfolio's own copy of the Observatorio
+
+The four Spanish politics snapshots below are written by scripts in `build/` that run
+the Observatorio's method on the Observatorio's data. They do **not** read the
+Observatorio itself: they read the portfolio's own copy, in **`build/observatorio/`**,
+so the two projects can change independently. Editing the Observatorio (its code, its
+CIS data, its polls) changes nothing here until you decide it should; editing the copy
+changes nothing there.
+
+```
+build/observatorio/
+  backend/observatorio/       the method: settings, storage, CIS, domain, ingest, core,
+                              and their config/ (the copy's own; edit it here freely)
+  herramientas/               cis_contraste_provincial.py
+  backend/datos_app/          cis.sqlite, observatorio.sqlite, observatorio_datos.sqlite,
+                              partidos.json (about 140 MB)
+  COPIED.json                 when the data and the code were last copied
+```
+
+The one bridge between the two is **`build/copy_observatorio.py`**, and it only runs when
+you run it:
+
+```bash
+python3 build/copy_observatorio.py --dry-run   # say what would be copied
+python3 build/copy_observatorio.py             # take the Observatorio's newer data
+python3 build/copy_observatorio.py --code      # ...and its method code too
+```
+
+By default it copies **data only**, so any change you made to the method in the copy
+survives; `--code` replaces the copy's method with the Observatorio's. It never writes
+inside the Observatorio, and never copies `secretos.json`. After a copy, re-run the
+build scripts below and publish.
+
+`build/observatorio/` is in `.gitignore` (the CIS database is over GitHub's 100 MB limit,
+and the Observatorio's code is not the portfolio's to publish), and `deploy/publicar.sh`
+never uploads `build/`. So the copy lives on this Mac only: on a fresh clone, run
+`python3 build/copy_observatorio.py --code` once before any build.
+
+---
+
+## The 29-N polling snapshot
+
+*Keeping up with the Surveys* is a static page on a shared web space, so it cannot
+query anything. It reads one file:
+
+```
+data/spain/surveys-29n.json      one row per published poll, plus the 2023 result
+```
+
+written by **`build/surveys_29n.py`**, which reads the poll base in the portfolio's
+copy of the Observatorio (see above) and prints a summary of what it found:
+
+```bash
+python3 build/surveys_29n.py --dry-run   # print the summary, write nothing
+python3 build/surveys_29n.py             # write the snapshot
+```
+
+To catch up with new polls: `python3 build/copy_observatorio.py`, then this script,
+then publish. The
+window is fixed in the script: from the convocation (5 October 2026) to the last
+day a poll may legally be published (23 November 2026, five days before the vote,
+LOREG art. 69.7). The page itself does the arithmetic, and the one decision worth
+knowing is at the top of `js/surveys-29n.js`: a week's figure is each house's
+**last** poll of that week averaged across houses, so a daily tracking poll cannot
+outvote six other houses.
+
+---
+
+## The worries snapshot (23-J to 29-N)
+
+*Citizen's Worries* reads one file:
+
+```
+data/spain/worries-23j-29n.json  the twelve most named worries, by year, by study, by age,
+                                 by birthplace, and split by electorate
+```
+
+written by **`build/worries_29n.py`**, which runs the Observatorio's aggregation of
+«España tras el 23J» (`backend/observatorio/cis/foto_actual.py`, in the portfolio's copy)
+on the CIS microdata with its corrected weights. The data service checks its schema when
+it opens a database, so the script copies the three databases it needs into a temporary
+folder, works there, and deletes the copies: not even the portfolio's copy is written.
+
+```bash
+python3 build/worries_29n.py --dry-run   # print the summary, write nothing
+python3 build/worries_29n.py             # write the snapshot
+```
+
+Re-run it if a new CIS study lands before 29-N. Year 3 is always the twelve months that
+end with the latest study, so the page moves with it; every headline on the page is a
+rule over the data (top of `js/citizens-worries.js`), so a rebuilt snapshot cannot leave
+a stale sentence behind. The cover is David's 1791 drawing of the Tennis Court Oath,
+public domain; its origin is recorded in `images/02-citizens-worries-cover.webp.json`
+and its credit is printed under it on both pages.
+
+---
+
+## The born-abroad snapshot (Españoles nacidos fuera)
+
+*Españoles nacidos fuera* reads two files and the hub shows one picture, all written by
+**`build/born_abroad_29n.py`**:
+
+```
+data/spain/born-abroad.json        the countries, their regions and continents, each with
+                                   its recalled 23-J vote and its vote in each half
+data/spain/born-abroad-globe.json  the globe: about 11,000 land dots from data/maps/
+                                   world-110m.svg, and each country's centre
+images/02-born-abroad-cover.svg    a drawn plate from the same globe (the hub now shows
+                                   Álvarez Sala's Emigrantes instead; kept as an alternative)
+```
+
+It runs chapter 3 of «España tras el 23J» from the portfolio's copy of the Observatorio,
+on temporary copies of its databases, as the worries script does.
+
+```bash
+python3 build/born_abroad_29n.py --dry-run   # print the summary, write nothing
+python3 build/born_abroad_29n.py             # write the snapshot and the plate
+```
+
+Who is shown is a rule, not a list: a country needs 80 interviews (the Observatorio's own
+listing) and 40 decided voters in each half of the window. A rebuild can add or drop a
+country by itself. The world map is Natural Earth, d3's Natural Earth projection fitted to
+1000 x 520; the script inverts that projection to place the dots, so do not swap the map
+file for one in another projection without changing `_ne_inverse`.
+
+The page is one screen at 1100 x 700 and up, and stacks below that. A country can be
+linked to: `02-born-abroad.html#VE` opens Venezuela.
+
+---
+
+## The who-votes snapshot (Quién vota a cada partido)
+
+*Quién vota a cada partido* reads one file, and the hub shows one picture, both written by
+**`build/who_votes_29n.py`**:
+
+```
+data/spain/who-votes.json        every electorate's size, and each party's vote and make-up
+                                 by age, sex, education, class, occupation, religion, income,
+                                 town size, birthplace and ideology, in each of three years
+images/02-who-votes-cover.svg    a drawn plate: the all-adults bar, Year 1 into Year 3
+                                 (the hub now shows Rockwell's cover instead; kept as an alternative)
+```
+
+It runs chapter 1 of «España tras el 23J» from the portfolio's copy of the Observatorio,
+on temporary copies of its databases.
+
+```bash
+python3 build/who_votes_29n.py --dry-run   # print the summary, write nothing
+python3 build/who_votes_29n.py             # write the snapshot and the plate
+```
+
+The page follows one party at a time; `02-who-votes.html#vox` opens it following VOX. With
+no link it follows the largest electorate in Year 3. Every heading and fact is a rule over
+the data (in `js/who-votes.js`), so a rebuilt snapshot rewrites them itself.
+
+---
+
+## House style: no em dashes
+
+Nothing a reader sees on the site uses an em dash (—). Use **parentheses** for an
+aside, and a comma, colon or semicolon only where parentheses would read badly.
+Separators in titles, captions and labels use a middot (·); numeric and date ranges
+use an en dash (–).
+
+This applies to `index.html`, every `projects/<slug>.html`, the manifests under
+`data/`, the Spanish strings in `js/i18n.js`, and the admin's own interface copy.
+Code comments and the ASCII rules in file headers are exempt.

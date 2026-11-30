@@ -25,7 +25,6 @@
     header.innerHTML = `
       <nav class="site-nav">
         <a class="brand" href="${ROOT}index.html">
-          <div class="brand-mark">JS</div>
           <span class="brand-name">Jimena Sánchez Curto</span>
         </a>
         <div class="nav-links">
@@ -93,7 +92,22 @@
       // Home-page projects chain with each other; publications of a
       // topic chain only with the other publications of that topic.
       // A planned topic still has a page, so it stays in the chain.
-      const chain = projects.filter((p) => (p.series || "") === (me.series || ""));
+      // On the live site the chain skips what the home page hides there
+      // (see js/gallery.js): local-only projects, and the Future
+      // Projects shelf (top-level work neither highlighted nor completed).
+      const isLocalHost = location.protocol === "file:" ||
+        /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname) ||
+        /(^|\.)(localhost|local|test)$/.test(location.hostname);
+      const yes = (v) => v === true || v === 1 || v === "true" || v === "1" || v === "yes";
+      const shownPublicly = (p) => {
+        if (yes(p.local)) return false;
+        if (p.series) return true;
+        const done = !["in-progress", "idea"].includes(p.status);
+        return yes(p.highlighted) || done;
+      };
+      const chain = projects.filter((p) =>
+        (p.series || "") === (me.series || "") &&
+        (isLocalHost || p === me || shownPublicly(p)));
       const i = chain.indexOf(me);
       const parent = me.series && projects.find((p) => p.slug === me.series);
 

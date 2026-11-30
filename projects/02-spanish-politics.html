@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Leer la política española · Jimena Sánchez Curto">Reading Spanish Politics · Jimena Sánchez Curto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A country's politics, taken one reading at a time. Each reading is a working instrument with its own page and its own data."
+        data-es-content="La política de un país, lectura a lectura. Cada lectura es un instrumento de trabajo con su propia página y sus propios datos.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0c">
+
+  <!-- This project carries its own branding. It does not load the
+       site's header, its palette or its faces: see UPKEEP.md. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/spanish-politics.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="sp">
+
+  <!-- Everything below the rail is built by js/spanish-politics.js
+       from data/topics/02-spanish-politics.json, so the admin still
+       owns what this page says. -->
+  <nav class="sp-rail" aria-label="Site" data-es-aria="Sitio">
+    <a class="sp-home" href="../index.html">Jimena Sánchez Curto</a>
+    <div class="sp-rail-links">
+      <a href="../index.html#work" data-es="Trabajo">Work</a>
+      <a href="../index.html#about" data-es="Perfil">About</a>
+      <a href="../index.html#contact" data-es="Contacto">Contact</a>
+      <div data-sp-lang></div>
+    </div>
+  </nav>
+
+  <main id="sp" class="sp-main"></main>
+
+  <!-- English / Spanish first: the hub reads SPL while it draws. -->
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/spanish-politics.js"></script>
+</body>
+</html>

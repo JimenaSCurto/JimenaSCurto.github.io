@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>A Linguistic Analysis of Lady Macbeth — Jimena Sánchez Curto</title>
+  <title>A Linguistic Analysis of Lady Macbeth · Jimena Sánchez Curto</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Fonts the shared header uses. Keep these; add your own freely. -->
@@ -144,7 +144,7 @@
     <header class="lm-head">
       <div class="eyebrow">NLP · Literature · Digital Humanities</div>
       <h1>Unsex Me Here</h1>
-      <p class="quote">Does Lady Macbeth really “speak like a man” — and does her grammar
+      <p class="quote">Does Lady Macbeth really “speak like a man”, and does her grammar
         of command rise and fall with her power?</p>
       <div class="lm-meta">
         <span>PYTHON · spaCy · NLTK</span>
@@ -157,20 +157,20 @@
     <section id="context" class="reveal">
       <div class="eyebrow">01 · Context &amp; Objective</div>
       <h2>The claim, taken seriously</h2>
-      <p class="lede">Critics have long said that Lady Macbeth “speaks like a man” — that
-        she borrows a masculine register of command to seize a power the play denies her.
+      <p class="lede">Critics have long said that Lady Macbeth “speaks like a man” (that
+        she borrows a masculine register of command to seize a power the play denies her).
         It is a compelling line. It is also, as usually stated, untestable.</p>
       <p>This project turns that literary intuition into an empirical question. If Lady
         Macbeth’s authority is really encoded in <strong>how she speaks</strong>, then the
         shifts in her power across the play should leave measurable fingerprints in her
-        language — above all in her use of <strong>imperatives</strong> (direct commands)
+        language, above all in her use of <strong>imperatives</strong> (direct commands)
         and other markers of interpersonal dominance.</p>
       <p>The working hypothesis is deliberately simple: when Lady Macbeth is in control,
         her language should turn <em>directive</em>, <em>agentive</em>, and
         <em>command-oriented</em>; as her authority fractures, those features should
         weaken. To test it, her dialogue is divided into five <strong>dramatic phases</strong>
-        that track her arc from summoning power to losing her mind — <em>Invocation,
-        Manipulation, Execution, Displacement,</em> and <em>Collapse</em>.</p>
+        that track her arc from summoning power to losing her mind (<em>Invocation,
+        Manipulation, Execution, Displacement,</em> and <em>Collapse</em>).</p>
       <p>The interesting result, as we’ll see, is that the simple hypothesis is
         <em>wrong in a revealing way</em>.</p>
     </section>
@@ -185,28 +185,28 @@
         and <strong>scene</strong>, so that each of Lady Macbeth’s speeches could be located
         precisely in the play’s structure and assigned to one of the five phases through a
         rule-based mapping of act–scene boundaries.</p>
-      <p class="plain"><b>In plain terms</b> the play was turned into a tidy table — one row
-        per speech, labelled with who says it and where — so the computer can compare Lady
+      <p class="plain"><b>In plain terms</b> the play was turned into a tidy table (one row
+        per speech, labelled with who says it and where) so the computer can compare Lady
         Macbeth’s language at the start of the play with her language at the end.</p>
 
       <p>The central feature is the <strong>imperative</strong>: a clause that issues a
         command (“<em>screw your courage to the sticking place</em>”). These were found with
-        a <strong>hybrid detector</strong> — part rule-based patterns, part syntactic
-        heuristics over the parse tree, with <strong>manual validation</strong> of the results.
+        a <strong>hybrid detector</strong> (part rule-based patterns, part syntactic
+        heuristics over the parse tree), with <strong>manual validation</strong> of the results.
         Imperative use was recorded both as raw counts and, crucially, as a
         <strong>rate per 100 words</strong>, so that a long speech and a short one can be
         compared fairly.</p>
       <p class="plain"><b>In plain terms</b> counting commands isn’t as easy as searching for
-        an exclamation mark — English hides them in word order and sentence structure. So the
+        an exclamation mark (English hides them in word order and sentence structure). So the
         method combines hand-written rules with the grammar the computer parses, then a human
         checks the catches. And because a long speech naturally contains more of everything,
-        commands are measured as a <em>density</em> — how many per 100 words — not a raw tally.</p>
+        commands are measured as a <em>density</em> (how many per 100 words) and not a raw tally.</p>
 
       <details class="decode">
         <summary>Why a rate “per 100 words” instead of a raw count?</summary>
         <p>Raw counts confound two different things: how commanding someone is, and how much
-          they happen to talk. Normalising to a rate isolates intensity from volume — a
-          two-word order and a hundred-word oration can then be placed on the same scale.</p>
+          they happen to talk. Normalising to a rate isolates intensity from volume, so a
+          two-word order and a hundred-word oration can be placed on the same scale.</p>
       </details>
 
       <p>Imperatives are only one signal. Each speech was also profiled across a battery of
@@ -214,7 +214,7 @@
 
       <ul class="features">
         <li><span class="k">Modal verbs</span><span class="v">Obligation &amp; intention
-          (“must”, “shall”) vs possibility — assertiveness vs hedging.</span></li>
+          (“must”, “shall”) vs possibility: assertiveness vs hedging.</span></li>
         <li><span class="k">Lexical fields</span><span class="v">Violence, control, and care
           vocabularies, counted as rates.</span></li>
         <li><span class="k">2nd-person pronouns</span><span class="v">“You / thou” as a marker
@@ -228,17 +228,17 @@
       </ul>
 
       <p>Two more layers add nuance. <strong>Collocation analysis</strong> looks at the words
-        that cluster around her imperative verbs — is she commanding <em>violence</em>, or
-        commanding <em>washing</em>? And a <strong>keyword analysis</strong> using
+        that cluster around her imperative verbs (is she commanding <em>violence</em>, or
+        commanding <em>washing</em>?). And a <strong>keyword analysis</strong> using
         <strong>log-likelihood</strong> surfaces the vocabulary that is statistically
         distinctive of Lady Macbeth relative to comparison groups: <em>Macbeth</em> himself,
         the play’s other women, and the whole-play baseline.</p>
       <p class="plain"><b>In plain terms</b> log-likelihood is a way of asking “which words is
-        <em>she</em> unusually fond of, compared with everyone else?” — flagging vocabulary
+        <em>she</em> unusually fond of, compared with everyone else?”, flagging vocabulary
         that is characteristic rather than merely frequent.</p>
 
-      <p>A word on honesty of scale. Lady Macbeth speaks relatively little — the corpus is
-        <strong>small</strong>. So the analysis prioritises <strong>descriptive clarity</strong>
+      <p>A word on honesty of scale. Lady Macbeth speaks relatively little (the corpus is
+        <strong>small</strong>). So the analysis prioritises <strong>descriptive clarity</strong>
         over statistical machinery. Inferential tests (Fisher’s exact, Mann–Whitney U,
         permutation tests, Poisson regression) were run but treated as
         <strong>exploratory</strong>: signposts, not proofs. With this few speeches, the
@@ -247,7 +247,7 @@
         <summary>Why not lean on p-values here?</summary>
         <p>Significance tests assume enough data to separate signal from noise. On a corpus
           of a few dozen speeches, they are unstable and easy to over-read. Reporting the
-          shape of the evidence — and being explicit about its limits — is the more defensible
+          shape of the evidence (and being explicit about its limits) is the more defensible
           stance for a single dramatic character.</p>
       </details>
     </section>
@@ -259,7 +259,7 @@
 
       <p>The simple hypothesis predicted that commands would <em>peak with power</em> and then
         fade. They do not. Measured as a rate per 100 words, Lady Macbeth’s imperative use
-        climbs almost monotonically across the play — lowest when she first summons power,
+        climbs almost monotonically across the play: lowest when she first summons power,
         highest at the very moment her mind gives way. Select a phase below to read its
         profile.</p>
 
@@ -276,45 +276,45 @@
         <span class="insight-teaser">A fourteen-fold rise</span>
         <span class="insight-body" hidden>Her command density climbs from <strong>0.35</strong>
           per 100 words in the opening invocation to <strong>4.82</strong> in the sleepwalking
-          collapse — a <strong>~14×</strong> increase. If commands equalled power, she would be
+          collapse (a <strong>~14×</strong> increase). If commands equalled power, she would be
           most powerful when most broken. So they can’t.</span>
       </button>
 
-      <p>The resolution is that <strong>frequency is the wrong lens — function is the right one</strong>.
+      <p>The resolution is that <strong>frequency is the wrong lens, function is the right one</strong>.
         The same grammatical form does completely different work at different points in the arc.</p>
 
       <p>In <strong>Invocation</strong> (Act I.v), her imperatives are aimed at
-        <em>supernatural entities</em> — “come, you spirits.” These are <em>performative</em>
+        <em>supernatural entities</em> (“come, you spirits”). These are <em>performative</em>
         speech acts that try to <em>summon</em> power, not commands that <em>exercise</em> it
         over another person. In <strong>Manipulation</strong> (I.v–vii), the commands turn
         outward onto Macbeth: targeted, strategic, woven into persuasion. This is the phase
-        where directive language and real interpersonal power align most tightly — the true
-        peak of her authority, even though it is not the peak of her command <em>rate</em>.</p>
+        where directive language and real interpersonal power align most tightly (the true
+        peak of her authority), even though it is not the peak of her command <em>rate</em>.</p>
 
       <button class="insight" aria-expanded="false">
         <span class="chev">＋</span>
         <span class="insight-tag">insight</span>
         <span class="insight-teaser">Peak power ≠ peak commands</span>
         <span class="insight-body" hidden>Her most <em>effective</em> control sits in
-          <strong>Manipulation</strong>, at a rate of just <strong>1.65</strong> — about a third
-          of the Collapse figure. Authority lives in <strong>targeting and coherence</strong>,
+          <strong>Manipulation</strong>, at a rate of just <strong>1.65</strong> (about a third
+          of the Collapse figure). Authority lives in <strong>targeting and coherence</strong>,
           not in sheer command density.</span>
       </button>
 
       <p>By <strong>Execution</strong> and <strong>Displacement</strong> (the murder and the
         banquet), the commands keep coming but change character: they become
-        <em>reactive</em> — crisis management rather than strategy. Surface-level directive
+        <em>reactive</em> (crisis management rather than strategy). Surface-level directive
         language persists even as her grip loosens. Then, in <strong>Collapse</strong> (V.i,
         the sleepwalking scene), imperative density is <em>highest of all</em> and yet
         emptiest: fragmented, repetitive, detached from any actionable context. This is not
-        control but <em>compulsion</em> — the grammar of command running on with nothing left
+        control but <em>compulsion</em>: the grammar of command running on with nothing left
         to command.</p>
 
       <h3 class="sub">The body of the sentence breaks down</h3>
       <p>If Collapse were really a return to power, her speech should regain its early
-        structure. It does the opposite. <strong>Speech length</strong> falls off a cliff —
-        from a mean of <strong>141.5 words</strong> per speech in Invocation to the low
-        twenties by the murder — and average <strong>clause length</strong> nearly halves,
+        structure. It does the opposite. <strong>Speech length</strong> falls off a cliff
+        (from a mean of <strong>141.5 words</strong> per speech in Invocation to the low
+        twenties by the murder) and average <strong>clause length</strong> nearly halves,
         from ~13.9 words in Manipulation to <strong>6.4</strong> in Collapse. The commands
         survive; the coherence that made them powerful does not.</p>
 
@@ -323,14 +323,14 @@
         <span class="insight-tag">insight</span>
         <span class="insight-teaser">Loud, but in pieces</span>
         <span class="insight-body" hidden>In Collapse her clauses average just
-          <strong>6.4 words</strong> — the shortest in the play — while her command rate is the
+          <strong>6.4 words</strong> (the shortest in the play) while her command rate is the
           highest. Density up, structure down: the signature of disintegration, not authority.</span>
       </button>
 
       <p>The <strong>vocabulary</strong> tells the same story from another angle. Her
         distinctive words migrate from <em>violence, control, and concealment</em> in the early
-        phases toward <em>psychological and obsessive</em> registers at the end — blood,
-        washing, sleep. Agency turns inward and becomes affliction.</p>
+        phases toward <em>psychological and obsessive</em> registers at the end (blood,
+        washing, sleep). Agency turns inward and becomes affliction.</p>
 
       <figure class="reveal">
         <div class="fig-media">
@@ -339,16 +339,16 @@
         </div>
         <figcaption><b>Lexical fields across the arc.</b> Control- and violence-oriented
           vocabulary dominates the early phases; by Collapse the distinctive words are
-          psychological and obsessive — a shift from external agency to internal compulsion.</figcaption>
+          psychological and obsessive: a shift from external agency to internal compulsion.</figcaption>
       </figure>
 
       <p>Set against the play’s other women, Lady Macbeth is a genuine outlier.
         <strong>Lady Macduff records no imperatives at all</strong>; her questions are sincere
         inquiries voicing vulnerability. Lady Macbeth’s questions, by contrast, are
-        <em>rhetorical challenges</em> — instruments of dominance loaded with contempt. Her
+        <em>rhetorical challenges</em>: instruments of dominance loaded with contempt. Her
         control vocabulary and certainty markers sit far above the female baseline, which is
-        exactly what the “speaks like a man” reading predicts — though, as the arc shows, that
-        register is something she <em>performs and then loses</em>, not something she simply has.</p>
+        exactly what the “speaks like a man” reading predicts (though, as the arc shows, that
+        register is something she <em>performs and then loses</em>, not something she simply has).</p>
 
       <button class="insight" aria-expanded="false">
         <span class="chev">＋</span>
@@ -366,7 +366,7 @@
                alt="Radar chart comparing linguistic feature profiles of Lady Macbeth against other female characters across dominance, certainty, control-vocabulary and related axes.">
         </div>
         <figcaption><b>Lady Macbeth vs. the play’s other women.</b> On dominance, certainty,
-          and control-vocabulary axes she occupies a markedly different region of the space —
+          and control-vocabulary axes she occupies a markedly different region of the space,
           linguistically “marked” relative to conventional femininity in the text.</figcaption>
       </figure>
 
@@ -376,7 +376,7 @@
                alt="Line chart of emotional-suppression indicators across the five dramatic phases, tracing early suppression and late breakdown.">
         </div>
         <figcaption><b>The emotional-suppression arc.</b> Early strategic control gives way to
-          a late surge of distress-oriented, self-referential language — the linguistic shape of
+          a late surge of distress-oriented, self-referential language: the linguistic shape of
           a mind coming apart.</figcaption>
       </figure>
     </section>
@@ -384,15 +384,15 @@
     <!-- ════════ SYNTHESIS ════════ -->
     <section class="synthesis reveal">
       <div class="eyebrow">Conclusion</div>
-      <p>Directive language <em>correlates</em> with power — but it does not <em>equal</em> it.
+      <p>Directive language <em>correlates</em> with power, but it does not <em>equal</em> it.
         What separates command from control is <strong>function, context, and coherence</strong>.</p>
       <p>Lady Macbeth’s trajectory runs from <strong>performative invocation</strong>, to
         <strong>strategic interpersonal control</strong>, to <strong>reactive management</strong>,
         and finally to <strong>compulsive, fragmented speech</strong>. Computational features
-        capture each transition with real precision — and in doing so they don’t overturn the
+        capture each transition with real precision, and in doing so they don’t overturn the
         centuries of literary reading of this character; they <em>sharpen</em> it. The numbers
         show that a single grammatical form can encode both the seizure of power and its
-        erosion, depending on where in the sentence — and the psyche — it lands. That is the
+        erosion, depending on where in the sentence (and the psyche) it lands. That is the
         case for reading a play with a parser as well as with a pen.</p>
     </section>
 
@@ -410,19 +410,19 @@
     const PHASES=[
       {id:"P1",name:"Invocation",loc:"Act I.v · the “unsex me here” soliloquy",
         color:"var(--p1)",imp:0.35,len:141.5,clause:13.48,
-        note:"Imperatives are aimed at spirits, not people — performative summons that try to call power in, not commands that exercise it. Her longest, most structured speeches sit here."},
+        note:"Imperatives are aimed at spirits, not people: performative summons that try to call power in, not commands that exercise it. Her longest, most structured speeches sit here."},
       {id:"P2",name:"Manipulation",loc:"Act I.v–vii · overriding Macbeth’s hesitation",
         color:"var(--p2)",imp:1.65,len:55.7,clause:13.92,
-        note:"Commands turn outward onto Macbeth: targeted, strategic, embedded in persuasion. This is where directive language and real interpersonal power align most tightly — the true peak of her authority."},
+        note:"Commands turn outward onto Macbeth: targeted, strategic, embedded in persuasion. This is where directive language and real interpersonal power align most tightly (the true peak of her authority)."},
       {id:"P3",name:"Execution",loc:"Act II.ii–iii · the murder",
         color:"var(--p3)",imp:2.21,len:21.3,clause:8.04,
-        note:"Directives persist but turn reactive — crisis management rather than strategy. Speeches shorten sharply as coherence starts to give."},
+        note:"Directives persist but turn reactive (crisis management rather than strategy). Speeches shorten sharply as coherence starts to give."},
       {id:"P4",name:"Displacement",loc:"Act III.ii–iv · the banquet",
         color:"var(--p4)",imp:2.39,len:19.9,clause:8.36,
         note:"Authority slips further; commands now manage a scene that is collapsing around her. Surface directive language outlives the control it once carried."},
       {id:"P5",name:"Collapse",loc:"Act V.i · the sleepwalking scene",
         color:"var(--p5)",imp:4.82,len:27.7,clause:6.38,
-        note:"Highest command density in the play — and the emptiest. Fragmented, repetitive, detached from any actionable context: compulsion, not control. Her clauses are the shortest she ever speaks."},
+        note:"Highest command density in the play, and the emptiest. Fragmented, repetitive, detached from any actionable context: compulsion, not control. Her clauses are the shortest she ever speaks."},
     ];
     const bars=document.getElementById("pv-bars");
     const panel=document.getElementById("pv-panel");
@@ -447,7 +447,7 @@
       for(var j=0;j<kids.length;j++) kids[j].classList.toggle("sel",j===i);
       var p=PHASES[i];
       panel.innerHTML=
-        '<div class="pp-name">Phase '+(i+1)+' — '+p.name+'</div>'+
+        '<div class="pp-name">Phase '+(i+1)+' · '+p.name+'</div>'+
         '<div class="pp-loc">'+p.loc+'</div>'+
         '<div class="pp-stats">'+
           '<div class="stat"><div class="n" style="color:'+p.color+'">'+p.imp.toFixed(2)+'</div><div class="l">Commands / 100w</div></div>'+

@@ -1,0 +1,8 @@
+.DS_Store
+raw/
+deploy/destino.conf
+__pycache__/
+
+# The portfolio's own copy of the Observatorio (method code and CIS data).
+# Databases exceed GitHub's size limit, and the code is not ours to publish.
+build/observatorio/

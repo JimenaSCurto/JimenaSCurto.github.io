@@ -2,9 +2,9 @@
 <html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
-  <title>Jimena Sánchez Curto — Data Analyst</title>
+  <title>Jimena Sánchez Curto · Data Analyst</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jimena Sánchez Curto — Data analyst working at the intersection of data, politics, and the humanities.">
+  <meta name="description" content="Jimena Sánchez Curto · Data analyst working at the intersection of data, politics, and the humanities.">
   <meta name="theme-color" content="#131315">
   <meta name="color-scheme" content="dark">
 
@@ -30,14 +30,8 @@
   <!-- ─── HERO ────────────────────────────────────────────────────── -->
   <section class="hero" data-i18n-aria="hero.aria" aria-label="Introduction">
 
-    <!-- Dateline — the newspaper's masthead strip, with a live clock -->
-    <div class="dateline" data-reveal>
-      <span data-i18n="dateline.city">Madrid, Spain</span>
-      <span class="dl-sep"></span>
-      <span id="dl-date">—</span>
-      <span class="dl-sep hide-sm"></span>
-      <span class="hide-sm"><span class="live-dot" aria-hidden="true"></span><span id="dl-time">--:--:--</span></span>
-      <span class="dl-spacer"></span>
+    <!-- Language switch, sitting alone where the masthead strip used to -->
+    <div class="hero-lang" data-reveal>
       <!-- English / Spanish. English is the markup; js/i18n.js holds the Spanish. -->
       <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
@@ -59,9 +53,12 @@
           <div class="plate-stack" id="plate-stack">
             <!-- alt is kept in step with the language by js/paintings.js -->
             <img class="plate is-on" src="images/hero-pearl-earring.webp"
-                 alt="Girl with a Pearl Earring — Johannes Vermeer, c.1665"
+                 alt="Girl with a Pearl Earring · Johannes Vermeer, c.1665"
                  width="676" height="799" fetchpriority="high">
           </div>
+          <!-- A single pass of light across the canvas at the moment a
+               plate changes; js/paintings.js runs it. -->
+          <div class="plate-wipe" id="plate-wipe" aria-hidden="true"></div>
           <div class="frame-vignette"></div>
           <div class="frame-bottom-fade"></div>
 
@@ -110,6 +107,22 @@
         </figcaption>
         <!-- Most plates are landscape paintings cut to this portrait frame. -->
         <p class="frame-note" id="plate-note" data-i18n="hero.cropped" hidden>Landscape painting, cropped to the frame</p>
+
+        <!-- Casual aside: a hand-drawn arrow curling back up into the
+             plate, so the reader knows the scanner is not decoration —
+             it is the next project, and it is not finished. -->
+        <aside class="plate-aside" data-reveal>
+          <svg class="plate-aside-arrow" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+            <path d="M88 60C74 60 40 58 22 44 10 34 7 21 9 8"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M3 17C5.2 12.6 7.4 9.4 9 7c1.6 2.8 3.6 6 6 9.6"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="plate-aside-text">
+            <span data-i18n="hero.aside">This is what I’m building next (reading the Prado with computer vision). Very much a work in progress.</span>
+            <a href="projects/04-prado.html" class="plate-aside-link"><span data-i18n="hero.aside.link">peek at the skeleton</span> <span class="arrow">→</span></a>
+          </p>
+        </aside>
       </figure>
 
       <!-- RIGHT — Identity -->
@@ -128,7 +141,7 @@
         <p class="tagline" data-i18n="hero.tagline" data-reveal>
           Leveraging statistics to understand ourselves.
           At the intersection of data, politics,
-          and the humanities — through NLP.
+          and the humanities (through NLP).
         </p>
         <div class="cta-row" data-reveal>
           <a href="#work" class="btn-primary" data-magnetic><span data-i18n="hero.cta.work">view_work()</span></a>
@@ -138,7 +151,7 @@
         <!-- "In this edition" — a newspaper contents box -->
         <nav class="edition" data-i18n-aria="edition.head" aria-label="In this edition" data-reveal>
           <div class="edition-head" data-i18n="edition.head">In this edition</div>
-          <a href="#work"><span class="ed-num">§01</span><span class="ed-title" data-i18n="edition.works">Selected Works</span><span class="ed-lead"></span><span class="ed-page" id="ed-count">—</span></a>
+          <a href="#work"><span class="ed-num">§01</span><span class="ed-title" data-i18n="edition.works">Work</span><span class="ed-lead"></span><span class="ed-page" id="ed-count">—</span></a>
           <a href="#about"><span class="ed-num">§02</span><span class="ed-title" data-i18n="edition.profile">Profile</span><span class="ed-lead"></span><span class="ed-page">p. 2</span></a>
           <a href="#contact"><span class="ed-num">§03</span><span class="ed-title" data-i18n="edition.contact">Correspondence</span><span class="ed-lead"></span><span class="ed-page">p. 3</span></a>
         </nav>
@@ -147,29 +160,13 @@
     </div>
   </section>
 
-  <!-- ─── TICKER — wire-service strip ─────────────────────────────── -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span data-i18n="tick.nlp">Natural Language Processing</span><i>◆</i>
-      <span data-i18n="tick.network">Network Analysis</span><i>◆</i>
-      <span data-i18n="tick.stance">Stance &amp; Framing Detection</span><i>◆</i>
-      <span data-i18n="tick.stats">Statistical Modelling</span><i>◆</i>
-      <span data-i18n="tick.ts">Time-Series Forecasting · RNN</span><i>◆</i>
-      <span data-i18n="tick.listening">Social Listening</span><i>◆</i>
-      <span data-i18n="tick.ml">Machine Learning</span><i>◆</i>
-      <span data-i18n="tick.tools">Python · R · Tableau</span><i>◆</i>
-      <span data-i18n="tick.research">Political &amp; Market Research</span><i>◆</i>
-      <span data-i18n="tick.humanities">Computational Humanities</span><i>◆</i>
-    </div>
-  </div>
-
   <!-- ─── GALLERY ─────────────────────────────────────────────────── -->
   <section class="section gallery" id="work">
     <div class="section-inner">
 
       <header class="section-heading" data-reveal>
         <span class="section-num">§ 01</span>
-        <h2 data-i18n="work.title">Selected Works</h2>
+        <h2 data-i18n="work.title">Work</h2>
         <span class="count" id="project-count">— projects</span>
       </header>
 
@@ -178,10 +175,33 @@
         <!-- status legend is inserted here by gallery.js -->
       </div>
 
-      <!-- Group 1 — standalone articles -->
+      <!-- Group 1 — highlighted projects. At most three, chosen by hand in
+           the admin ("highlighted" on a project row). Either type can be
+           highlighted, so this group mixes articles and topics. -->
+      <div class="work-group work-group-featured" hidden>
+        <h3 class="group-head">
+          <span class="group-title" data-i18n="work.group.highlighted">Highlighted Projects</span>
+          <span class="group-rule"></span>
+          <span class="group-count"></span>
+        </h3>
+        <div class="highlight-grid" id="highlight-grid"></div>
+      </div>
+
+      <!-- Group 2 — future projects. Ideas and work still being built:
+           anything not highlighted whose status is not "completed". -->
+      <div class="work-group" hidden>
+        <h3 class="group-head">
+          <span class="group-title" data-i18n="work.group.series">Future Projects</span>
+          <span class="group-rule"></span>
+          <span class="group-count"></span>
+        </h3>
+        <div class="series-grid" id="series-grid"></div>
+      </div>
+
+      <!-- Group 3 — other projects. Everything finished that is not highlighted. -->
       <div class="work-group">
         <h3 class="group-head">
-          <span class="group-title" data-i18n="work.group.standalone">Standalone Articles</span>
+          <span class="group-title" data-i18n="work.group.standalone">Other Projects</span>
           <span class="group-rule"></span>
           <span class="group-count"></span>
         </h3>
@@ -191,18 +211,6 @@
             <span data-i18n="work.loading">Setting type…</span>
           </div>
         </div>
-      </div>
-
-      <!-- Group 2 — topics. Each opens a topic page: the scope, the
-           lenses it can be read along, and its publications. Those
-           publications are not listed here. -->
-      <div class="work-group" hidden>
-        <h3 class="group-head">
-          <span class="group-title" data-i18n="work.group.series">Topics</span>
-          <span class="group-rule"></span>
-          <span class="group-count"></span>
-        </h3>
-        <div class="series-grid" id="series-grid"></div>
       </div>
 
     </div>
@@ -227,7 +235,7 @@
             <span class="line" data-i18n="about.headline.2">a humanist reads a text.</span>
           </h3>
           <p class="deck" data-i18n="about.deck" data-reveal>
-            For structure, for subtext — and for what the numbers leave unsaid.
+            For structure, for subtext, and for what the numbers leave unsaid.
           </p>
 
           <div class="columns" data-reveal>
@@ -248,13 +256,13 @@
             <p data-i18n="about.p3">
               Educated across Europe and Latin America and bilingual in Spanish
               and English, she brings training in philosophical, political,
-              legal and historical analysis to every model she builds —
-              choosing methods to fit the question, rather than by default.
+              legal and historical analysis to every model she builds
+              (choosing methods to fit the question, rather than by default).
             </p>
           </div>
 
           <blockquote class="pullquote" data-i18n="about.pullquote" data-reveal>
-            “Methods matched to the problem — not used by default.”
+            “Methods matched to the problem (not used by default).”
           </blockquote>
         </article>
 
@@ -264,14 +272,14 @@
             <div class="record-head" data-i18n="record.experience">Experience</div>
             <ol class="timeline">
               <li>
-                <div class="tl-when" data-i18n="exp.gad3.when">Jun 2025 — Present</div>
+                <div class="tl-when" data-i18n="exp.gad3.when">Jun 2025 – Present</div>
                 <div class="tl-what"><span data-i18n="exp.gad3.what">Data Consultant · </span><em>GAD3</em></div>
                 <div class="tl-where" data-i18n="exp.gad3.where">Madrid · previously Data Consultant Intern</div>
                 <ul>
-                  <li data-i18n="exp.gad3.1">Built a real-time industry observatory that returns decision-ready intelligence in seconds — now in company-wide use.</li>
+                  <li data-i18n="exp.gad3.1">Built a real-time industry observatory that returns decision-ready intelligence in seconds (now in company-wide use).</li>
                   <li data-i18n="exp.gad3.2">Led the technical build-out of a social-listening product: an ML pipeline tracing shifts in argument framing and the momentum of public topics.</li>
                   <li data-i18n="exp.gad3.3">Forecasting models combining time-series analysis with recurrent neural networks.</li>
-                  <li data-i18n="exp.gad3.4">Replaced manual workflows with reproducible pipelines — one weekly 2–3 hour task became a 15-minute background process.</li>
+                  <li data-i18n="exp.gad3.4">Replaced manual workflows with reproducible pipelines (one weekly 2–3 hour task became a 15-minute background process).</li>
                 </ul>
               </li>
               <li>
@@ -353,7 +361,14 @@
   <!-- ─── FOOTER ──────────────────────────────────────────────────── -->
   <footer class="site-footer">
     <span class="footer-left" data-i18n="footer.left">Jimena Sánchez Curto · DATA ANALYST · NLP</span>
-    <span class="footer-right" data-i18n="footer.right">DATA × LANGUAGE × PAINTING</span>
+    <!-- Second EN/ES switch, so the reader never has to scroll back
+         up for it. js/i18n.js keeps every .lang-switch on the page in
+         step, so this needs no wiring of its own. -->
+    <div class="lang-switch footer-lang" role="group" data-i18n-aria="lang.aria" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <span class="ls-sep" aria-hidden="true">/</span>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
+    </div>
   </footer>
 
   <!-- Inertial smooth scrolling. If the CDN is unreachable the page

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tyler, The Creator · Off the Record</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tyler, The Creator's discography as one body of work: nine releases between 2009 and 2025, read in the order they were made.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101413">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/off-the-record.css">
+  <link rel="stylesheet" href="../css/otr/album-view.css">
+  <link rel="stylesheet" href="../css/otr/disco-view.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="artist-page" data-artist="tyler-the-creator">
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="otr-nav" aria-label="Off the Record">
+    <a class="otr-wordmark" href="09-off-the-record.html">Off <i>the</i> Record</a>
+    <a class="otr-leave" href="09-off-the-record.html">
+      <svg class="arw" viewBox="0 0 14 8" aria-hidden="true" focusable="false">
+        <path d="M13 4H1M4.5 1 1 4l3.5 3"/>
+      </svg>
+      <span>All artists</span>
+    </a>
+  </nav>
+
+  <main class="artist" id="artist">
+    <p class="otr-state" id="otr-state">Reading the discography</p>
+  </main>
+
+  <!-- The sections register themselves on window.OTR before the
+       orchestrator runs. A missing file degrades to the hero alone. -->
+  <script src="../js/otr/ink.js"></script>
+  <script src="../js/otr/album-view.js"></script>
+  <script src="../js/otr/disco-view.js"></script>
+  <script src="../js/off-the-record-artist.js"></script>
+</body>
+</html>

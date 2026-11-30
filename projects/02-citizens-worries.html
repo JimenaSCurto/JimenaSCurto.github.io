@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Preocupaciones ciudadanas · Jimena Sánchez Curto">Citizen's Worries · Jimena Sánchez Curto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What Spaniards name as the country's main problems, from the 23 July 2023 election to the vote of 29 November 2026: 35 CIS studies, reweighted, read for who carries each worry."
+        data-es-content="Lo que los españoles citan como los principales problemas del país, de las elecciones del 23 de julio de 2023 a la votación del 29 de noviembre de 2026: 35 estudios del CIS, reponderados, leídos según quién sostiene cada preocupación.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
+
+  <!-- The project's own branding, in the dashboard's light. Nothing
+       from the rest of the site is loaded. See UPKEEP.md. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/citizens-worries.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="cw-page">
+
+  <nav class="cw-nav" aria-label="Site">
+    <a class="cw-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="cw-up" href="02-spanish-politics.html"><span data-es="Leer la política española">Reading Spanish Politics</span></a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <!-- Everything inside #cw is drawn by js/citizens-worries.js from
+       data/spain/worries-23j-29n.json (written by build/worries_29n.py),
+       so no figure on this page is typed by hand. -->
+  <main id="cw" class="cw">
+
+    <header class="cw-open">
+      <div class="cw-open-text">
+        <h1 class="cw-title">
+          <span class="cw-t1" data-es="Preocupaciones">Citizen's</span>
+          <span class="cw-t2" data-es="ciudadanas">Worries</span>
+          <span class="cw-t3" data-es="del 23-J al 29-N">from 23-J to 29-N</span>
+        </h1>
+        <p class="cw-lede" data-es="Lo que los españoles citan como los tres principales problemas del país, en cada estudio del CIS que lo preguntó entre las dos elecciones, reponderado por el Observatorio.">What Spaniards name as the country's three main problems, in
+          every CIS study that asked between the two elections, reweighted by the
+          Observatorio.</p>
+        <figure class="cw-strip" id="cw-strip" aria-label="The evidence: one tick per CIS study" data-es-aria="La evidencia: una marca por estudio del CIS"></figure>
+      </div>
+
+      <figure class="cw-plate">
+        <img src="../images/02-citizens-worries-cover.webp" width="1260" height="815"
+             alt="Jacques-Louis David's drawing of the Tennis Court Oath: deputies crowd a bare hall with their arms raised to swear, while spectators lean in from the high windows and a curtain blows in"
+             data-es-alt="Dibujo de Jacques-Louis David del Juramento del Juego de Pelota: los diputados llenan una sala desnuda con los brazos alzados para jurar, mientras el público se asoma desde los ventanales altos y una cortina ondea"
+             decoding="async" fetchpriority="high">
+        <figcaption class="cw-credit" data-es-html="Jacques-Louis David, <i>El Juramento del Juego de Pelota, 20 de junio de 1789</i>, dibujo, 1791. Musée du Louvre, en depósito en el Château de Versailles. Dominio público. <a href='https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html' target='_blank' rel='noopener noreferrer'>Fuente de la imagen</a>">
+          Jacques-Louis David, <i>The Tennis Court Oath, 20 June 1789</i>, drawing, 1791.
+          Musée du Louvre, on deposit at the Château de Versailles. Public domain.
+          <a href="https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html"
+             target="_blank" rel="noopener noreferrer">Image source</a>
+        </figcaption>
+      </figure>
+    </header>
+
+    <div class="cw-follow" id="cw-follow" role="group" aria-label="Follow a worry through every figure" data-es-aria="Sigue una preocupación por todas las figuras">
+      <span class="cw-follow-label" data-es="Sigue una preocupación">Follow a worry</span>
+      <div class="cw-chips" id="cw-chips"></div>
+    </div>
+
+    <section class="cw-sec" id="agenda" aria-labelledby="agenda-h">
+      <div class="cw-head">
+        <h2 id="agenda-h">·</h2>
+        <p class="cw-deck" id="agenda-deck"></p>
+      </div>
+      <div class="card cw-card cw-pair">
+        <figure class="cw-fig" id="fig-agenda">
+          <figcaption class="cw-cap"><span data-es="Del Año 1 al Año 3">Year 1 to Year 3</span><span class="cw-key" data-key="years"></span></figcaption>
+          <div class="cw-chart" id="chart-agenda"></div>
+        </figure>
+        <figure class="cw-fig" id="fig-series">
+          <figcaption class="cw-cap"><span data-es="Estudio a estudio">Study by study</span><span class="cw-key" data-key="series"></span></figcaption>
+          <div class="cw-chart" id="chart-series"></div>
+        </figure>
+      </div>
+      <p class="cw-source" id="agenda-source"></p>
+      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-agenda"></div></details>
+    </section>
+
+    <section class="cw-sec" id="whose" aria-labelledby="whose-h">
+      <div class="cw-head">
+        <h2 id="whose-h">·</h2>
+        <p class="cw-deck" id="whose-deck"></p>
+      </div>
+      <div class="card cw-card">
+        <figure class="cw-fig cw-fig-wide" id="fig-whose">
+          <figcaption class="cw-cap"><span data-es="Índice de partidismo, repartido por electorado">Partisanship index, split by electorate</span><span class="cw-key cw-key-groups" data-key="groups"></span></figcaption>
+          <div class="cw-split" id="chart-whose"></div>
+        </figure>
+      </div>
+      <p class="cw-source" id="whose-source"></p>
+      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-whose"></div></details>
+    </section>
+
+    <section class="cw-sec" id="pressing" aria-labelledby="pressing-h">
+      <div class="cw-head">
+        <h2 id="pressing-h">·</h2>
+        <p class="cw-deck" id="pressing-deck"></p>
+      </div>
+      <div class="card cw-card">
+        <figure class="cw-fig cw-fig-wide" id="fig-pressing">
+          <figcaption class="cw-cap"><span data-es="Cuántos la citan, frente a cuán partidista es">How many name it, against how partisan it is</span><span class="cw-key" data-key="pressing"></span></figcaption>
+          <div class="cw-chart" id="chart-pressing"></div>
+        </figure>
+      </div>
+      <p class="cw-source" id="pressing-source"></p>
+      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-pressing"></div></details>
+    </section>
+
+    <section class="cw-sec" id="who" aria-labelledby="who-h">
+      <div class="cw-head">
+        <h2 id="who-h">·</h2>
+        <p class="cw-deck" id="who-deck"></p>
+      </div>
+      <div class="card cw-card cw-pair cw-pair-even">
+        <figure class="cw-fig" id="fig-age">
+          <figcaption class="cw-cap"><span data-es="Por edad, Año 3">By age, Year 3</span></figcaption>
+          <div class="cw-chart" id="chart-age"></div>
+        </figure>
+        <figure class="cw-fig" id="fig-born">
+          <figcaption class="cw-cap"><span data-es="Nacidos en España y nacidos fuera, los tres años">Born in Spain and born abroad, all three years</span><span class="cw-key" data-key="born"></span></figcaption>
+          <div class="cw-chart" id="chart-born"></div>
+        </figure>
+      </div>
+      <p class="cw-source" id="who-source"></p>
+      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-who"></div></details>
+    </section>
+
+    <section class="cw-sec cw-method" id="method" aria-labelledby="method-h">
+      <div class="cw-head">
+        <h2 id="method-h" data-es="Cómo se ha leído">How it was read</h2>
+      </div>
+      <dl class="card cw-card cw-defs" id="method-list"></dl>
+    </section>
+
+  </main>
+
+  <div class="cw-tip" id="cw-tip" role="tooltip" hidden></div>
+
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/citizens-worries.js"></script>
+</body>
+</html>

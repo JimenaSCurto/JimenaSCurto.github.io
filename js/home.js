@@ -4,9 +4,8 @@
 
      1. Inertial smooth scrolling (Lenis, loaded from the CDN)
      2. Scroll reveals + press-style split headlines
-     3. Live dateline clock
-     4. Word-embedding constellation behind the name
-     5. Magnetic buttons
+     3. Word-embedding constellation behind the name
+     4. Magnetic buttons
    ────────────────────────────────────────────────────────────────── */
 
 (function () {
@@ -51,28 +50,7 @@
   observeAll();
   document.addEventListener("gallery:rendered", observeAll);
 
-  // ── 3. Dateline clock (Madrid time) ──────────────────────────────
-  const dateEl = document.getElementById("dl-date");
-  const timeEl = document.getElementById("dl-time");
-  const tz = "Europe/Madrid";
-  let fmtDate, fmtTime;
-  function setLocale() {
-    // The clock reads in whichever language the switch is set to.
-    const loc = window.i18n ? window.i18n.t("locale", "en-GB") : "en-GB";
-    fmtDate = new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric" });
-    fmtTime = new Intl.DateTimeFormat(loc, { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZoneName: "short" });
-  }
-  setLocale();
-  document.addEventListener("i18n:changed", () => { setLocale(); tick(); });
-  function tick() {
-    const now = new Date();
-    if (dateEl) dateEl.textContent = fmtDate.format(now);
-    if (timeEl) timeEl.textContent = fmtTime.format(now);
-  }
-  tick();
-  setInterval(tick, 1000);
-
-  // ── 4. Embedding constellation ───────────────────────────────────
+  // ── 3. Embedding constellation ───────────────────────────────────
   // Points drift like tokens in a vector space; neighbours within a
   // radius are joined, and the pointer gently pulls the field.
   const canvas = document.querySelector(".embedding-field");
@@ -142,7 +120,7 @@
     frame();
   }
 
-  // ── 5. Magnetic buttons ──────────────────────────────────────────
+  // ── 4. Magnetic buttons ──────────────────────────────────────────
   if (finePointer && !reduceMotion) {
     document.querySelectorAll("[data-magnetic]").forEach((el) => {
       el.addEventListener("pointermove", (e) => {

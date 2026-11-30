@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Simulations in Parallel — Jimena Sánchez Curto</title>
+  <title>Simulations in Parallel · Jimena Sánchez Curto</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Fonts the shared header uses. Keep these; add your own freely. -->
@@ -155,7 +155,7 @@
       </div>
       <h1>Simulations<br><em>in Parallel</em></h1>
       <p class="lede">A whole adversarial supply chain, modelled as dozens of independent
-        threads that speak to one another only through shared, locked resources — a study
+        threads that speak to one another only through shared, locked resources: a study
         in how a leaderless concurrent system is built, and where its pressure points live.</p>
       <div class="tagrow">
         <span class="tag">Multithreading</span>
@@ -176,14 +176,14 @@
         leaves the books on a schedule that cares nothing for whether anything was sold.
         Every part moves at once, and the only thing holding it together is how carefully
         the parts are allowed to touch.</p>
-      <p>This project models exactly that, using a deliberately adversarial subject — a
-        fictional narcotics operation, chosen because it packs every hard coordination
+      <p>This project models exactly that, using a deliberately adversarial subject (a
+        fictional narcotics operation), chosen because it packs every hard coordination
         problem into one system: production, processing, logistics, a hostile environment,
         a workforce whose morale feeds back into its own output, and a bank balance that can
         end the whole thing. It is an abstract stress test for concurrent design, not an
         account of anything real; the tokens moving through the queue could be anything.
-        What follows is a tour of the machine — its wiring, its patterns, and the parameter
-        space it lives in — before we ever press start.</p>
+        What follows is a tour of the machine (its wiring, its patterns, and the parameter
+        space it lives in) before we ever press start.</p>
     </section>
 
     <!-- ══ 02 · THE MODEL ══ -->
@@ -191,15 +191,15 @@
       <div class="act"><span class="n">02</span><span>The Model</span></div>
       <h2>Sixty-odd minds, one ledger, no manager.</h2>
 
-      <p>The simulation runs <strong>36+ concurrent threads</strong> — 20 farmers, 10 chemists,
+      <p>The simulation runs <strong>36+ concurrent threads</strong> (20 farmers, 10 chemists,
         3 labs, a courier fleet, plus standalone threads for payroll and for the collective
-        morale of the workforce. None of them calls another directly. They meet only at
+        morale of the workforce). None of them calls another directly. They meet only at
         shared resources, and every meeting point is guarded by exactly the right
         synchronisation primitive. The whole system is that topology of hand-offs:</p>
 
       <figure class="fig">
         <div class="fig-media">
-          <div class="fig-title">Fig. 1 — Thread topology &amp; synchronisation</div>
+          <div class="fig-title">Fig. 1 · Thread topology &amp; synchronisation</div>
           <svg id="topo" viewBox="0 0 640 600" role="img"
             aria-label="Thread topology: farmer threads feed a quality-and-storage chain into a bounded queue, consumed by chemist and lab threads into a condition-guarded product store, drawn by distributor threads onto routes; a payroll thread and a lock guard the funds, and a morale thread broadcasts efficiency to every worker.">
           </svg>
@@ -212,22 +212,22 @@
           </div>
         </div>
         <figcaption><b>Read it top to bottom.</b> Product flows down the spine; the three
-          shared resources each carry the primitive that makes them thread-safe — a bounded
-          <code>Queue</code>, a <code>Condition</code>, a <code>Lock</code>. Morale sits to the
+          shared resources each carry the primitive that makes them thread-safe (a bounded
+          <code>Queue</code>, a <code>Condition</code>, a <code>Lock</code>). Morale sits to the
           side, broadcasting efficiency to every worker at once.</figcaption>
       </figure>
 
       <p class="plain"><span>In plain terms</span>
         Instead of one narrator describing events one at a time, every worker gets its own
         independent brain running at the same moment as everyone else&rsquo;s. Money is one shared
-        jar of cash many hands reach into — a <code>Lock</code> is the rule that says &ldquo;one hand
+        jar of cash many hands reach into, and a <code>Lock</code> is the rule that says &ldquo;one hand
         at a time,&rdquo; the difference between correct books and quietly corrupted ones.</p>
 
       <details class="decode">
-        <summary>Why a bounded queue, a condition, and a lock — three different tools?</summary>
+        <summary>Why a bounded queue, a condition, and a lock: three different tools?</summary>
         <p>Each guards a different kind of hand-off. The <b>bounded queue</b> lets fast farmers
           and slow chemists run at their own pace without the fast side burying the slow side
-          — producers block when it&rsquo;s full, consumers block when it&rsquo;s empty. The
+          (producers block when it&rsquo;s full, consumers block when it&rsquo;s empty). The
           <b>condition</b> is a wait/notify handshake: couriers sleep until enough product
           exists, and a chemist wakes them the instant it does. The <b>lock</b> protects a
           single shared number (the funds) from being mangled when two threads touch it at
@@ -236,14 +236,14 @@
 
       <h3>The four patterns that shape behaviour</h3>
       <p>Underneath the topology, behaviour is organised through four classical design
-        patterns — each a small, reusable answer to &ldquo;how should this part be allowed to
+        patterns, each a small, reusable answer to &ldquo;how should this part be allowed to
         change?&rdquo; The shapes themselves tell the story:</p>
 
       <div class="patterns">
         <div class="pcard">
           <div class="pk">State</div>
           <div class="pt">The Lab</div>
-          <svg width="150" height="72" viewBox="0 0 150 72" role="img" aria-label="Three states — Running, Maintenance, Compromised — with transitions between them.">
+          <svg width="150" height="72" viewBox="0 0 150 72" role="img" aria-label="Three states (Running, Maintenance, Compromised) with transitions between them.">
             <defs><marker id="ar1" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#2f3a42"/></marker></defs>
             <circle cx="26" cy="36" r="15" fill="#eef4f0" stroke="#2f3a42" stroke-width="1.5"/>
             <circle cx="90" cy="20" r="14" fill="#fbf3f2" stroke="#7c2b22" stroke-width="1.5"/>
@@ -255,7 +255,7 @@
             <line x1="41" y1="42" x2="96" y2="52" stroke="#2f3a42" stroke-width="1.3" marker-end="url(#ar1)"/>
           </svg>
           <p class="pg"><b>Running / Maintenance / Compromised.</b> The facility&rsquo;s behaviour is
-            its state, not a thicket of if-statements — flip the state, flip the rules.</p>
+            its state, not a thicket of if-statements: flip the state, flip the rules.</p>
         </div>
 
         <div class="pcard">
@@ -292,7 +292,7 @@
             <text x="36" y="66" font-size="7.5" fill="#7c2b22">discard</text>
           </svg>
           <p class="pg"><b>Each link handles its bit or passes it on.</b> A leaf is checked,
-            then filed — and any link can drop it out of the chain.</p>
+            then filed, and any link can drop it out of the chain.</p>
         </div>
 
         <div class="pcard">
@@ -311,21 +311,21 @@
             <line x1="72" y1="37" x2="84" y2="37" stroke="#7c2b22" stroke-width="1.3" stroke-dasharray="2 2"/>
           </svg>
           <p class="pg"><b>Swap the rule, keep the courier.</b> One interchangeable slot holds
-            the route-picking policy — chase revenue, avoid risk, or balance the two.</p>
+            the route-picking policy (chase revenue, avoid risk, or balance the two).</p>
         </div>
       </div>
 
-      <h3>The parameter space, part one — the routes</h3>
+      <h3>The parameter space, part one: the routes</h3>
       <p>Distribution is where the model gets to be interesting on paper. Twelve real routes
         span three transport types, each trading revenue against seizure risk. But the risk
         is <em>cheap</em>: a caught shipment is bribed through 80% of the time, so the true
         expected revenue per unit is only <code>revenue × (1 − 0.6 · risk)</code>. Toggle the
-        chart to price that in — the points barely fall, which quietly rewrites which strategy
+        chart to price that in, and the points barely fall, which quietly rewrites which strategy
         is smart.</p>
 
       <figure class="fig">
         <div class="fig-media">
-          <div class="fig-title">Fig. 2 — Route risk vs. reward · all 12 routes</div>
+          <div class="fig-title">Fig. 2 · Route risk vs. reward · all 12 routes</div>
           <div class="toggle-row" role="group" aria-label="Chart view">
             <button class="toggle" id="t-raw" aria-pressed="true">Listed revenue</button>
             <button class="toggle" id="t-exp" aria-pressed="false">Expected after risk</button>
@@ -341,12 +341,12 @@
           </div>
         </div>
         <figcaption><b>Risk is cheap, so revenue wins.</b> Because bribes soften every seizure,
-          the highest-revenue routes stay on top even after the haircut — so the aggressive
+          the highest-revenue routes stay on top even after the haircut, so the aggressive
           &ldquo;chase revenue&rdquo; policy quietly out-earns the conservative ones. A strategy is only as
           good as the cost model beneath it.</figcaption>
       </figure>
 
-      <h3>The parameter space, part two — morale is the master variable</h3>
+      <h3>The parameter space, part two: morale is the master variable</h3>
       <p>The single most consequential number in the system is morale, because it enters the
         model twice. It sets each worker&rsquo;s <em>efficiency</em> (how fast their loop turns) and
         it bends every failure probability (crop failures, raids). Combine the model&rsquo;s real
@@ -356,7 +356,7 @@
 
       <figure class="fig">
         <div class="fig-media">
-          <div class="fig-title">Fig. 3 — Morale → throughput · derived from the model&rsquo;s probabilities</div>
+          <div class="fig-title">Fig. 3 · Morale → throughput · derived from the model&rsquo;s probabilities</div>
           <svg id="transfer" viewBox="0 0 620 320" role="img"
             aria-label="Two curves against morale from 0.1 to 1.0: per-leaf yield falls gently from 0.60 to 0.47, while normalised throughput collapses from 1.0 to 0.08.">
           </svg>
@@ -367,19 +367,19 @@
           </div>
         </div>
         <figcaption><b>At the 0.10 collapse threshold, throughput is ~8% of full.</b> This is
-          analytic — computed straight from the configured probabilities, no simulation
-          involved. It predicts, in advance, that anything driving morale down will strangle
+          analytic (computed straight from the configured probabilities, no simulation
+          involved). It predicts, in advance, that anything driving morale down will strangle
           the whole operation faster than the per-leaf numbers suggest.</figcaption>
       </figure>
 
       <h3>Everything is written down</h3>
-      <p>Nothing lives only in memory. Every event — a harvest, a rejection, a seizure, a
-        morale hit — is timestamped, tagged with a run ID and written to a
+      <p>Nothing lives only in memory. Every event (a harvest, a rejection, a seizure, a
+        morale hit) is timestamped, tagged with a run ID and written to a
         <strong>normalised SQLite database of eight tables</strong>, each write on its own
         short-lived connection (the correct way to reach SQLite from many threads). That
         ledger is what makes the run legible afterwards: a companion module reads it back
-        with <strong>pandas</strong> and <strong>seaborn</strong> — success rates, rolling averages,
-        confidence intervals, a morale-to-production correlation — recovering the emergent
+        with <strong>pandas</strong> and <strong>seaborn</strong> (success rates, rolling averages,
+        confidence intervals, a morale-to-production correlation), recovering the emergent
         story a leaderless system won&rsquo;t narrate while it runs.</p>
 
       <details class="decode">
@@ -387,11 +387,11 @@
         <p>Under CPython&rsquo;s global interpreter lock these threads run <em>concurrently</em>
           (interleaved, with real synchronisation problems) rather than in CPU
           <em>parallel</em>. For a simulation dominated by waiting and sleeping that is the
-          right model — the hard parts (races, starvation, deadlock) are identical to the
+          right model, since the hard parts (races, starvation, deadlock) are identical to the
           truly-parallel case, which is exactly what the project set out to practise. Other
           honest limits: the probabilities are hand-tuned, not empirically grounded, and the
           code leans on blanket &ldquo;catch-and-continue&rdquo; error handling that can let failures pass
-          in silence — a trait the example run below puts on display.</p>
+          in silence (a trait the example run below puts on display).</p>
       </details>
     </section>
 
@@ -400,34 +400,34 @@
       <div class="act"><span class="n">03</span><span>Run it once</span></div>
       <h2>What one run actually does.</h2>
       <p>The model above is the design; a run is one roll of its dice. Here is a single
-        representative run, offered as illustration rather than verdict — the numbers shift
-        from run to run, but the shape recurs. The front of the pipeline springs to life:
+        representative run, offered as illustration rather than verdict (the numbers shift
+        from run to run, but the shape recurs). The front of the pipeline springs to life:
         138 leaves harvested, 87 waved through the quality gate. And then the chain
-        flatlines — nothing survives the hand-off into storage, so processing and
+        flatlines: nothing survives the hand-off into storage, so processing and
         distribution never fire.</p>
 
       <figure class="fig">
         <div class="fig-media">
-          <div class="fig-title">Fig. 4 — One run, stage by stage</div>
+          <div class="fig-title">Fig. 4 · One run, stage by stage</div>
           <svg id="funnel" viewBox="0 0 620 300" role="img"
             aria-label="Pipeline for one run: 147 farm attempts, 138 harvested, 87 quality-approved, then 0 stored, 0 processed, 0 shipped.">
           </svg>
           <div id="funnel-read" class="readout" aria-live="polite">Hover a stage to read its count.</div>
         </div>
         <figcaption><b>The collapse is a cliff, not a slope.</b> In this run the chain drops
-          to zero at the storage hand-off — a real instance of the silent-failure trait noted
+          to zero at the storage hand-off, a real instance of the silent-failure trait noted
           above, where a defensive <code>except: continue</code> logs each dropped leaf as
           &ldquo;rejected&rdquo; with no error surfaced.</figcaption>
       </figure>
 
-      <p>Meanwhile the morale loop — run at a high chaotic factor — does exactly what Fig. 3
+      <p>Meanwhile the morale loop (run at a high chaotic factor) does exactly what Fig. 3
         predicts it would. Desertions, paranoia and sabotage ratchet it downward with no
         recovery mechanic, and in this run it crosses the 0.10 threshold and aborts the
         simulation early.</p>
 
       <figure class="fig">
         <div class="fig-media">
-          <div class="fig-title">Fig. 5 — Morale over time · the same run</div>
+          <div class="fig-title">Fig. 5 · Morale over time · the same run</div>
           <svg id="morale" viewBox="0 0 620 300" role="img"
             aria-label="Morale falling from 1.0 to 0.05, crossing the 0.10 collapse threshold.">
           </svg>
@@ -435,18 +435,18 @@
         </div>
         <figcaption><b>Morale fell 1.00 → 0.05 and tripped the kill switch.</b> Gold marks are
           logged desertions and paranoia; the two larger oxblood steps are sabotage, which hits
-          morale directly and — tellingly — never touches the morale ledger.</figcaption>
+          morale directly and (tellingly) never touches the morale ledger.</figcaption>
       </figure>
 
       <button class="insight" aria-expanded="false">
         <span class="insight-tag">What the run teaches</span>
-        <span class="insight-teaser">A leaderless system doesn&rsquo;t fail loudly — it keeps perfect books on its own quiet death.</span>
-        <span class="insight-body" hidden>The design is clean where it was meant to teach — the
-          threading, the primitives, the four patterns, the event-sourced ledger. Run
+        <span class="insight-teaser">A leaderless system doesn&rsquo;t fail loudly; it keeps perfect books on its own quiet death.</span>
+        <span class="insight-body" hidden>The design is clean where it was meant to teach (the
+          threading, the primitives, the four patterns, the event-sourced ledger). Run
           end-to-end it delivers a sharper lesson than intended: a system of competing
           processes starves a downstream stage while the upstream one hums, lets a feedback
-          loop ratchet one way with no return, and — because the error handling meant to make
-          it robust hides the failure — <b>records its own collapse in immaculate detail.</b>
+          loop ratchet one way with no return, and (because the error handling meant to make
+          it robust hides the failure) <b>records its own collapse in immaculate detail.</b>
           The most valuable output of a simulation isn&rsquo;t the run that works. It&rsquo;s the one that
           shows you how a real system would break.</span>
         <span class="cue">click to read</span>
@@ -456,7 +456,7 @@
         <h3>The through-line</h3>
         <p>Most of this project is a machine you can inspect before it moves: a topology of
           synchronised hand-offs, four patterns doing four honest jobs, and a parameter space
-          you can chart on paper — routes whose risk is cheaper than it looks, and a morale
+          you can chart on paper: routes whose risk is cheaper than it looks, and a morale
           variable that governs the whole throughput curve.</p>
         <p><em>Press start and the model keeps its promises.</em> The routes go unused, the
           morale curve bends exactly as Fig. 3 says it must, and the ledger fills with a
@@ -601,7 +601,7 @@
         var dot=el('circle',{cx:X(d[3]),cy:yRaw,r:'6',fill:COL[d[0]],opacity:'.9',stroke:'#fbf8f1','stroke-width':'1.5'});
         var hit=el('circle',{cx:X(d[3]),cy:yRaw,r:'16',fill:'transparent'});
         g.appendChild(link);g.appendChild(ghost);g.appendChild(dot);g.appendChild(hit);
-        g.addEventListener('mouseenter',function(){read.textContent=d[0]+' · '+d[1]+'  —  $'+d[2]+'/unit, '+(d[3]*100).toFixed(0)+'% risk  →  expected $'+d[4]+'/unit';dot.setAttribute('r','8');});
+        g.addEventListener('mouseenter',function(){read.textContent=d[0]+' · '+d[1]+'  ·  $'+d[2]+'/unit, '+(d[3]*100).toFixed(0)+'% risk  →  expected $'+d[4]+'/unit';dot.setAttribute('r','8');});
         g.addEventListener('mouseleave',function(){read.textContent='Hover a route to read its numbers.';dot.setAttribute('r','6');});
         groups.push({dot:dot,ghost:ghost,link:link,hit:hit,yRaw:yRaw,yExp:yExp});
         svg.appendChild(g);
@@ -690,7 +690,7 @@
           g.appendChild(txt(padL+26,y+rowH/2+4,'0',{'font-size':'12',fill:OX,'font-weight':'500'}));
         }
         g.appendChild(el('rect',{x:0,y:y,width:W,height:rowH,fill:'transparent'}));
-        g.addEventListener('mouseenter',function(){read.textContent=d[0]+': '+val+' — '+d[2];});
+        g.addEventListener('mouseenter',function(){read.textContent=d[0]+': '+val+' · '+d[2];});
         g.addEventListener('mouseleave',function(){read.textContent='Hover a stage to read its count.';});
         svg.appendChild(g);
       });

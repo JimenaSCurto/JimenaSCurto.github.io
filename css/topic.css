@@ -56,7 +56,7 @@ body.topic-page {
   padding: 10px 0;
   border-top: 2px solid var(--tp-ink);
   border-bottom: 1px solid var(--tp-line);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--tp-muted);
@@ -134,7 +134,7 @@ body.topic-page {
 }
 
 .tp-aside-head {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--accent);
@@ -180,8 +180,13 @@ body.topic-page {
   padding: 14px 16px;
 }
 
+/* An odd number of facts leaves a hole in a two-column grid, and the
+   grid's own hairline background shows through it as a grey slab.
+   The last odd one takes the whole row instead. */
+.tp-corpus div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
 .tp-corpus dt {
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--tp-muted);
@@ -195,22 +200,75 @@ body.topic-page {
   color: var(--tp-ink);
 }
 
-/* ─── Lens switcher ──────────────────────────────────────────────── */
+/* ─── Credits ────────────────────────────────────────────────────── */
 
-.tp-lenses {
+/* Anything on a topic page that is not Jimena's own. Printed in the
+   aside, under the corpus, in the same register as the method list.
+   Optional: a topic with nothing borrowed prints no heading at all. */
+.tp-credits {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.tp-credits li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--tp-line);
+}
+
+.tp-credits b {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  margin-bottom: 5px;
+}
+
+.tp-credits span {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--tp-ink);
+}
+
+.tp-credits a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+  transition: color 0.3s var(--tp-ease);
+}
+
+.tp-credits a:hover { color: var(--accent); }
+
+.tp-credits i {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--tp-muted);
+}
+
+/* ─── Ways in: the gateway heading ───────────────────────────────── */
+
+.tp-ways {
   margin-top: 88px;
   padding-top: 26px;
   border-top: 2px solid var(--tp-ink);
 }
 
-.tp-lens-head {
+.tp-ways-head {
   display: flex;
   align-items: baseline;
   gap: 18px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
-.tp-lens-head h2 {
+.tp-ways-head h2 {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -219,174 +277,284 @@ body.topic-page {
   margin: 0;
 }
 
-.tp-lens-head .tp-rule { flex: 1; height: 1px; background: var(--tp-line); }
+.tp-rule { flex: 1; height: 1px; background: var(--tp-line); }
 
-.tp-lens-head .tp-hint {
-  font-size: 9.5px;
+.tp-hint {
+  font-size: 11px;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tp-muted);
-}
-
-.tp-lens-row {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.tp-lens-btn {
-  position: relative;
-  z-index: 1;
-  appearance: none;
-  border: 0;
-  background: none;
-  padding: 11px 18px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--tp-muted);
-  cursor: pointer;
-  border-radius: 999px;
-  transition: color 0.45s var(--tp-ease);
-}
-
-.tp-lens-btn:hover { color: var(--tp-ink); }
-.tp-lens-btn.is-on { color: var(--tp-paper); }
-
-.tp-lens-btn:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* The pill slides between lenses rather than blinking on. */
-.tp-lens-ink {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  transition: transform 0.55s var(--tp-ease), width 0.55s var(--tp-ease), height 0.3s;
-  pointer-events: none;
-}
-
-.tp-lens-blurb {
-  margin: 26px 0 0;
-  font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.55;
-  color: var(--tp-ink-2);
-  max-width: 62ch;
-}
-
-.tp-lens-link {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 2px;
-}
-
-/* ─── Facet grid: the taxonomy as a navigable index ──────────────── */
-
-/* Hairlines are drawn by each cell, not by a background showing
-   through the gaps — otherwise a short last row leaves a grey slab
-   where the missing cells would be. */
-.tp-facets {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(214px, 1fr));
-  gap: 1px;
-  margin-top: 40px;
-}
-
-.tp-facet {
-  --swatch: var(--accent);
-  position: relative;
-  background: var(--tp-paper);
-  box-shadow: 0 0 0 1px var(--tp-line);
-  padding: 20px 20px 18px;
-  min-height: 132px;
-  display: flex;
-  flex-direction: column;
-  transition: background-color 0.45s var(--tp-ease);
-}
-
-/* The accent bar is the only thing that carries the facet's own
-   colour — party red, palette ochre — so a wall of them still reads
-   as one page. */
-.tp-facet::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--swatch);
-  opacity: 0.85;
-  transition: width 0.45s var(--tp-ease);
-}
-
-.tp-facet:hover,
-.tp-facet:focus-within { background: var(--tp-paper-2); }
-.tp-facet:hover::before { width: 6px; }
-
-.tp-facet-label {
-  font-family: var(--serif);
-  font-size: 22px;
-  line-height: 1.16;
-  color: var(--tp-ink);
-}
-
-.tp-facet-full {
-  margin-top: 6px;
-  font-size: 10px;
-  line-height: 1.6;
-  color: var(--tp-muted);
-}
-
-.tp-facet-count {
-  margin-top: auto;
-  padding-top: 16px;
-  font-size: 9px;
-  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--tp-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.tp-facet.has-pubs .tp-facet-count { color: var(--swatch); }
-.tp-facet.is-empty { opacity: 0.66; }
-
-/* Publications belonging to a facet, listed under it once there are any. */
-.tp-facet-pubs {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--tp-line);
+.tp-ways-note {
+  margin: 0 0 34px;
+  max-width: 64ch;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--tp-muted);
 }
 
-.tp-facet-pubs li { border-bottom: 1px solid var(--tp-line); }
+/* ─── Generic section index ──────────────────────────────────────
+   The fallback gateway, and the keyboard/small-screen route into
+   the same sections when a layout draws something richer.
+   ────────────────────────────────────────────────────────────── */
 
-.tp-facet-pubs a,
-.tp-facet-pubs span {
-  display: block;
-  padding: 9px 0;
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--tp-ink-2);
+.tp-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+}
+
+.tp-section {
+  --swatch: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 20px;
+  background: var(--tp-paper);
+  box-shadow: 0 0 0 1px var(--tp-line);
   text-decoration: none;
+  color: inherit;
+  transition: background-color 0.45s var(--tp-ease);
 }
 
-.tp-facet-pubs a:hover { color: var(--swatch); }
-.tp-facet-pubs span { color: var(--tp-muted); }
+.tp-section-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--swatch), var(--swatch-2, var(--swatch)));
+  transition: width 0.45s var(--tp-ease);
+}
 
-/* ─── Flat publication list (the "kind" lenses) ──────────────────── */
+.tp-section:hover,
+.tp-section:focus-visible { background: var(--tp-paper-2); }
+.tp-section:hover .tp-section-rule { width: 7px; }
 
-.tp-list { list-style: none; margin: 40px 0 0; padding: 0; }
+.tp-section-label {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.12;
+  color: var(--tp-ink);
+}
+
+.tp-section-full {
+  margin-top: 5px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+}
+
+.tp-section-blurb {
+  margin-top: 12px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--tp-ink-2);
+}
+
+.tp-section-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-section.has-pubs .tp-section-count { color: var(--swatch); }
+.tp-section.is-quiet { opacity: 0.74; }
+.tp-section-go { color: var(--swatch); white-space: nowrap; }
+.tp-section-go .tp-arrow { display: inline-block; transition: transform 0.5s var(--tp-ease); }
+.tp-section:hover .tp-section-go .tp-arrow { transform: translateX(4px); }
+
+/* ─── A section page ─────────────────────────────────────────────── */
+
+.tp-sec-head {
+  padding-top: 40px;
+}
+
+.tp-back {
+  display: inline-block;
+  margin-bottom: 30px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.tp-back:hover { color: var(--accent); }
+.tp-back .tp-arrow { display: inline-block; transition: transform 0.5s var(--tp-ease); }
+.tp-back:hover .tp-arrow { transform: translateX(-4px); }
+
+.tp-sec-dateline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 2px solid var(--tp-ink);
+  border-bottom: 1px solid var(--tp-line);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+}
+
+.tp-sec-dateline .tp-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent);
+}
+
+.tp-sec-dateline .tp-spacer { flex: 1; }
+
+.tp-sec-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.04;
+  color: var(--tp-ink);
+  margin: 36px 0 0;
+}
+
+/* The section's own colours, as a printer's ink bar rather than a flag. */
+.tp-sec-flag {
+  flex: none;
+  width: 14px;
+  height: 0.78em;
+  border-radius: 2px;
+  background: linear-gradient(to bottom,
+    var(--accent) 0 33%,
+    var(--accent-2, var(--accent)) 33% 67%,
+    var(--accent) 67% 100%);
+}
+
+.tp-sec-full {
+  margin: 16px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+}
+
+.tp-sec-note { color: var(--accent); }
+
+.tp-sec-blurb {
+  margin: 22px 0 0;
+  max-width: 58ch;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--tp-ink-2);
+}
+
+/* ─── Categories ─────────────────────────────────────────────────
+   Only the ones with something in them are ever printed; see the
+   note at the top of js/topic.js.
+   ────────────────────────────────────────────────────────────── */
+
+.tp-cats { margin-top: 72px; }
+
+.tp-cat + .tp-cat { margin-top: 64px; }
+
+.tp-cat-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.tp-cat-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 25px;
+  color: var(--tp-ink);
+  white-space: nowrap;
+}
+
+.tp-cat-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tp-cat-blurb {
+  margin: 12px 0 0;
+  max-width: 62ch;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--tp-muted);
+}
+
+.tp-cat .tp-list { margin-top: 22px; }
+
+/* ─── "Nothing here yet", said once and properly ─────────────────── */
+
+.tp-empty-wide { margin-top: 64px; }
+
+.tp-waiting {
+  list-style: none;
+  margin: 26px 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1px;
+}
+
+.tp-waiting li {
+  background: var(--tp-paper);
+  box-shadow: 0 0 0 1px var(--tp-line);
+  padding: 16px 18px;
+}
+
+.tp-waiting b {
+  display: block;
+  font-family: var(--serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--tp-ink);
+}
+
+.tp-waiting i {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tp-waiting span {
+  display: block;
+  margin-top: 9px;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--tp-muted);
+}
+
+/* ─── The publications under one category heading ────────────────── */
+
+.tp-list { list-style: none; margin: 32px 0 0; padding: 0; }
 
 .tp-list li {
   border-bottom: 1px solid var(--tp-line);
@@ -445,34 +613,14 @@ a.tp-row:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tp-muted);
 }
 
-/* A publication's facet values, shown as tinted keys. */
-.tp-key {
-  --swatch: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 9px;
-  border: 1px solid color-mix(in srgb, var(--swatch) 40%, transparent);
-  border-radius: 999px;
-  color: color-mix(in srgb, var(--swatch) 78%, var(--tp-ink));
-}
-
-.tp-key::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--swatch);
-}
-
 .tp-row-read {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--accent);
   white-space: nowrap;
@@ -509,7 +657,7 @@ li.is-soon .tp-row-read { color: var(--tp-muted); }
   margin-top: 14px;
   font-family: var(--mono);
   font-style: normal;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tp-muted);
@@ -530,7 +678,7 @@ li.is-soon .tp-row-read { color: var(--tp-muted); }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-tp-reveal] { opacity: 1; transform: none; }
-  .tp-lens-ink { transition: none; }
+  .tp-section-rule { transition: none; }
 }
 
 /* ─── Narrow ─────────────────────────────────────────────────────── */
@@ -543,12 +691,14 @@ li.is-soon .tp-row-read { color: var(--tp-muted); }
   :root { --tp-gutter: 20px; }
   .tp-masthead { padding-top: 40px; }
   .tp-brief { margin-top: 44px; }
-  .tp-lenses { margin-top: 56px; }
-  .tp-facets { grid-template-columns: 1fr; }
-  /* Full-width cells don't need the height that kept a grid of them
-     even — it just reads as dead space on a phone. */
-  .tp-facet { min-height: 0; padding: 16px 18px 14px; }
-  .tp-facet-count { padding-top: 10px; }
+  .tp-ways { margin-top: 56px; }
+  .tp-sections,
+  .tp-waiting { grid-template-columns: 1fr; }
+  .tp-cats { margin-top: 48px; }
+  .tp-cat + .tp-cat { margin-top: 44px; }
+  .tp-cat-head { flex-wrap: wrap; row-gap: 6px; }
+  .tp-cat-label { white-space: normal; }
+  .tp-sec-title { gap: 14px; }
   .tp-row { grid-template-columns: 44px 1fr; gap: 16px; }
   .tp-row-read { display: none; }
   .tp-row-num { font-size: 26px; }

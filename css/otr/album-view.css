@@ -1,0 +1,376 @@
+/* ──────────────────────────────────────────────────────────────────
+   Off the Record — the album view.
+
+   Inherits the room's :root from css/off-the-record.css. Everything in
+   here is coloured from five properties that js/otr/ink.js sets on the
+   section when a record is chosen:
+
+     --accent          the sleeve colour, verbatim, where contrast is
+                       irrelevant: a swatch, a fill that is labelled
+     --accent-ink      the same colour lifted to 4.5:1 on the room, for
+                       anything a reader has to read
+     --accent-graphic  lifted to 3:1, for strokes and marks
+     --accent-line     a hairline of it
+     --accent-on       what can be written on top of the raw colour
+
+   A custom property cannot be transitioned without @property, so the
+   transition lives on the declarations that CONSUME the property. The
+   computed colour interpolates; the variable does not have to.
+   ────────────────────────────────────────────────────────────────── */
+
+.album-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 60px var(--gutter) 46px;
+  min-height: 100dvh;
+}
+
+/* ── head ─────────────────────────────────────────────────────── */
+.av-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--accent-line, var(--line));
+  transition: border-color 0.42s var(--ease);
+}
+
+.av-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(44px, 6.4vw, 104px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.004em;
+  text-transform: uppercase;
+  color: var(--accent-ink, var(--bone));
+  transition: color 0.42s var(--ease);
+}
+
+.av-meta {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+
+.av-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 30px;
+}
+
+.av-tile { min-width: 92px; }
+.t-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--accent-ink, var(--green));
+  transition: color 0.42s var(--ease);
+}
+.t-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 6px;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--bone);
+}
+.t-unit {
+  font-family: var(--text);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--bone-3);
+}
+.t-delta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--bone-3);
+}
+
+/* ── the run of the record ────────────────────────────────────── */
+.fig-cap {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--bone-3);
+}
+
+.av-run { margin: 0; }
+.av-run-body { margin-top: 12px; }
+
+.run-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 128px;
+}
+
+.run-seat {
+  flex: 1 1 0;
+  min-width: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.run-fill {
+  display: block;
+  border-radius: 1px 1px 0 0;
+  background: var(--accent, var(--green));
+  opacity: 0.74;
+  transition: background-color 0.42s var(--ease), opacity 0.3s var(--ease),
+              height 0.5s var(--slow);
+}
+.run-seat:hover .run-fill,
+.run-seat:focus-visible .run-fill { opacity: 1; }
+/* A song with no measurement is drawn as an outline, never as a short
+   bar: a short bar would read as quiet, which is a different claim. */
+.run-fill.is-unmeasured {
+  background: none;
+  border: 1px dashed var(--accent-line, var(--line-2));
+  opacity: 0.6;
+}
+
+.run-no {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--bone-3);
+  text-align: center;
+}
+.run-seat:hover .run-no,
+.run-seat:focus-visible .run-no { color: var(--accent-ink, var(--bone)); }
+
+/* ── the three figures ────────────────────────────────────────── */
+.av-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
+}
+
+.av-fig { margin: 0; }
+.fig-body { margin-top: 12px; }
+
+.fig-svg {
+  display: block;
+  width: 100%;
+  height: 132px;
+  overflow: visible;
+}
+.fig-axis { stroke: var(--line); stroke-width: 1; }
+.fig-line {
+  fill: none;
+  stroke: var(--accent-graphic, var(--green));
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke 0.42s var(--ease);
+}
+.fig-dot {
+  fill: var(--accent-graphic, var(--green));
+  transition: fill 0.42s var(--ease);
+}
+.fig-area {
+  fill: var(--accent, var(--green));
+  opacity: 0.17;
+  transition: fill 0.42s var(--ease);
+}
+.fig-band {
+  fill: var(--accent, var(--green));
+  transition: fill 0.42s var(--ease);
+}
+
+.fig-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--bone-3);
+}
+.k-line::before,
+.k-area::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 7px;
+  vertical-align: 3px;
+  background: var(--accent-graphic, var(--green));
+  transition: background-color 0.42s var(--ease);
+}
+.k-area::before { height: 8px; opacity: 0.3; vertical-align: 0; }
+
+.fig-themes {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.fig-themes li { display: flex; align-items: center; gap: 9px; }
+.th-sw {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--accent, var(--green));
+  transition: background-color 0.42s var(--ease);
+}
+.th-label {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--bone-2);
+}
+
+/* ── the words ────────────────────────────────────────────────── */
+.word-rows { list-style: none; margin: 0; padding: 0; }
+.word-rows li {
+  display: grid;
+  grid-template-columns: 1fr 64px 42px 54px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.w-label { font-size: 11.5px; letter-spacing: 0.05em; color: var(--bone-2); }
+.w-bar {
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.w-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-radius: 2px;
+  background: var(--accent-graphic, var(--green));
+  transition: background-color 0.42s var(--ease), width 0.5s var(--slow);
+}
+.w-bar i.is-down { left: auto; right: 50%; }
+.w-val {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--bone);
+}
+.w-delta { font-size: 11px; text-align: right; color: var(--bone-3); }
+
+.word-names {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--bone-2);
+}
+.wn-lead {
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: var(--accent-ink, var(--green));
+  transition: color 0.42s var(--ease);
+}
+
+/* A record with nothing to measure at all. */
+.av-grid.is-empty { grid-template-columns: 1fr; }
+.av-nothing {
+  max-width: 62ch;
+  padding: 30px 0 0;
+}
+.av-nothing-lead {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent-ink, var(--bone-2));
+  transition: color 0.42s var(--ease);
+}
+.av-nothing-why {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--bone-2);
+}
+
+/* ── a figure that could not be drawn ─────────────────────────── */
+.fig-absent {
+  display: flex;
+  align-items: center;
+  min-height: 132px;
+  padding: 16px 18px;
+  border: 1px dashed var(--line-2);
+  border-radius: 3px;
+}
+.fig-absent-why {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--bone-3);
+}
+
+.av-foot {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--bone-3);
+}
+
+/* ── narrow ───────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .av-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .album-view { min-height: auto; padding: 44px var(--gutter); gap: 22px; }
+  .av-head { align-items: flex-start; }
+  .av-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+  .av-grid { grid-template-columns: 1fr; }
+  .run-strip { height: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-fill,
+  .fig-line,
+  .fig-dot,
+  .fig-area,
+  .fig-band,
+  .w-bar i,
+  .av-title,
+  .t-label,
+  .av-head { transition: none; }
+}

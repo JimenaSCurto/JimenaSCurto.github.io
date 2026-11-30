@@ -135,10 +135,6 @@ main, .site-footer { position: relative; z-index: 1; }
   50%      { opacity: 0.35; transform: scale(0.7); }
 }
 
-@keyframes ticker {
-  to { transform: translateX(-50%); }
-}
-
 /* Scroll reveal: fade + rise + un-blur. Only when JS is present, so
    the page is fully readable without it. */
 .js [data-reveal] {
@@ -188,7 +184,6 @@ main, .site-footer { position: relative; z-index: 1; }
     transition-delay: 0s !important;
   }
   .scan-line { display: none; }
-  .ticker-track { animation: none !important; }
 }
 
 /* ─── Hero ───────────────────────────────────────────────────────── */
@@ -199,35 +194,12 @@ main, .site-footer { position: relative; z-index: 1; }
   padding: 28px var(--gutter) 88px;
 }
 
-/* Dateline: the masthead strip above the fold */
-.dateline {
+/* The language switch alone, right-aligned above the fold */
+.hero-lang {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  justify-content: flex-end;
   padding: 10px 0;
-  margin-bottom: 64px;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
-  box-shadow: 0 -3px 0 -2px var(--line);          /* newspaper double rule */
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  white-space: nowrap;
-}
-
-.dateline .dl-sep {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--gold-dim);
-}
-
-.dateline .dl-spacer { flex: 1; }
-
-.dateline #dl-time {
-  font-variant-numeric: tabular-nums;
-  color: var(--text-2);
+  margin-bottom: 48px;
 }
 
 /* English / Spanish, sitting where the strapline used to */
@@ -244,7 +216,7 @@ main, .site-footer { position: relative; z-index: 1; }
   padding: 2px 3px;
   font: inherit;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -336,18 +308,68 @@ main, .site-footer { position: relative; z-index: 1; }
   object-position: center top;
   display: block;
   opacity: 0;
-  transform: scale(1.03);
-  transition: opacity 1.2s var(--ease), transform 1.6s var(--ease);
+  /* The incoming plate arrives slightly large, soft and lifted; the
+     outgoing one leaves the same way in reverse, so the two halves of
+     the crossfade read as one movement rather than two fades. */
+  transform: scale(1.055) translateY(6px);
+  filter: blur(7px) saturate(0.82);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 1.35s var(--ease),
+    transform 2.2s var(--ease),
+    filter 1.1s var(--ease);
 }
 
-.plate.is-on { opacity: 1; }
+.plate.is-on {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0) saturate(1);
+  /* Once it has landed it keeps drifting, very slowly, for the whole
+     time it is on screen — the plate is never quite static. */
+  animation: plateDrift var(--scan-dur, 15s) linear forwards;
+}
 
-.frame-outer:hover .plate.is-on { transform: scale(1.06); }
+@keyframes plateDrift {
+  from { scale: 1; }
+  to   { scale: 1.035; }
+}
+
+/* Hover still overrides the drift, and returns to it on the way out. */
+.frame-outer:hover .plate.is-on { transform: scale(1.03) translateY(0); }
+
+/* A single pass of light across the canvas at the moment of the swap,
+   so the change is announced rather than merely happening. */
+.plate-wipe {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(201, 164, 92, 0.10) 47%,
+    rgba(236, 229, 214, 0.16) 50%,
+    rgba(201, 164, 92, 0.10) 53%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+}
+
+.plate-wipe.is-running {
+  animation: plateWipe 1.5s var(--ease);
+}
+
+@keyframes plateWipe {
+  0%   { opacity: 0; background-position: 130% 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { opacity: 0; background-position: -30% 0; }
+}
 
 .frame-note {
   margin: 8px 0 0;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 10px;
   color: var(--text-3);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -366,8 +388,17 @@ main, .site-footer { position: relative; z-index: 1; }
     transparent 100%
   );
   box-shadow: 0 0 14px 1px rgba(201, 164, 92, 0.25);
-  animation: scanDown 12s linear infinite;
+  animation: scanDown var(--scan-dur, 15s) linear infinite;
   pointer-events: none;
+}
+
+/* The labels are held back a beat after a swap so they land on a
+   plate that has already come into focus (js/paintings.js). */
+.annotations.is-settling { animation: annotSettle 1.6s var(--ease); }
+
+@keyframes annotSettle {
+  0%, 35% { opacity: 0; transform: translateY(5px); }
+  100%    { opacity: 1; transform: none; }
 }
 
 /* Annotations are positioned in % of the canvas so any future painting
@@ -385,7 +416,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .nlp-annotation .label {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.16em;
   margin-bottom: 2px;
@@ -393,13 +424,13 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .nlp-annotation .value {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text);
 }
 
 .nlp-annotation .meta {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text-3);
   margin-top: 1px;
 }
@@ -425,7 +456,7 @@ main, .site-footer { position: relative; z-index: 1; }
   bottom: 12px;
   left: 14px;
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 10px;
   color: rgba(236, 229, 214, 0.34);
   letter-spacing: 0.12em;
 }
@@ -473,10 +504,90 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .frame-label span {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   color: var(--gold-dim);
   letter-spacing: 0.14em;
 }
+
+/* The casual aside under the plate: a hand-drawn arrow curling back
+   up into the canvas, and a note in the margin saying what the
+   scanner actually is. Deliberately the least "designed" thing in the
+   hero — it should read as pencil on the proof, not as UI. */
+
+.plate-aside {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  margin: 14px 0 0 6px;
+  padding-top: 2px;
+}
+
+.plate-aside-arrow {
+  width: 52px;
+  height: 36px;
+  margin-top: -6px;
+  color: var(--gold-dim);
+  opacity: 0.75;
+  transform: rotate(-4deg);
+  overflow: visible;
+}
+
+/* Draw the arrow on as the hero reveals, then leave it alone. */
+.js .plate-aside-arrow path {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+}
+
+.js .plate-aside.is-in .plate-aside-arrow path {
+  animation: inkStroke 1.1s var(--ease) 0.25s forwards;
+}
+
+.js .plate-aside.is-in .plate-aside-arrow path + path {
+  animation-delay: 0.95s;
+  animation-duration: 0.4s;
+}
+
+@keyframes inkStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+.plate-aside-text {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.plate-aside-link {
+  display: inline-block;
+  margin-left: 4px;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 164, 92, 0.3);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.plate-aside-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--gold);
+}
+
+.plate-aside-link .arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+.plate-aside-link:hover .arrow { transform: translateX(3px); }
 
 /* Identity block */
 
@@ -503,7 +614,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .embedding-field.is-on { opacity: 1; }
 
 .identity .eyebrow {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.24em;
   margin-bottom: 30px;
@@ -534,7 +645,7 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 
 .identity .location span {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--gold-dim);
   letter-spacing: 0.16em;
 }
@@ -656,7 +767,7 @@ a:focus-visible .arrow {
   align-items: baseline;
   gap: 12px;
   padding: 7px 0;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   color: var(--text-3);
   transition: color 0.3s, padding 0.5s var(--ease);
@@ -682,40 +793,6 @@ a:focus-visible .arrow {
 }
 .edition .ed-page { font-variant-numeric: tabular-nums; }
 
-/* ─── Ticker ─────────────────────────────────────────────────────── */
-
-.ticker {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 14px 0;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  gap: 28px;
-  align-items: center;
-  animation: ticker 60s linear infinite;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  white-space: nowrap;
-}
-
-.ticker:hover .ticker-track { animation-play-state: paused; }
-
-.ticker-track i {
-  font-style: normal;
-  font-size: 6px;
-  color: var(--gold-dim);
-}
-
 /* ─── Sections ───────────────────────────────────────────────────── */
 
 .section-inner {
@@ -738,7 +815,7 @@ a:focus-visible .arrow {
 }
 
 .section-heading .section-num {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--gold);
 }
@@ -756,7 +833,7 @@ a:focus-visible .arrow {
 }
 
 .section-heading .count {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-3);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -829,7 +906,7 @@ a:focus-visible .arrow {
   background: transparent;
   color: var(--text-3);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
@@ -851,7 +928,7 @@ a:focus-visible .arrow {
   justify-content: center;
   gap: 14px;
   padding: 72px 0;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -884,7 +961,7 @@ a:focus-visible .arrow {
 }
 
 .group-count {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   color: var(--gold-dim);
   font-variant-numeric: tabular-nums;
@@ -904,6 +981,181 @@ a:focus-visible .arrow {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 26px;
+}
+
+/* ─── Highlighted works ──────────────────────────────────────────────
+   At most three, set by hand in the admin. A highlighted card can be
+   either type, so the grid flattens the square/wide distinction and
+   gives all three the same taller shape — the group is about standing
+   (what to read first), not about form.
+   ────────────────────────────────────────────────────────────────── */
+
+.work-group-featured {
+  position: relative;
+  padding: 34px 34px 40px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  border-radius: var(--r);
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(201, 164, 92, 0.07), transparent 70%),
+    rgba(201, 164, 92, 0.018);
+}
+
+/* Crop marks on the feature box, same press vocabulary as the plate. */
+.work-group-featured::before,
+.work-group-featured::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--gold-dim);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.work-group-featured::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.work-group-featured::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.work-group-featured .group-title { color: var(--gold); font-style: italic; }
+.work-group-featured .group-rule { background: rgba(201, 164, 92, 0.3); }
+
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+/* Fewer than three: the row narrows rather than stretching, so a
+   single highlighted work never becomes a letterbox. */
+.highlight-grid[data-n="1"] { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+.highlight-grid[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+
+/* Both card types are flattened to one shape here: a highlighted card
+   is about standing, not about form, so the square/wide distinction
+   that separates articles from topics is set aside inside this group. */
+.highlight-grid .project-card,
+.highlight-grid .project-card.is-series {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  min-height: 430px;
+  border-color: rgba(201, 164, 92, 0.26);
+}
+
+.highlight-grid .project-card .card-thumb { height: 42%; min-height: 0; }
+.highlight-grid .project-card .card-body { flex: 1; min-height: 0; padding: 20px 24px 24px; }
+.highlight-grid .project-card .card-title { font-size: 25px; padding-right: 0; }
+
+.highlight-grid .card-thumb-fade {
+  background: linear-gradient(to top, var(--surface) 0%, transparent 60%);
+}
+
+/* The seal goes back to the seam between plate and text. */
+.highlight-grid .project-card .card-seal,
+.highlight-grid .project-card.is-series .card-seal {
+  top: auto;
+  bottom: 58%;
+  left: auto;
+  right: 18px;
+  transform: none;
+}
+
+.highlight-grid .project-card:hover .card-seal {
+  transform: rotate(-8deg) scale(1.04);
+}
+
+/* The one mark that says "she chose this one". */
+.card-featured {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 164, 92, 0.4);
+  background: rgba(19, 19, 21, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.card-featured::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* LOCAL ONLY — a project kept off the published site. This tag can
+   only ever be seen on Jimena's own machine: js/gallery.js does not
+   render the card at all anywhere else. A dashed edge, because the
+   thing it marks is deliberately unfinished business. */
+.card-local {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px dashed rgba(236, 229, 214, 0.34);
+  background: rgba(19, 19, 21, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  cursor: help;
+}
+
+/* The two tags never collide: a highlighted card wears both, one at
+   each shoulder, and a wide card has room for them. */
+.project-card.is-local .card-thumb { opacity: 0.82; }
+
+/* Picture credit, set under the plate the way a paper prints one.
+   Quiet by default and legible on hover, because it has to be
+   readable without competing with the title above it. */
+.card-credit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  /* Stops short of the status seal in the bottom right corner, which
+     would otherwise sit on top of the last few words. */
+  max-width: calc(100% - 92px);
+  padding: 5px 10px 5px 12px;
+  background: linear-gradient(to right, rgba(19, 19, 21, 0.74), rgba(19, 19, 21, 0));
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(236, 229, 214, 0.52);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.4s var(--ease);
+}
+
+a.card-credit:hover {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* No source recorded. Meant to be noticed. */
+.card-credit.is-missing {
+  color: #e2a0a0;
+  border-top: 1px dashed rgba(226, 160, 160, 0.5);
+  cursor: help;
 }
 
 .project-card:not(.is-series) {
@@ -985,6 +1237,14 @@ a:focus-visible .arrow {
 
 .card-thumb img.is-loaded { opacity: 1; }
 
+/* The Prado cover is the whole of Las Meninas, whose top half is dark
+   ceiling; pull the band down to the painter's and the Infanta's heads. */
+.card-thumb img[src$="04-prado-meninas-cover.webp"] { object-position: center 64%; }
+
+/* The philosophers cover (David's Death of Socrates) is wide and the
+   topic card's plate is tall; centre the crop on Socrates, not the cup. */
+.card-thumb img[src$="08-philosophers-cover.webp"] { object-position: 60% center; }
+
 .project-card:hover .card-thumb img {
   transform: scale(1.06);
 }
@@ -1024,7 +1284,7 @@ a:focus-visible .arrow {
 
 .card-cover-fallback .cf-note {
   position: relative;
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -1041,7 +1301,7 @@ a:focus-visible .arrow {
   position: absolute;
   top: 12px;
   right: 12px;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--gold);
   background: rgba(19, 19, 21, 0.72);
   -webkit-backdrop-filter: blur(8px);
@@ -1108,7 +1368,7 @@ a:focus-visible .arrow {
 .is-series .card-title { padding-right: 0; font-size: 27px; }
 
 .card-kicker {
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1123,7 +1383,7 @@ a:focus-visible .arrow {
   flex-direction: column;
   gap: 4px;
   margin-bottom: 18px;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--text-3);
 }
@@ -1162,7 +1422,7 @@ a:focus-visible .arrow {
 }
 
 .card-num {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.2em;
   margin-bottom: 10px;
@@ -1180,7 +1440,7 @@ a:focus-visible .arrow {
 }
 
 .card-desc {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--text-2);
   line-height: 1.8;
   margin-bottom: 20px;
@@ -1197,13 +1457,13 @@ a:focus-visible .arrow {
 }
 
 .card-tags {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text-3);
   letter-spacing: 0.08em;
 }
 
 .card-view {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--gold);
   letter-spacing: 0.1em;
   white-space: nowrap;
@@ -1232,7 +1492,7 @@ a:focus-visible .arrow {
 }
 
 .about-story .kicker {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1314,7 +1574,7 @@ a:focus-visible .arrow {
 }
 
 .record-head {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
@@ -1353,7 +1613,7 @@ a:focus-visible .arrow {
 }
 
 .tl-when {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -1370,7 +1630,7 @@ a:focus-visible .arrow {
 .tl-what em { color: var(--gold); }
 
 .tl-where {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--text-3);
   margin: 3px 0 8px;
   letter-spacing: 0.04em;
@@ -1385,7 +1645,7 @@ a:focus-visible .arrow {
 .timeline ul li {
   position: relative;
   padding-left: 14px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.7;
   color: var(--text-2);
   margin-bottom: 4px;
@@ -1412,7 +1672,7 @@ a:focus-visible .arrow {
 .facts dt span,
 .plain li span {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--text-3);
   white-space: nowrap;
@@ -1420,7 +1680,7 @@ a:focus-visible .arrow {
 
 .facts dd {
   margin: 4px 0 14px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.7;
   color: var(--text-2);
 }
@@ -1443,7 +1703,7 @@ a:focus-visible .arrow {
 }
 
 .chips li {
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--text-2);
   border: 1px solid var(--line-strong);
@@ -1461,7 +1721,7 @@ a:focus-visible .arrow {
 }
 
 .plain li {
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.6;
   color: var(--text-2);
   padding: 7px 0;
@@ -1523,7 +1783,7 @@ a:focus-visible .arrow {
 }
 
 .cl-label {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -1552,7 +1812,7 @@ a:focus-visible .arrow {
 }
 
 .site-footer span {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.14em;
 }
 
@@ -1560,9 +1820,9 @@ a:focus-visible .arrow {
   color: var(--text-3);
 }
 
-.site-footer .footer-right {
-  color: var(--gold-dim);
-  letter-spacing: 0.1em;
+/* The footer's own EN/ES switch (see index.html). */
+.site-footer .footer-lang {
+  margin-left: auto;
 }
 
 /* ─── Responsive ─────────────────────────────────────────────────── */
@@ -1583,6 +1843,16 @@ a:focus-visible .arrow {
   .series-grid {
     grid-template-columns: 1fr;
   }
+  .highlight-grid,
+  .highlight-grid[data-n="2"] {
+    grid-template-columns: 1fr;
+  }
+  .highlight-grid[data-n="1"],
+  .highlight-grid[data-n="2"] { max-width: none; }
+  .highlight-grid .project-card,
+  .highlight-grid .project-card.is-series { min-height: 0; }
+  .highlight-grid .project-card .card-thumb { height: 190px; }
+  .work-group-featured { padding: 24px 18px 28px; }
   .about-grid,
   .contact-body {
     grid-template-columns: 1fr;
@@ -1592,19 +1862,14 @@ a:focus-visible .arrow {
 
 @media (max-width: 680px) {
   :root { --gutter: 20px; }
+  /* At the 11px text floor the three status keys no longer fit one phone
+     line, so they wrap instead of the last one being clipped. */
+  .status-legend { flex-wrap: wrap; }
   .hero {
     padding-top: 16px;
     padding-bottom: 56px;
   }
-  .dateline {
-    margin-bottom: 36px;
-    gap: 10px;
-    /* The date is long in Spanish; let the strip wrap rather than push
-       the language switch off the right edge. Items stay unbroken. */
-    flex-wrap: wrap;
-    row-gap: 4px;
-  }
-  .hide-sm { display: none; }
+  .hero-lang { margin-bottom: 28px; }
   .frame-outer { max-width: none; }
   .crop { display: none; }
   .section-inner {

@@ -1,0 +1,58 @@
+/* ──────────────────────────────────────────────────────────────────
+   Reading Spanish Politics: the EN / ES switch (js/sp-i18n.js draws
+   it). It takes its face and colour from the nav it sits in, so the
+   one rule serves the dark hub and the four light readings alike.
+   The quiet option is ink at 62%, which keeps 4.5:1 on both grounds.
+   ────────────────────────────────────────────────────────────────── */
+
+.sp-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  flex: none;
+  margin-left: auto;
+}
+
+.sp-lang button {
+  appearance: none;
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0 6px;
+  min-width: 32px;
+  min-height: 32px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.62;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.sp-lang button:hover { opacity: 0.86; }
+
+.sp-lang button.is-on {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+
+.sp-lang button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 0;
+}
+
+.sp-lang-sep {
+  opacity: 0.4;
+  font-size: 12px;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-lang button { transition: none; }
+}

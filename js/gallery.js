@@ -12,6 +12,24 @@
    inert, so a planned topic can be on the page from the day it is an
    idea without anything leading to a 404.
 
+   Highlight axis (projects.json → "highlighted"):
+     · a truthy "highlighted" lifts the project into the HIGHLIGHTED
+       PROJECTS group at the top of the section, whichever type it is.
+       At most MAX_HIGHLIGHTED of them; the admin enforces that when
+       you tick the box, and this file caps it again in case the JSON
+       was edited by hand. A highlighted project is shown ONLY in that
+       group — it is not repeated further down.
+
+   Local axis (projects.json → "local"):
+     · a truthy "local" keeps the project off the published site while
+       leaving it fully present here. The card shows, with a LOCAL ONLY
+       tag, whenever the page is being read from this Mac (file://,
+       localhost, a .local host); on the live site it is not rendered
+       at all and does not count towards anything. deploy/publicar.sh
+       reads the same flag and refuses to upload the project's page,
+       its topic manifest and its topic stylesheet, so the work is not
+       reachable by URL either. One flag, both halves.
+
    Type axis (projects.json → "type" + "series"):
      · article  → a STANDALONE ARTICLE. One publication, one page.
                   Square card.
@@ -35,8 +53,21 @@
 // projects.json, so adding a category is a data change, not a code
 // change. This only fixes the order they appear in.
 const CATEGORY_ORDER = ["nlp-politics", "nlp-literature", "nlp-art", "simulation", "data-viz"];
+
+// Three is the point: a highlight that includes everything highlights
+// nothing. Kept in step with admin/admin.js MAX_HIGHLIGHTED.
+const MAX_HIGHLIGHTED = 3;
 const ALL_WORKS = { key: "all", label: "All Works" };
 let categories = [ALL_WORKS];
+
+// Reading this page from Jimena's own machine rather than from the web
+// space. Written as a list of LOCAL hosts (not a list of public ones)
+// so that adding a domain later hides the local-only work correctly by
+// default: a new public address is public until it is named here.
+const IS_LOCAL = location.protocol === "file:" ||
+  /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname) ||
+  /(^|\.)(localhost|local|test)$/.test(location.hostname) ||
+  location.hostname === "";
 
 // Orb states come from thinking-orbs (see js/orbs.js).
 const STATUSES = {
@@ -54,6 +85,7 @@ const pageExists = new Map(); // slug → Promise<boolean>
 const filterRowEl = document.getElementById("filter-row");
 const gridEl = document.getElementById("project-grid");
 const seriesGridEl = document.getElementById("series-grid");
+const highlightGridEl = document.getElementById("highlight-grid");
 const countEl = document.getElementById("project-count");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -134,6 +166,24 @@ function statusOf(project) {
   return STATUSES[project.status] ? project.status : "completed";
 }
 
+// Tolerant of however the flag was written: the admin saves a real
+// boolean, but a hand-edited file may hold "true" or 1.
+function isHighlighted(project) {
+  return isTrue(project.highlighted);
+}
+
+// Kept off the published site, kept here. See the "Local axis" note at
+// the top of this file, and deploy/publicar.sh, which reads the same flag.
+function isLocalOnly(project) {
+  return isTrue(project.local);
+}
+
+// Tolerant of however a flag was written: the admin saves a real
+// boolean, but a hand-edited file may hold "true" or 1.
+function isTrue(v) {
+  return v === true || v === 1 || v === "true" || v === "1" || v === "yes";
+}
+
 // Slide the ink pill under the active filter button.
 function moveIndicator() {
   const ind = filterRowEl.querySelector(".filter-indicator");
@@ -151,15 +201,29 @@ function renderGrid(animateIn = true) {
     (activeFilter === "all" || p.cat === activeFilter) &&
     (!activeStatus || statusOf(p) === activeStatus)
   );
-  const articles = filtered.filter((p) => p.type !== "series");
-  const series = filtered.filter((p) => p.type === "series");
+  // Highlighted first, and only once: a project in the top group is
+  // taken out of the two below it so the eye is never asked to read
+  // the same card twice.
+  const highlighted = filtered.filter(isHighlighted).slice(0, MAX_HIGHLIGHTED);
+  const rest = filtered.filter((p) => !highlighted.includes(p));
+  // Future Projects: ideas and work in progress. Other Projects: the
+  // finished rest. Grouped by status, not type, so a topic that is
+  // done and an article that is only planned each land where they belong.
+  const series = rest.filter((p) => statusOf(p) !== "completed");
+  const articles = rest.filter((p) => statusOf(p) === "completed");
 
   countEl.textContent = filtered.length + " " + galleryText(
     filtered.length === 1 ? "gallery.project" : "gallery.projects",
     filtered.length === 1 ? "project" : "projects"
   );
-  fillGroup(gridEl, articles, animateIn, filtered.length === 0);
+  if (highlightGridEl) {
+    highlightGridEl.dataset.n = String(highlighted.length);
+    fillGroup(highlightGridEl, highlighted, animateIn, false);
+  }
   fillGroup(seriesGridEl, series, animateIn, false);
+  // The articles group carries the "nothing here" state for the whole
+  // section, so it only claims to be empty when all three groups are.
+  fillGroup(gridEl, articles, animateIn, filtered.length === 0);
 
   // Let home.js observe freshly rendered cards for the scroll reveal.
   document.dispatchEvent(new CustomEvent("gallery:rendered"));
@@ -178,16 +242,18 @@ function fillGroup(el, projects, animateIn, showEmpty) {
     el.appendChild(empty);
     return;
   }
-  projects.forEach((project, i) => el.appendChild(buildCard(project, i, animateIn)));
+  const featured = el === highlightGridEl;
+  projects.forEach((project, i) => el.appendChild(buildCard(project, i, animateIn, featured)));
 }
 
-function buildCard(project, i, animateIn) {
+function buildCard(project, i, animateIn, featured = false) {
   const status = statusOf(project);
   const isSeries = project.type === "series";
   // Every card starts as a plain block; it becomes a link only once
   // we know its page exists, so nobody ever lands on a 404.
   const card = document.createElement("div");
-  card.className = `project-card status-${status}${isSeries ? " is-series" : ""}`;
+  card.className = `project-card status-${status}${isSeries ? " is-series" : ""}` +
+    (isLocalOnly(project) ? " is-local" : "");
   card.style.viewTransitionName = "card-" + (project.slug || i);
   if (animateIn) {
     card.setAttribute("data-reveal", "");
@@ -202,19 +268,29 @@ function buildCard(project, i, animateIn) {
     const count = meta ? meta.count
       : allProjects.filter((p) => p.series === project.slug && p.status !== "idea").length;
     const latest = meta ? meta.latest : null;
+    // "Ways in" is how many sections the topic offers — countries on
+    // the map, roads through the Prado, branches of philosophy. A
+    // topic with none (the Congress) puts its categories straight on
+    // the page, so that is what its card counts instead.
+    const ways = meta ? (meta.sections || meta.categories) : 0;
+    const waysWord = meta && meta.sections ? (meta.waysLabel || "ways in") : "kinds of piece";
     seriesMeta = `
       <div class="series-meta">
         <span>
           <b>${String(count).padStart(2, "0")}</b> publication${count !== 1 ? "s" : ""}${
-            meta && meta.lenses ? ` · <b>${meta.lenses}</b> ways in` : ""}
+            ways ? ` · <b>${ways}</b> ${escapeHtml(waysWord)}` : ""}
         </span>
         ${latest
-          ? `<span class="series-latest">Latest — <em>${escapeHtml(latest.title)}</em></span>`
+          ? `<span class="series-latest">Latest · <em>${escapeHtml(latest.title)}</em></span>`
           : `<span class="series-latest">Scope and index are live; the first publication is forthcoming</span>`}
       </div>`;
   }
 
   card.innerHTML = `
+    ${featured ? `<span class="card-featured">${galleryText("gallery.featured", "Highlighted")}</span>` : ""}
+    ${isLocalOnly(project) ? `<span class="card-local" title="${escapeHtml(
+      galleryText("gallery.local.title", "On this Mac only. Not uploaded, not reachable from the web."))}">${
+      galleryText("gallery.local", "Local only")}</span>` : ""}
     <div class="card-thumb">
       <div class="card-thumb-fade"></div>
       <div class="card-cat-pill">${escapeHtml(project.catLabel)}</div>
@@ -255,6 +331,41 @@ function setCover(thumb, project) {
   img.addEventListener("error", () => img.replaceWith(fallbackCover(project)));
   img.src = src;
   thumb.prepend(img);
+  const credit = coverCredit(project);
+  if (credit) thumb.appendChild(credit);
+}
+
+// A picture that is not Jimena's own carries its credit on the plate,
+// the way a newspaper prints one under a photograph. A cover with no
+// credit at all says so, loudly enough to be caught before publishing:
+// silence is the one thing a borrowed picture may not do.
+function coverCredit(project) {
+  const src = (project.img || "").trim();
+  if (!src || /placeholder\.webp$/.test(src)) return null;
+  // Drawn here, so there is nobody to credit.
+  if (/\.svg$/i.test(src)) return null;
+
+  const text = (project.imgCredit || "").trim();
+  const el = document.createElement(project.imgCreditUrl && text ? "a" : "span");
+  el.className = "card-credit" + (text ? "" : " is-missing");
+  if (text) {
+    el.textContent = galleryText("gallery.credit", "Illustration") + " · " + text;
+    if (project.imgCreditUrl) {
+      el.href = project.imgCreditUrl;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+      el.title = project.imgCreditUrl;
+      // The card is itself a link; this one must not open the project.
+      el.addEventListener("click", (e) => e.stopPropagation());
+    }
+  } else {
+    el.textContent = galleryText("gallery.credit.missing", "Credit pending");
+    el.title = galleryText(
+      "gallery.credit.missing.title",
+      "This picture has no source recorded. Add imgCredit and imgCreditUrl in data/projects.json before publishing."
+    );
+  }
+  return el;
 }
 
 function fallbackCover(project) {
@@ -332,8 +443,16 @@ async function init() {
   try {
     const res = await fetch("data/projects.json");
     allProjects = await res.json();
-    // Publications of a topic live on the topic page, not here.
+    // Publications of a topic live on the topic page, not here. And on
+    // the live site, local-only work is dropped before anything counts
+    // it, so the count, the filters and the groups never hint at it.
+    if (!IS_LOCAL) allProjects = allProjects.filter((p) => !isLocalOnly(p));
     topLevel = allProjects.filter((p) => !p.series);
+    // Future Projects is a working shelf for this Mac only. On the live
+    // site its cards are dropped before anything counts them, so the
+    // group stays empty, hides its heading, and the page runs straight
+    // from Highlighted Projects to Other Projects.
+    if (!IS_LOCAL) topLevel = topLevel.filter((p) => isHighlighted(p) || statusOf(p) === "completed");
   } catch (err) {
     console.error("Failed to load projects.json", err);
     allProjects = [];
@@ -370,10 +489,15 @@ function loadTopicCounts() {
       .then((m) => {
         if (!m) return;
         const pubs = (m.publications || []).filter((p) => p.status !== "idea");
+        const sections = (m.sections || []).length;
         topicMeta.set(t.slug, {
           count: pubs.length,
           latest: pubs[pubs.length - 1] || null,
-          lenses: (m.lenses || []).length,
+          sections,
+          categories: (m.categories || []).length,
+          waysLabel: sections === 1
+            ? ((m.gateway || {}).unit || "way in")
+            : ((m.gateway || {}).unitPlural || "ways in"),
         });
       })
       .catch(() => {})

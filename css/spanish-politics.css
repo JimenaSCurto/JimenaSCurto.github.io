@@ -1,0 +1,715 @@
+/* ──────────────────────────────────────────────────────────────────
+   Reading Spanish Politics — the hub.
+
+   This project has its own branding and inherits nothing from the
+   rest of the site: not the parchment, not Cormorant, not the shared
+   header. Near-black, one grotesk cut very large, and the readings
+   themselves carrying every bit of colour on the page.
+
+   Its sibling, css/surveys-29n.css, is the same world in the other
+   light: same face, same radius, same label grammar, pale ground.
+   ────────────────────────────────────────────────────────────────── */
+
+:root {
+  --ink: #0b0b0c;
+  --ink-2: #141416;
+  --paper: #f4f4f2;
+  --paper-2: #a4a4a8;
+  --paper-3: #8c8c93;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --r: 12px;
+  --r-sm: 8px;
+  --gutter: clamp(20px, 4.4vw, 68px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+
+body.sp {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* The parts nobody draws still carry the design. */
+::selection { background: var(--paper); color: var(--ink); }
+
+body.sp a { color: inherit; text-decoration: none; }
+
+body.sp :focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ─── The rail ───────────────────────────────────────────────────── */
+
+.sp-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 21px var(--gutter);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.sp-home { color: var(--paper); }
+.sp-rail-links { display: flex; gap: 26px; }
+.sp-rail a { transition: color 0.3s var(--ease); }
+.sp-rail a:hover { color: var(--paper); }
+
+/* The EN / ES switch speaks the rail's own voice: the quiet option in
+   the rail's grey, the chosen one in paper, underlined. */
+.sp-rail-links { align-items: center; }
+.sp-rail .sp-lang { margin-left: 0; }
+.sp-rail .sp-lang button {
+  min-width: 28px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--paper-3);
+  opacity: 1;
+  transition: color 0.3s var(--ease);
+}
+.sp-rail .sp-lang button:hover { color: var(--paper); opacity: 1; }
+.sp-rail .sp-lang button.is-on { color: var(--paper); }
+.sp-rail .sp-lang-sep { color: var(--paper-3); opacity: 0.6; }
+
+/* ─── The name ───────────────────────────────────────────────────── */
+
+.sp-main { padding: 0 var(--gutter) 80px; }
+
+.sp-head { padding: clamp(14px, 2.4vw, 32px) 0 0; }
+
+/* Set to the measure, not to a type scale: the title is the first
+   viewport's whole argument, so it runs the width of the page. */
+.sp-title {
+  margin: 0;
+  font-weight: 800;
+  /* The no-JS size. js/spanish-politics.js replaces it with the size
+     that makes the longest line meet both margins. */
+  font-size: clamp(54px, 11.4vw, 184px);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  color: var(--paper);
+}
+
+.sp-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Once fitted, the optical overhang on the first letter is taken out
+   so the stem lines up with the rule and the subtitle below it. */
+.sp-title.is-fitted { margin-left: -0.012em; }
+
+.sp-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: clamp(16px, 2vw, 26px);
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-sub {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(14px, 1.5vw, 19px);
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--paper-2);
+}
+
+.sp-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  white-space: nowrap;
+}
+
+/* ─── The readings ───────────────────────────────────────────────── */
+
+.sp-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: clamp(16px, 1.6vw, 24px);
+  margin-top: clamp(18px, 2.4vw, 30px);
+}
+
+.sp-card { min-width: 0; }
+
+.sp-card-link {
+  position: relative;
+  display: block;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--ink-2);
+  isolation: isolate;
+}
+
+.sp-card[aria-disabled], .sp-card-link[aria-disabled] { cursor: default; }
+
+/* The picture is the card. Everything else sits on it. */
+.sp-plate {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+/* A single reading spans the whole grid, and 16:10 at that width is a
+   poster rather than a plate. One card lies down; two or more stand up
+   side by side at the ratio the covers are made for. */
+.sp-readings:has(.sp-card:only-child) .sp-plate { aspect-ratio: 2.9 / 1; }
+
+.sp-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A centred crop on this wide plate takes the top off the hand
+     posting the ballot, which is the subject of the collage. */
+  object-position: 50% 22%;
+  transform: scale(1.001);
+  transition: transform 1.3s var(--ease);
+}
+
+.sp-card.is-live .sp-card-link:hover .sp-plate img { transform: scale(1.035); }
+
+/* Three or more readings: two stand side by side, and an odd last one
+   lies down across the row, at the wide ratio a lone reading uses. */
+@media (min-width: 900px) {
+  .sp-readings:has(.sp-card:nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sp-readings .sp-card:last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  .sp-readings .sp-card:last-child:nth-child(odd):not(:only-child) .sp-plate { aspect-ratio: 2.9 / 1; }
+}
+
+/* Rockwell's cover stands upright, so a wide plate keeps one band of
+   it: the argument (both faces, both newspapers, the toaster between
+   them), with the table and the crying child given up below. */
+.sp-card[data-key="who-votes"] .sp-plate img { object-position: 50% 14%; }
+
+/* Álvarez Sala's Emigrants: the crowd on the gangway and the mother
+   with her baby sit in the middle band; the sky and the water give. */
+.sp-card[data-key="born-abroad"] .sp-plate img { object-position: 50% 45%; }
+
+/* David's drawing: the oath-taker on his table and the raised arms sit
+   in the lower middle, so the crop keeps the floor and gives up the
+   bare wall above. */
+.sp-card[data-key="worries-23j-29n"] .sp-plate img { object-position: 50% 62%; }
+
+.sp-plate-blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink-2);
+}
+
+.sp-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(8, 8, 9, 0.94) 0%,
+    rgba(8, 8, 9, 0.78) 26%,
+    rgba(8, 8, 9, 0.12) 58%,
+    rgba(8, 8, 9, 0) 78%);
+}
+
+.sp-card-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px clamp(20px, 2.2vw, 30px) clamp(20px, 2.2vw, 28px);
+}
+
+.sp-card-title {
+  font-weight: 700;
+  font-size: clamp(26px, 3.1vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.034em;
+  color: #fff;
+}
+
+.sp-card-line {
+  margin-top: 8px;
+  max-width: 42ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.sp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sp-fact { display: flex; flex-direction: column-reverse; gap: 3px; }
+
+.sp-fact i {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.sp-fact b {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* The control. A circle at the plate's shoulder, which is the whole
+   affordance: the card is one link and this is where it points. */
+.sp-open {
+  position: absolute;
+  top: clamp(16px, 1.8vw, 24px);
+  right: clamp(16px, 1.8vw, 24px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(10, 10, 11, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+
+.sp-open svg { width: 17px; height: 17px; }
+
+.sp-card.is-live .sp-card-link:hover .sp-open {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+  transform: scale(1.06);
+}
+
+.sp-state {
+  position: absolute;
+  top: clamp(16px, 1.8vw, 24px);
+  left: clamp(20px, 2.2vw, 30px);
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(10, 10, 11, 0.52);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ─── The correction ─────────────────────────────────────────────── */
+
+/* A callout above the readings, because it governs all of them. No hue
+   of its own: the hub's ink, its hairline, and one paper button. */
+.sp-fix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 330px);
+  gap: 20px clamp(24px, 4.4vw, 72px);
+  align-items: center;
+  margin-top: clamp(18px, 2.4vw, 30px);
+  padding: clamp(18px, 2vw, 26px) clamp(20px, 2.2vw, 30px);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  background: var(--ink-2);
+}
+
+.sp-fix-title {
+  margin: 0;
+  font-size: clamp(19px, 1.9vw, 26px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+}
+
+.sp-fix-text p {
+  margin: 8px 0 0;
+  max-width: 74ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--paper-2);
+}
+
+.sp-fix-text .sp-fix-evidence { color: var(--paper); font-weight: 500; }
+
+.sp-fix-actions { display: grid; gap: 14px; }
+
+.sp-fix-open {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.sp-fix-open svg { flex: 0 0 auto; transition: transform 0.3s var(--ease); }
+.sp-fix-open:hover { background: #fff; transform: translateY(-1px); }
+.sp-fix-open:hover svg { transform: translateX(4px); }
+
+.sp-fix-link {
+  display: grid;
+  gap: 3px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-fix-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.sp-fix-link-title {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.sp-fix-link:hover .sp-fix-link-title { text-decoration-color: var(--paper); }
+.sp-fix-link-where { font-size: 11.5px; color: var(--paper-3); }
+
+/* The panel: the method, step by step, in the hub's own ink. */
+html.sp-locked, html.sp-locked body { overflow: hidden; }
+
+.sp-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(5, 5, 6, 0.62);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+
+.sp-veil.is-on { opacity: 1; }
+
+.sp-panel {
+  position: fixed;
+  z-index: 61;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  width: min(520px, calc(100vw - 20px));
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+  color: var(--paper);
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.45s var(--ease);
+}
+
+.sp-panel.is-on { transform: none; }
+
+.sp-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sp-panel-head h2 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.sp-panel-close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.sp-panel-close:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--paper-3); }
+
+.sp-panel-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px 24px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.sp-panel-lede { margin: 0 0 6px; font-size: 14px; line-height: 1.55; color: var(--paper-2); }
+
+.sp-steps { list-style: none; margin: 0; padding: 0; }
+
+.sp-step {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.sp-step-n {
+  padding-top: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--paper-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-step h3 { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--paper); }
+.sp-step p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; color: var(--paper-2); }
+
+.sp-bars { display: grid; gap: 7px; margin: 14px 0 0; }
+
+.sp-bar {
+  display: grid;
+  grid-template-columns: minmax(120px, 176px) minmax(0, 1fr) 54px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--paper-2);
+}
+
+.sp-bar-track { height: 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.sp-bar-fill { display: block; height: 100%; border-radius: 0 2px 2px 0; background: rgba(255, 255, 255, 0.36); }
+.sp-bar-value { text-align: right; font-weight: 600; color: var(--paper); font-variant-numeric: tabular-nums; }
+.sp-bar.is-strong { color: var(--paper); font-weight: 600; }
+.sp-bar.is-strong .sp-bar-fill { background: var(--paper); }
+.sp-bars figcaption { margin-top: 4px; font-size: 11.5px; line-height: 1.45; color: var(--paper-3); }
+
+.sp-panel-foot { margin: 6px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.55; color: var(--paper-2); }
+
+.sp-panel-article {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--paper);
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+  transition: border-color 0.3s var(--ease);
+}
+
+.sp-panel-article:hover { border-color: var(--paper); }
+.sp-panel-article svg { flex: 0 0 auto; }
+
+/* ─── Credits ────────────────────────────────────────────────────── */
+
+.sp-credit {
+  margin: 11px 2px 0;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.sp-credit a {
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.sp-credit a:hover { color: var(--paper); border-color: var(--paper); }
+
+/* No source recorded. Meant to be caught before publishing. */
+.sp-credit.is-missing { color: #ff8f7a; }
+
+.sp-foot {
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-foot-head {
+  margin: 0 0 16px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+}
+
+.sp-foot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px 40px;
+}
+
+.sp-foot-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sp-foot-who { font-size: 13px; color: var(--paper); }
+
+.sp-foot-who a {
+  border-bottom: 1px solid var(--line-2);
+  padding-bottom: 2px;
+  transition: border-color 0.3s var(--ease);
+}
+
+.sp-foot-who a:hover { border-color: var(--paper); }
+
+.sp-foot-where {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--paper-3);
+  max-width: 54ch;
+}
+
+.sp-fail {
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--paper-2);
+}
+
+.sp-fail code {
+  background: var(--ink-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ─── Narrow ─────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .sp-fix { grid-template-columns: minmax(0, 1fr); }
+  .sp-panel { top: 8px; right: 8px; bottom: 8px; width: calc(100vw - 16px); }
+  .sp-panel-head { padding: 18px 18px 14px; }
+  .sp-panel-body { padding: 14px 18px 24px; }
+  .sp-bar { grid-template-columns: minmax(0, 1fr) 54px; grid-template-areas: "l v" "t t"; row-gap: 4px; }
+  .sp-bar-label { grid-area: l; }
+  .sp-bar-value { grid-area: v; }
+  .sp-bar-track { grid-area: t; }
+  .sp-readings { grid-template-columns: 1fr; }
+  .sp-rail-links { gap: 18px; }
+  .sp-plate { aspect-ratio: 4 / 3; }
+  .sp-facts { gap: 12px 20px; }
+  .sp-open { width: 40px; height: 40px; }
+
+  /* On a phone the body fills most of the plate, and on this cover
+     that is where the ballot paper is pure white. No gradient wins
+     against white, so the text stops overlaying the picture and sits
+     under it instead: the plate stays a plate, the words stay legible,
+     and the composition is the same card either way. */
+  /* The link stays a block: as a flex column the plate becomes a flex
+     item whose height comes from its content, and its content is an
+     image at height:100% of an indefinite height, so it collapses to
+     nothing. Normal flow stacks the two just as well. */
+  .sp-plate,
+  .sp-readings:has(.sp-card:only-child) .sp-plate { aspect-ratio: 16 / 10; }
+  .sp-scrim { display: none; }
+
+  .sp-card-body {
+    position: static;
+    background: var(--ink-2);
+    padding: 20px 20px 22px;
+  }
+
+  .sp-card-title { color: var(--paper); }
+  .sp-card-line { color: var(--paper-2); }
+  .sp-facts { border-top-color: var(--line); }
+  .sp-fact i { color: var(--paper-3); }
+  .sp-fact b { color: var(--paper); }
+
+  /* The state pill and the control still belong to the picture. */
+  .sp-state, .sp-open { top: 16px; }
+}
+
+@media (max-width: 420px) {
+  .sp-rail { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .sp-card-title { font-size: 25px; }
+  .sp-card-line { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-plate img, .sp-open, .sp-rail a, .sp-credit a, .sp-foot-who a,
+  .sp-fix-open, .sp-fix-open svg, .sp-veil, .sp-panel, .sp-panel-close, .sp-panel-article {
+    transition: none;
+  }
+  .sp-fix-open:hover, .sp-fix-open:hover svg { transform: none; }
+  .sp-card.is-live .sp-card-link:hover .sp-plate img { transform: none; }
+  .sp-card.is-live .sp-card-link:hover .sp-open { transform: none; }
+}

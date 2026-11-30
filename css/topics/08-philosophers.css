@@ -1,0 +1,242 @@
+/* ──────────────────────────────────────────────────────────────────
+   Moral Drift (08-philosophers): the branches skin.
+
+   The one topic that is allowed to be dark. Philosophy read by
+   machine is a night-shift activity: a violet-black ground, type set
+   generously, and the only bright things on the page being the drift
+   figures — which is honest, because the figures are the argument.
+
+   Everything is set against the dark stock here rather than against
+   the parchment the other topics print on, so the shared --tp-*
+   tokens are redefined at the top and the rest of css/topic.css
+   follows without being touched.
+   ────────────────────────────────────────────────────────────────── */
+
+body[data-layout="branches"] {
+  --tp-paper: #14121c;
+  --tp-paper-2: #1b1826;
+  --tp-ink: #ede9f4;
+  --tp-ink-2: #b5aec7;
+  --tp-muted: #7d7591;
+  --tp-line: rgba(237, 233, 244, 0.13);
+  --tp-line-strong: rgba(237, 233, 244, 0.3);
+}
+
+body[data-layout="branches"] {
+  background: var(--tp-paper);
+  color: var(--tp-ink-2);
+}
+
+/* A slow field of points behind everything: the vector space the
+   whole topic is an argument about, kept far enough back that it is
+   atmosphere rather than a chart. */
+body[data-layout="branches"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(150, 132, 200, 0.22) 0.9px, transparent 1px),
+    radial-gradient(60% 45% at 50% 0%, rgba(106, 90, 140, 0.28), transparent 70%);
+  background-size: 34px 34px, 100% 100%;
+  opacity: 0.55;
+}
+
+body[data-layout="branches"] .topic-wrap { position: relative; z-index: 1; }
+
+/* Rules on a dark ground have to be lighter, not darker. */
+body[data-layout="branches"] .tp-dateline,
+body[data-layout="branches"] .tp-sec-dateline,
+body[data-layout="branches"] .tp-empty,
+body[data-layout="branches"] .tp-list li:first-child {
+  border-top-color: var(--tp-line-strong);
+}
+
+body[data-layout="branches"] .tp-corpus { background: var(--tp-line); }
+body[data-layout="branches"] .tp-corpus div { background: var(--tp-paper-2); }
+body[data-layout="branches"] .tp-ways { border-top-color: var(--tp-line-strong); }
+
+/* ─── The three traditions ────────────────────────────────────────── */
+
+.tp-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--tp-line);
+  border: 1px solid var(--tp-line);
+}
+
+.tp-branch {
+  --swatch: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+  background: var(--tp-paper);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  transition: background-color 0.55s var(--tp-ease);
+}
+
+/* The branch's colour arrives as light from below rather than as a
+   border — the page is dark, so tinting is done with glow. */
+.tp-branch::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 60%;
+  background: radial-gradient(80% 100% at 50% 100%,
+    color-mix(in srgb, var(--swatch) 26%, transparent), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s var(--tp-ease);
+}
+
+.tp-branch:hover,
+.tp-branch:focus-visible { background: var(--tp-paper-2); }
+.tp-branch:hover::after,
+.tp-branch:focus-visible::after { opacity: 1; }
+
+.tp-branch > * { position: relative; z-index: 1; }
+
+.tp-branch-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--swatch);
+}
+
+/* ─── The drift figure ───────────────────────────────────────────── */
+
+.tp-branch-plot {
+  display: block;
+  margin: 16px 0 18px;
+}
+
+.tp-drift {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tp-drift-axis {
+  stroke: var(--tp-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.tp-drift-tick { stroke: var(--tp-line); stroke-width: 1; }
+
+.tp-drift-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--swatch) 55%, #ffffff);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--swatch) 55%, transparent));
+}
+
+.tp-drift-dot { fill: color-mix(in srgb, var(--swatch) 70%, var(--tp-paper)); }
+
+.tp-drift-now {
+  fill: var(--swatch);
+  filter: drop-shadow(0 0 7px var(--swatch));
+}
+
+/* The figure is drawn on when the card first appears, then left alone. */
+.js [data-tp-reveal].is-in .tp-drift-line {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  animation: driftInk 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes driftInk { to { stroke-dashoffset: 0; } }
+
+/* ─── The card's type ────────────────────────────────────────────── */
+
+.tp-branch-label {
+  font-family: var(--serif);
+  font-size: 31px;
+  line-height: 1.08;
+  color: var(--tp-ink);
+}
+
+.tp-branch-full {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--tp-muted);
+}
+
+.tp-branch-terms {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--swatch);
+}
+
+.tp-branch-blurb {
+  margin-top: 13px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: var(--tp-ink-2);
+}
+
+.tp-branch-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.tp-branch-cats i {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--swatch) 40%, transparent);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--swatch) 55%, var(--tp-ink));
+}
+
+.tp-branch-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tp-branch-go { color: var(--swatch); white-space: nowrap; }
+.tp-branch-go .tp-arrow { display: inline-block; transition: transform 0.5s var(--tp-ease); }
+.tp-branch:hover .tp-branch-go .tp-arrow { transform: translateX(4px); }
+
+.tp-branches-note {
+  margin: 20px 0 0;
+  max-width: 64ch;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--tp-muted);
+}
+
+/* Section pages: the branch's own colour, on the same dark stock. */
+body[data-layout="branches"] .tp-waiting li,
+body[data-layout="branches"] .tp-section { background: var(--tp-paper-2); }
+
+@media (max-width: 900px) {
+  .tp-branches { grid-template-columns: 1fr; }
+}

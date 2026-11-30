@@ -2,114 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Admin — Edit Projects</title>
+  <title>Portfolio admin</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../css/styles.css">
+  <!-- Deliberately no web fonts and no css/styles.css: this is a local tool
+       that should be on screen the instant you open it, not a page that waits
+       on Google Fonts and 37 KB of the site's own dark theme. -->
   <link rel="stylesheet" href="admin.css">
 </head>
-<body class="admin-body">
+<body>
 
-  <header class="admin-header">
-    <div>
-      <h1>Edit Projects</h1>
-      <p>Local editor for <code>data/projects.json</code>. Each project maps to its own page at <code>projects/&lt;slug&gt;.html</code>. Nothing saves automatically — download the JSON (and any new page files) and commit them to the repo.</p>
+  <header class="bar">
+    <div class="bar-id">
+      <strong>Portfolio admin</strong>
+      <span id="mode" class="chip chip-wait">connecting…</span>
     </div>
-    <a class="btn-link" href="../index.html#work">← back to site</a>
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab is-on" data-tab="projects">Projects</button>
+      <button type="button" class="tab" data-tab="topics">Topics</button>
+      <button type="button" class="tab" data-tab="publish">Publish</button>
+    </nav>
+    <div class="bar-actions">
+      <span id="status" class="status"></span>
+      <button type="button" id="save" class="btn btn-go" disabled>Save <kbd>⌘S</kbd></button>
+      <a class="btn btn-quiet" href="../index.html" target="_blank" rel="noopener">View site ↗</a>
+    </div>
   </header>
 
-  <div class="admin-toolbar">
-    <button id="add-project" class="btn-primary" type="button">+ Add project</button>
-    <button id="load-file" class="btn-primary" type="button">Load projects.json…</button>
-    <input type="file" id="file-input" accept="application/json" hidden>
-    <button id="download-file" class="btn-primary" type="button">Download projects.json</button>
-    <button id="download-pages" class="btn-primary" type="button">Download all page files…</button>
-    <span id="status" class="admin-status"></span>
-  </div>
+  <main id="views">
 
-  <div id="admin-list" class="admin-list"></div>
-
-  <template id="card-template">
-    <div class="admin-card" draggable="true">
-      <div class="admin-card-row admin-card-handle">
-        <span class="drag-grip">⠿</span>
-        <span class="card-index"></span>
-        <button class="btn-link remove-btn" type="button">remove</button>
-      </div>
-      <div class="admin-card-grid">
-        <label>Number
-          <input type="text" data-field="num" placeholder="01">
-        </label>
-        <label>Status <span class="field-hint">ideas stay private — never shown on the site</span>
-          <select data-field="status">
-            <option value="completed">completed</option>
-            <option value="in-progress">work in progress</option>
-            <option value="idea">planned (idea)</option>
-          </select>
-        </label>
-        <label>Type
-          <select data-field="type">
-            <option value="article">standalone article</option>
-            <option value="series">topic (recurrent publication)</option>
-          </select>
-        </label>
-        <label>Part of series <span class="field-hint">series slug · blank = shown on home page</span>
-          <input type="text" data-field="series" placeholder="(none — top level)" title="Leave blank for a top-level project. To file this as a publication of a topic, type that topic's slug.">
-        </label>
-        <label>Category key
-          <select data-field="cat">
-            <option value="nlp-politics">nlp-politics</option>
-            <option value="nlp-literature">nlp-literature</option>
-            <option value="data-viz">data-viz</option>
-          </select>
-        </label>
-        <label>Category label
-          <input type="text" data-field="catLabel" placeholder="NLP · Politics">
-        </label>
-        <label>Tags
-          <input type="text" data-field="tags" placeholder="Python · spaCy · 2024">
-        </label>
-        <label class="span-2">Title
-          <input type="text" data-field="title" placeholder="Project title">
-        </label>
-        <label class="span-2">Description
-          <textarea data-field="desc" rows="2" placeholder="One-line description"></textarea>
-        </label>
-        <label class="span-2">Page slug <span class="field-hint">→ projects/&lt;slug&gt;.html · lowercase, no spaces</span>
-          <input type="text" data-field="slug" placeholder="01-congress">
-        </label>
-        <div class="admin-cover span-2">
-          <div class="cover-preview-wrap">
-            <img class="cover-preview" alt="" hidden>
-            <span class="cover-empty">no cover yet</span>
-          </div>
-          <div class="cover-controls">
-            <label class="cover-file-label">Cover image
-              <span class="field-hint">pick a file → sets the path &amp; downloads a copy to drop in /images</span>
-              <input type="file" class="cover-file" accept="image/*">
-            </label>
-            <label>Image path
-              <input type="text" data-field="img" placeholder="images/example.webp">
-            </label>
-            <label>Image alt text
-              <input type="text" data-field="alt" placeholder="Describes the cover">
-            </label>
-          </div>
+    <!-- ── Projects ──────────────────────────────────────────────── -->
+    <section class="view is-on" data-view="projects">
+      <div class="head">
+        <div>
+          <h1>Projects</h1>
+          <p>The rows of <code>data/projects.json</code>. Drag to reorder, and the order here
+             is the order of the cards on the home page and of the ← Prev / Next → chain.</p>
+          <p class="sub">Three things decide where a project shows up.
+             <b>Status</b> is one of completed / in progress / planned.
+             <b>Type</b> is a standalone article or a topic.
+             <b>Highlighted</b> lifts it (whichever type it is) into the group at the
+             top of the home page, and takes it out of the group below, so it is never
+             shown twice. Three at most.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" id="add-project" class="btn">+ Add project</button>
+          <button type="button" id="expand-all" class="btn btn-quiet">Expand all</button>
         </div>
       </div>
-      <div class="admin-card-actions">
-        <span class="page-status"></span>
-        <a class="btn-link page-open" target="_blank" rel="noopener">open page ↗</a>
-        <button class="btn-link page-download" type="button">download page HTML</button>
+      <div class="legend" id="legend"></div>
+      <div id="project-list" class="stack"></div>
+    </section>
+
+    <!-- ── Topics ────────────────────────────────────────────────── -->
+    <section class="view" data-view="topics">
+      <div class="head">
+        <div>
+          <h1>Topics</h1>
+          <p>One manifest per topic, at <code>data/topics/&lt;slug&gt;.json</code>. A project
+             only appears here once its <b>Type</b> is set to <i>topic</i>.</p>
+          <p class="sub">A topic has two levels, and may use one or both.
+             <b>Sections</b> are the first choice a reader makes: a country on the map,
+             a road through the Prado, a branch of philosophy. <b>Categories</b> are the
+             kinds of piece a page holds. A publication names one of each.</p>
+          <p class="sub"><b>The rule about empty things:</b> a category with nothing
+             published in it is never shown, anywhere. A section always is, even when
+             it is empty, so the structure of a topic stays walkable before any of it
+             is written. That means categories can be as aspirational as you like:
+             an empty one costs the reader nothing.</p>
+        </div>
       </div>
-      <div class="admin-preview"></div>
-    </div>
-  </template>
+      <div class="split">
+        <aside id="topic-rail" class="rail"></aside>
+        <div id="topic-pane" class="pane"></div>
+      </div>
+    </section>
+
+    <!-- ── Publish ───────────────────────────────────────────────── -->
+    <section class="view" data-view="publish">
+      <div class="head">
+        <div>
+          <h1>Publish</h1>
+          <p>Send the folder to the IONOS web space behind
+             <code>portfolio.jimenascurto.com</code>. This runs
+             <code>deploy/publicar.sh</code> (the same command as in the terminal,
+             with the same Keychain password and the same Argos guard).</p>
+        </div>
+      </div>
+      <div id="destination" class="card destination"></div>
+      <div class="publish-actions">
+        <button type="button" id="rehearse" class="btn">Rehearse (changes nothing)</button>
+        <button type="button" id="publish" class="btn btn-go">Publish to IONOS</button>
+        <label class="inline"><input type="checkbox" id="limpiar">
+          also delete remote files that no longer exist here</label>
+      </div>
+      <pre id="publish-out" class="out" hidden></pre>
+      <div class="card note">
+        <h3>Then keep GitHub in step</h3>
+        <p>Publishing and committing are two different acts: IONOS never looks at GitHub,
+           and GitHub never sees the upload. Both are worth doing.</p>
+        <pre class="snippet">git add -A
+git commit -m "Short description of what changed"
+git push</pre>
+      </div>
+    </section>
+
+  </main>
 
   <script src="admin.js"></script>
 </body>

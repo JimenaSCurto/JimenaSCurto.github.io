@@ -1,0 +1,26 @@
+{
+  "slug": "09-off-the-record",
+  "title": "Off the Record",
+  "subtitle": "An artist's whole discography as one body of work, read in the order it was made",
+  "_note": "Off the Record does not use the shared topic shell (js/topic.js): it has its own world under css/off-the-record.css and its own entry page. This manifest exists so the home-page card can state truthfully how many artists have been read. Add an artist here and in data/off-the-record/artists.json together.",
+  "gateway": {
+    "unit": "artist",
+    "unitPlural": "artists"
+  },
+  "sections": [
+    {
+      "key": "artists",
+      "label": "Artists",
+      "note": "one discography at a time"
+    }
+  ],
+  "categories": [],
+  "publications": [
+    {
+      "slug": "09-off-the-record-tyler-the-creator",
+      "title": "Tyler, The Creator",
+      "status": "in-progress",
+      "year": 2026
+    }
+  ]
+}

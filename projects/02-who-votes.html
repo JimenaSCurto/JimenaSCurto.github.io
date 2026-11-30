@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Quién vota a cada partido · Jimena Sánchez Curto">Who Votes for Each Party · Jimena Sánchez Curto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Who votes for each Spanish party, from 23-J to 29-N: the size of every electorate, each party's portrait against the population, age, sex, class, religion and ideology. Corrected CIS microdata."
+        data-es-content="Quién vota a cada partido español, del 23-J al 29-N: el tamaño de cada electorado, el retrato de cada partido frente a la población, la edad, el sexo, la clase, la religión y la ideología. Microdatos del CIS corregidos.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
+
+  <!-- The project's own branding, in the dashboard's light. Nothing
+       from the rest of the site is loaded. See UPKEEP.md. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/who-votes.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="wv-page">
+
+  <nav class="wv-nav" aria-label="Site" data-es-aria="Sitio">
+    <a class="wv-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="wv-up" href="02-spanish-politics.html"><span data-es="Leer la política española">Reading Spanish Politics</span></a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <!-- Everything inside #wv is drawn by js/who-votes.js from
+       data/spain/who-votes.json (written by build/who_votes_29n.py).
+       English is the markup; each static line carries its Spanish in
+       data-es, and js/sp-i18n.js swaps them. -->
+  <main id="wv" class="wv">
+
+    <header class="wv-open">
+      <h1 class="wv-title"><span data-es="Quién vota">Who votes</span><span data-es="a cada partido">for each party</span></h1>
+      <p class="wv-sub" data-es="Del 23-J al 29-N, partido a partido">From 23-J to 29-N, party by party</p>
+      <p class="wv-lede" id="wv-lede">Every Spanish electorate, measured against the adults it is drawn from, in three years of CIS studies reweighted by the Observatorio.</p>
+    </header>
+
+    <section class="card wv-hero" id="size" aria-labelledby="size-h">
+      <div class="wv-hero-head">
+        <div>
+          <h2 id="size-h">·</h2>
+          <p class="wv-scope" id="size-scope"></p>
+        </div>
+        <ul class="wv-facts wv-facts-row" id="size-facts"></ul>
+      </div>
+      <div class="wv-chart" id="chart-size"></div>
+    </section>
+
+    <div class="wv-follow" id="wv-follow" role="group" aria-label="Follow a party through every figure" data-es-aria="Sigue a un partido en todas las figuras">
+      <span class="wv-follow-label" data-es="Sigue a un partido">Follow a party</span>
+      <div class="wv-chips" id="wv-chips"></div>
+    </div>
+
+    <section class="wv-sec" id="portrait" aria-labelledby="portrait-h">
+      <div class="wv-rail">
+        <h2 id="portrait-h">·</h2>
+        <p class="wv-scope" id="portrait-scope"></p>
+        <ul class="wv-facts" id="portrait-facts"></ul>
+      </div>
+      <figure class="card wv-card"><div class="wv-chart" id="chart-portrait"></div></figure>
+    </section>
+
+    <section class="wv-sec" id="age" aria-labelledby="age-h">
+      <div class="wv-rail">
+        <h2 id="age-h">·</h2>
+        <p class="wv-scope" id="age-scope"></p>
+        <ul class="wv-facts" id="age-facts"></ul>
+      </div>
+      <figure class="card wv-card"><div class="wv-chart" id="chart-age"></div></figure>
+    </section>
+
+    <section class="wv-sec" id="sex" aria-labelledby="sex-h">
+      <div class="wv-rail">
+        <h2 id="sex-h">·</h2>
+        <p class="wv-scope" id="sex-scope"></p>
+        <ul class="wv-facts" id="sex-facts"></ul>
+      </div>
+      <figure class="card wv-card"><div class="wv-chart" id="chart-sex"></div></figure>
+    </section>
+
+    <section class="wv-sec" id="social" aria-labelledby="social-h">
+      <div class="wv-rail">
+        <h2 id="social-h">·</h2>
+        <p class="wv-scope" id="social-scope"></p>
+        <ul class="wv-facts" id="social-facts"></ul>
+      </div>
+      <figure class="card wv-card"><div class="wv-chart" id="chart-social"></div></figure>
+    </section>
+
+    <section class="wv-sec" id="separate" aria-labelledby="separate-h">
+      <div class="wv-rail">
+        <h2 id="separate-h">·</h2>
+        <p class="wv-scope" id="separate-scope"></p>
+        <ul class="wv-facts" id="separate-facts"></ul>
+      </div>
+      <figure class="card wv-card"><div class="wv-chart" id="chart-separate"></div></figure>
+    </section>
+
+    <section class="wv-sec" id="ideology" aria-labelledby="ideology-h">
+      <div class="wv-rail">
+        <h2 id="ideology-h">·</h2>
+        <p class="wv-scope" id="ideology-scope"></p>
+        <ul class="wv-facts" id="ideology-facts"></ul>
+      </div>
+      <figure class="card wv-card wv-ideo">
+        <div class="wv-chart" id="chart-spectrum"></div>
+        <div class="wv-ideo-pair">
+          <div class="wv-chart" id="chart-hist"></div>
+          <div class="wv-chart" id="chart-centre"></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="wv-method" aria-labelledby="method-h">
+      <h2 id="method-h" data-es="Cómo se ha leído">How it was read</h2>
+      <dl class="card wv-defs" id="method-list"></dl>
+      <details class="wv-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="wv-tables"></div></details>
+    </section>
+
+  </main>
+
+  <div class="wv-tip" id="wv-tip" role="tooltip" hidden></div>
+
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/who-votes.js"></script>
+</body>
+</html>

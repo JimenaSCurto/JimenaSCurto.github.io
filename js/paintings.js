@@ -20,8 +20,8 @@ window.PAINTINGS = [
     edge: "#0f1013",
     cropped: false,
     alt: {
-      en: "Girl with a Pearl Earring — Johannes Vermeer, c.1665",
-      es: "La joven de la perla — Johannes Vermeer, c.1665",
+      en: "Girl with a Pearl Earring · Johannes Vermeer, c.1665",
+      es: "La joven de la perla · Johannes Vermeer, c.1665",
     },
     caption: {
       en: "VERMEER · C.1665 · MAURITSHUIS, DEN HAAG",
@@ -52,8 +52,8 @@ window.PAINTINGS = [
     edge: "#191912",
     cropped: true,
     alt: {
-      en: "Doña Juana la Loca — Francisco Pradilla Ortiz, 1877",
-      es: "Doña Juana la Loca — Francisco Pradilla Ortiz, 1877",
+      en: "Doña Juana la Loca · Francisco Pradilla Ortiz, 1877",
+      es: "Doña Juana la Loca · Francisco Pradilla Ortiz, 1877",
     },
     caption: {
       en: "PRADILLA · 1877 · MUSEO DEL PRADO, MADRID",
@@ -84,8 +84,8 @@ window.PAINTINGS = [
     edge: "#1a1612",
     cropped: true,
     alt: {
-      en: "The Surrender of Breda — Diego Velázquez, 1635",
-      es: "La rendición de Breda — Diego Velázquez, 1635",
+      en: "The Surrender of Breda · Diego Velázquez, 1635",
+      es: "La rendición de Breda · Diego Velázquez, 1635",
     },
     caption: {
       en: "VELÁZQUEZ · 1635 · MUSEO DEL PRADO, MADRID",
@@ -116,8 +116,8 @@ window.PAINTINGS = [
     edge: "#1a1212",
     cropped: true,
     alt: {
-      en: "The Murder of Caesar — Karl Theodor von Piloty, 1865",
-      es: "El asesinato de Julio César — Karl Theodor von Piloty, 1865",
+      en: "The Murder of Caesar · Karl Theodor von Piloty, 1865",
+      es: "El asesinato de Julio César · Karl Theodor von Piloty, 1865",
     },
     caption: {
       en: "VON PILOTY · 1865 · NIEDERSÄCHSISCHES LANDESMUSEUM",
@@ -148,8 +148,8 @@ window.PAINTINGS = [
     edge: "#1a1612",
     cropped: true,
     alt: {
-      en: "The Meeting of Antony and Cleopatra — Sir Lawrence Alma-Tadema, 1885",
-      es: "El encuentro de Marco Antonio y Cleopatra — Sir Lawrence Alma-Tadema, 1885",
+      en: "The Meeting of Antony and Cleopatra · Sir Lawrence Alma-Tadema, 1885",
+      es: "El encuentro de Marco Antonio y Cleopatra · Sir Lawrence Alma-Tadema, 1885",
     },
     caption: {
       en: "ALMA-TADEMA · 1885 · PRIVATE COLLECTION",
@@ -196,6 +196,7 @@ window.PAINTINGS = [
   const annotEl = document.getElementById("plate-annotations");
   const captionEl = document.getElementById("plate-caption");
   const noteEl = document.getElementById("plate-note");
+  const wipeEl = document.getElementById("plate-wipe");
   if (!roster.length || !stack) return;
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -212,6 +213,11 @@ window.PAINTINGS = [
 
     if (!annotEl) return;
     annotEl.innerHTML = "";
+    // Hold the new labels back a beat so they land on a plate that has
+    // already come into focus, instead of on top of the crossfade.
+    annotEl.classList.remove("is-settling");
+    void annotEl.offsetWidth;
+    annotEl.classList.add("is-settling");
     p.annotations.forEach((a) => {
       const el = document.createElement("div");
       el.className = "nlp-annotation";
@@ -252,6 +258,15 @@ window.PAINTINGS = [
     });
   }
 
+  // A pass of light across the canvas, restarted from the top each
+  // time by taking the class off and forcing a reflow.
+  function runWipe() {
+    if (!wipeEl || reduceMotion) return;
+    wipeEl.classList.remove("is-running");
+    void wipeEl.offsetWidth;
+    wipeEl.classList.add("is-running");
+  }
+
   // ── The plate ────────────────────────────────────────────────────
   function show(p) {
     const current = stack.querySelector(".plate.is-on");
@@ -273,9 +288,14 @@ window.PAINTINGS = [
       requestAnimationFrame(() => {
         next.classList.add("is-on");
         if (current) {
+          // Send the outgoing plate away along the same curve the
+          // incoming one arrives on, so the swap reads as one movement.
           current.classList.remove("is-on");
+          current.style.transform = "scale(1.045) translateY(-6px)";
+          current.style.filter = "blur(7px) saturate(0.82)";
           current.addEventListener("transitionend", () => current.remove(), { once: true });
-          setTimeout(() => current.remove(), 2000);   // belt and braces
+          setTimeout(() => current.remove(), 2600);   // belt and braces
+          runWipe();
         }
       });
     };

@@ -1,0 +1,109 @@
+{
+  "slug": "tyler-the-creator",
+  "name": "Tyler, The Creator",
+  "displayName": [
+    "Tyler,",
+    "The Creator"
+  ],
+  "initials": "TC",
+  "sortName": "Tyler, The Creator",
+  "born": 1991,
+  "from": "Ladera Heights, California",
+  "portrait": "images/off-the-record/tyler-the-creator.webp",
+  "published": true,
+  "note": "First artist read. The foundation is built on this discography.",
+  "_colorSource": "PROVISIONAL. Every hex below was written from memory of the cover, not sampled from the file. Replace with real values before this page is treated as data: see build/sample_covers.py.",
+  "_dateSource": "Release dates verified against the Wikipedia discography, November 2026. Bastard is a self-released mixtape, not a studio album.",
+  "releases": [
+    {
+      "title": "Bastard",
+      "year": 2009,
+      "date": "2009-12-25",
+      "kind": "mixtape",
+      "tracks": 15,
+      "color": "#8d969c",
+      "deezerAlbum": null
+    },
+    {
+      "title": "Goblin",
+      "year": 2011,
+      "date": "2011-05-10",
+      "kind": "album",
+      "tracks": 15,
+      "color": "#4a4d52",
+      "deezerAlbum": 1129653
+    },
+    {
+      "title": "Wolf",
+      "year": 2013,
+      "date": "2013-04-02",
+      "kind": "album",
+      "tracks": 18,
+      "color": "#d9a18f",
+      "deezerAlbum": 6443023
+    },
+    {
+      "title": "Cherry Bomb",
+      "year": 2015,
+      "date": "2015-04-13",
+      "kind": "album",
+      "tracks": 13,
+      "color": "#d7342a",
+      "deezerAlbum": 10044336
+    },
+    {
+      "title": "Flower Boy",
+      "year": 2017,
+      "date": "2017-07-21",
+      "kind": "album",
+      "tracks": 14,
+      "color": "#e3b23c",
+      "deezerAlbum": 44730061
+    },
+    {
+      "title": "IGOR",
+      "year": 2019,
+      "date": "2019-05-17",
+      "kind": "album",
+      "tracks": 12,
+      "color": "#dba89b",
+      "deezerAlbum": 97140952
+    },
+    {
+      "title": "Call Me If You Get Lost",
+      "year": 2021,
+      "date": "2021-06-25",
+      "kind": "album",
+      "tracks": 16,
+      "color": "#2f6b63",
+      "deezerAlbum": 239516692
+    },
+    {
+      "title": "Chromakopia",
+      "year": 2024,
+      "date": "2024-10-28",
+      "kind": "album",
+      "tracks": 14,
+      "color": "#3c5a3a",
+      "deezerAlbum": 662648981
+    },
+    {
+      "title": "Don't Tap the Glass",
+      "year": 2025,
+      "date": "2025-07-21",
+      "kind": "album",
+      "tracks": 10,
+      "color": "#b8452f",
+      "deezerAlbum": 791483241
+    }
+  ],
+  "portraitPlate": "images/off-the-record/tyler-the-creator-plate.webp",
+  "portraitCredit": {
+    "photographer": null,
+    "source": "https://www.pinterest.com/pin/994028949004510909/",
+    "licence": "UNRESOLVED",
+    "treatment": "Mirrored, converted to black and white, background removed. See build/portrait_plate.py.",
+    "_warning": "A Pinterest pin is not a licence and names no photographer, so nothing here grants the right to publish this photograph. Credit is not permission. Before this page is public, either trace the photographer and get their permission, or swap in a freely licensed picture. A verified free alternative exists: commons.wikimedia.org/wiki/File:Tyler_the_Creator_(52163761341)_(cropped).jpg by Raph_PH, Creative Commons Attribution 2.0, which needs only the credit line and a link to the licence."
+  },
+  "_deezerSource": "Album ids pinned by hand on 2026-11-22 and checked against the track count, because a title search returns deluxe and instrumental editions for a third of this discography. Bastard is null: the 2009 mixtape was never released to streaming."
+}

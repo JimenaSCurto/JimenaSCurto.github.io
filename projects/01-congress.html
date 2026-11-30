@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Mapping the Rhetoric — Jimena Sánchez Curto</title>
+  <title>Mapping the Rhetoric · Jimena Sánchez Curto</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Congreso de los Diputados, read as a network of speech rather than as a transcript.">
   <meta name="color-scheme" content="light">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +13,14 @@
 
   <!-- Shared header styling — DO NOT restyle .site-nav / .project-nav here. -->
   <link rel="stylesheet" href="../css/header.css">
-  <!-- The topic shell. Everything this page shows comes from
+  <!-- The topic shell. Everything this page SAYS comes from
        data/topics/01-congress.json — see UPKEEP.md, TASK 9. -->
   <link rel="stylesheet" href="../css/topic.css">
+  <!-- ...and everything it LOOKS LIKE beyond the shared shell comes
+       from here. This is the topic's own skin; it is written against
+       body[data-layout="chamber"], which js/topic.js sets from the
+       manifest, so nothing below needs to know the slug. -->
+  <link rel="stylesheet" href="../css/topics/01-congress.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="topic-page" data-topic="01-congress">
@@ -22,11 +28,9 @@
   <!-- Shared top nav — filled in by header.js -->
   <div id="site-header"></div>
 
-  <!-- Masthead, scope, method and the lens switcher — built by topic.js.
-       To change what this page says, edit the manifest, not this file.
-       To give the topic its own look beyond its accent colour, add a
-       <style> block here or a per-topic stylesheet; css/topic.css is
-       written against .topic-page so anything here can override it. -->
+  <!-- Masthead, scope, the gateway and the section pages — all built
+       by js/topic.js from the manifest. To change what this page
+       says, edit the manifest (the admin's Topics tab), not this file. -->
   <div id="topic"></div>
 
   <!-- Prev/next between projects — filled in by header.js -->
@@ -34,6 +38,10 @@
 
   <script type="module" src="../js/orbs.js"></script>
   <script src="../js/header.js"></script>
+  <!-- The "chamber" layout, loaded BEFORE the engine so it has
+       registered itself by the time the manifest arrives. If this file
+       is missing the page still works — it falls back to a plain index. -->
+  <script src="../js/topics/chamber.js"></script>
   <script src="../js/topic.js"></script>
 </body>
 </html>

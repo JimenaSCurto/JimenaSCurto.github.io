@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="Al día con las encuestas · Jimena Sánchez Curto">Keeping up with the Surveys · Jimena Sánchez Curto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Every poll published for the Spanish general election of 29 November 2026, from the day it was called to the day the law stops them. A weekly timeline you can replay."
+        data-es-content="Todas las encuestas publicadas para las elecciones generales del 29 de noviembre de 2026, desde el día en que se anunciaron hasta el día en que la ley las detiene. Una cronología semanal que se puede rebobinar.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eef0f3">
+
+  <!-- This reading carries the project's own branding and inherits
+       nothing from the rest of the site: not the shared header, not
+       the parchment, not its faces. See UPKEEP.md. -->
+  <link rel="stylesheet" href="../css/archivo.css">
+  <link rel="stylesheet" href="../css/surveys-29n.css">
+  <link rel="stylesheet" href="../css/sp-lang.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="dash-page">
+
+  <nav class="dash-nav" aria-label="Site" data-es-aria="Sitio">
+    <a class="dash-home" href="../index.html">Jimena Sánchez Curto</a>
+    <a class="dash-up" href="02-spanish-politics.html"><span data-es="Leer la política española">Reading Spanish Politics</span></a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <main id="dash" class="dash">
+
+    <!-- ─── Masthead strip ──────────────────────────────────────── -->
+    <header class="dash-top">
+      <div class="dash-title">
+        <h1 data-es="Al día con las encuestas">Keeping up with the Surveys</h1>
+        <p id="dash-window">·</p>
+      </div>
+
+      <div class="dash-meta">
+        <span id="dash-count">·</span>
+        <span class="dash-dot" aria-hidden="true"></span>
+        <span id="dash-out">·</span>
+      </div>
+    </header>
+
+    <!-- ─── The timeline. Everything below reads whatever week this
+             is parked on, so moving it replays the campaign. ─────── -->
+    <section class="dash-time" aria-label="Timeline" data-es-aria="Cronología">
+      <div class="tl-head">
+        <div class="tl-now">
+          <strong id="dash-week">·</strong>
+          <span id="dash-dates">·</span>
+        </div>
+        <p class="tl-hint">
+          <span id="dash-polls">·</span>
+          <span class="dash-dot" aria-hidden="true"></span>
+          <span data-es="arrastra, pulsa una semana o usa las flechas">drag, click a week, or use the arrow keys</span>
+        </p>
+      </div>
+
+      <div class="tl-rail" id="tl-rail">
+        <!-- One coordinate space for everything on the rail: the line,
+             the progress, the campaign band, the nodes and the handle
+             all take their percentages from THIS box, so a node and
+             the handle on it cannot drift apart. -->
+        <div class="tl-inner" id="tl-inner">
+          <div class="tl-line" aria-hidden="true"></div>
+          <div class="tl-done" id="tl-done" aria-hidden="true"></div>
+          <div class="tl-campaign" id="tl-campaign" hidden aria-hidden="true">
+            <span data-es="campaña">campaign</span>
+          </div>
+          <div class="tl-nodes" id="tl-nodes"></div>
+          <div class="tl-handle" id="tl-handle" aria-hidden="true"></div>
+        </div>
+        <div class="tl-slider" id="tl-slider" role="slider" tabindex="0"
+             aria-label="Week of the campaign" data-es-aria="Semana de la campaña" aria-valuemin="1" aria-valuemax="1"
+             aria-valuenow="1"></div>
+      </div>
+
+      <p class="tl-rule" id="dash-rule">·</p>
+    </section>
+
+    <!-- ─── The series, and the parties ─────────────────────────── -->
+    <section class="dash-mid">
+
+      <figure class="dash-figure">
+        <figcaption>
+          <span data-es="Media semanal, por partido">Weekly average, by party</span>
+          <span class="dash-legend">
+            <i class="lg-grey"></i> <span data-es="hasta la semana anterior">up to the week before</span>
+            <i class="lg-ink"></i> <span data-es="el cambio de esta semana">the move into this week</span>
+          </span>
+        </figcaption>
+        <div class="dash-chart" id="dash-chart"></div>
+      </figure>
+
+      <aside class="dash-side" aria-label="The parties this week" data-es-aria="Los partidos esta semana">
+        <div class="dash-rail" id="dash-rail"></div>
+        <button type="button" class="dash-all" id="dash-all" aria-expanded="false"
+                aria-controls="dash-panel">
+          <span data-es="Ver todos los partidos">See all the parties</span>
+          <span class="dash-arrow"></span>
+        </button>
+      </aside>
+
+    </section>
+
+    <!-- ─── What each house actually printed ────────────────────── -->
+    <section class="dash-bottom" aria-label="Polls published this week" data-es-aria="Encuestas publicadas esta semana">
+      <div class="dash-bottom-head">
+        <h2 id="dash-table-head">Published this week</h2>
+        <span class="dash-rule-line" aria-hidden="true"></span>
+        <span id="dash-table-count">·</span>
+        <p id="dash-source">·</p>
+      </div>
+      <div class="dash-table-wrap">
+        <table class="dash-table" id="dash-table"></table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── Every party measured, in a panel ──────────────────────── -->
+  <div class="dash-scrim" id="dash-scrim" hidden></div>
+  <aside class="dash-panel" id="dash-panel" hidden aria-label="Every party measured this week" data-es-aria="Todos los partidos medidos esta semana">
+    <header class="panel-head">
+      <div>
+        <h2 data-es="Todos los partidos medidos">Every party measured</h2>
+        <p id="panel-when">·</p>
+      </div>
+      <button type="button" class="panel-close" id="panel-close" aria-label="Close" data-es-aria="Cerrar"></button>
+    </header>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+  <script src="../js/sp-i18n.js"></script>
+  <script src="../js/surveys-29n.js"></script>
+</body>
+</html>

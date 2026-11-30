@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="A dark room with one green light: a row of record sleeves in their sampled colours above a career line">
+  <defs>
+    <radialGradient id="room" cx="0.72" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#1e2422"/>
+      <stop offset="0.55" stop-color="#141917"/>
+      <stop offset="1" stop-color="#0a0c0b"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="0.74" cy="0.1" r="0.5">
+      <stop offset="0" stop-color="#56e39f" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#56e39f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rake" x1="0.1" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#room)"/>
+  <rect width="600" height="400" fill="url(#lamp)"/>
+
+  <!-- the records, in their sampled tones, raked by the room's light -->
+  <g>
+    <rect x="52" y="120" width="86" height="86" rx="2" fill="#8d969c"/>
+    <rect x="52" y="120" width="86" height="86" rx="2" fill="url(#rake)"/>
+    <rect x="52.5" y="120.5" width="85" height="85" rx="2" fill="none" stroke="#eaf0ec" stroke-opacity="0.11"/>
+
+    <rect x="152" y="120" width="86" height="86" rx="2" fill="#d9a18f"/>
+    <rect x="152" y="120" width="86" height="86" rx="2" fill="url(#rake)"/>
+    <rect x="152.5" y="120.5" width="85" height="85" rx="2" fill="none" stroke="#eaf0ec" stroke-opacity="0.11"/>
+
+    <rect x="252" y="120" width="86" height="86" rx="2" fill="#e3b23c"/>
+    <rect x="252" y="120" width="86" height="86" rx="2" fill="url(#rake)"/>
+    <rect x="252.5" y="120.5" width="85" height="85" rx="2" fill="none" stroke="#56e39f" stroke-opacity="0.34"/>
+
+    <rect x="352" y="120" width="86" height="86" rx="2" fill="#2f6b63"/>
+    <rect x="352" y="120" width="86" height="86" rx="2" fill="url(#rake)"/>
+    <rect x="352.5" y="120.5" width="85" height="85" rx="2" fill="none" stroke="#eaf0ec" stroke-opacity="0.11"/>
+
+    <rect x="452" y="120" width="86" height="86" rx="2" fill="#3c5a3a"/>
+    <rect x="452" y="120" width="86" height="86" rx="2" fill="url(#rake)"/>
+    <rect x="452.5" y="120.5" width="85" height="85" rx="2" fill="none" stroke="#eaf0ec" stroke-opacity="0.11"/>
+  </g>
+
+  <!-- the career line along the foot -->
+  <line x1="52" y1="286" x2="548" y2="286" stroke="#eaf0ec" stroke-opacity="0.11" stroke-width="1"/>
+  <g>
+    <rect x="51" y="280" width="2" height="13" rx="1" fill="#8d969c" opacity="0.5"/>
+    <rect x="96" y="280" width="2" height="13" rx="1" fill="#4a4d52" opacity="0.5"/>
+    <rect x="156" y="280" width="2" height="13" rx="1" fill="#d9a18f" opacity="0.5"/>
+    <rect x="221" y="280" width="2" height="13" rx="1" fill="#d7342a" opacity="0.5"/>
+    <rect x="289" y="276" width="2" height="21" rx="1" fill="#e3b23c"/>
+    <rect x="359" y="280" width="2" height="13" rx="1" fill="#dba89b" opacity="0.5"/>
+    <rect x="424" y="280" width="2" height="13" rx="1" fill="#2f6b63" opacity="0.5"/>
+    <rect x="519" y="280" width="2" height="13" rx="1" fill="#3c5a3a" opacity="0.5"/>
+    <rect x="546" y="280" width="2" height="13" rx="1" fill="#b8452f" opacity="0.5"/>
+  </g>
+
+  <!-- the staves still unwritten -->
+  <g stroke="#eaf0ec" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3 9">
+    <line x1="52" y1="330" x2="548" y2="330"/>
+    <line x1="52" y1="358" x2="548" y2="358"/>
+  </g>
+</svg>

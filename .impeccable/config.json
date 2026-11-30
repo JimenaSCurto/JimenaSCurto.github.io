@@ -1,0 +1,83 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "projects/09-liner-notes*.html"
+        ],
+        "createdAt": "2026-11-22T12:09:54.124Z",
+        "reason": "false positive on these two pages only: the tracked-caps line above the h1 is the back breadcrumb to the work index, which the rule's own text permits"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "projects/09-liner-notes*.html"
+        ],
+        "createdAt": "2026-11-22T12:32:40.943Z",
+        "reason": "user confirmed: DESIGN.md typography.display is Cormorant Garamond italic clamp(52px,7vw,96px), the site-wide display token; the north star names a 96px italic headline as the system's signature. Wildcard because the finding value embeds each artist's name, so every new artist page would otherwise need its own ignore."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "projects/09-liner-notes*.html"
+        ],
+        "createdAt": "2026-11-22T12:32:49.115Z",
+        "reason": "user confirmed: DESIGN.md register 5, The Daylight Edition, 'warm paper ground, colour doing nothing but encoding data' — the documented light register, not a reflex off-white"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "big shoulders display",
+        "createdAt": "2026-11-22T12:38:07.731Z",
+        "reason": "user confirmed 2026-11-22: Liner Notes is a separate project with its own branding, deliberately not the portfolio's Cormorant and JetBrains Mono"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-11-22T12:38:07.742Z",
+        "reason": "user confirmed 2026-11-22: Liner Notes is a separate project with its own branding, deliberately not the portfolio's Cormorant and JetBrains Mono"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "projects/09-off-the-record*.html"
+        ],
+        "createdAt": "2026-11-22T12:44:31.511Z",
+        "reason": "false positive on these two pages only: the tracked-caps line above the h1 is the back breadcrumb, which the rule's own text permits"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "projects/02-citizens-worries.html"
+        ],
+        "createdAt": "2026-11-23T09:27:13.978Z",
+        "reason": "Claude, measured: only hit is .cw-t3 'from 23-J to 29-N', 0.34em of a 54-124px h1, rendering at 30px at 1024w; 5.44px is 0.34 x 16 from static analysis"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "projects/02-citizens-worries.html"
+        ],
+        "createdAt": "2026-11-23T09:27:13.990Z",
+        "reason": "Claude, measured: every .card keeps its text >= 21px from each edge at 1024w (text-range rects vs card rect); .cw-follow's bg equals the page ground and its padding equals the page gutter"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "projects/02-who-votes.html"
+        ],
+        "createdAt": "2026-11-23T10:35:19.640Z",
+        "reason": "Claude, measured: .wv-follow's background equals the page ground (#eef0f3 at 96%) and its padding equals the page gutter, so chips sit on the same inset as all page text"
+      }
+    ]
+  }
+}

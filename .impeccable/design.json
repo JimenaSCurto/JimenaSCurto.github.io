@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T12:00:00Z",
+  "title": "Design System: Jimena Sánchez Curto Portfolio",
+  "extensions": {
+    "worlds": [
+      {
+        "id": "night-edition",
+        "name": "The Night Edition",
+        "tokenPrefix": "",
+        "stylesheets": [
+          "css/styles.css",
+          "css/header.css",
+          "css/topic.css",
+          "css/topics/01-congress.css",
+          "css/topics/04-prado.css",
+          "css/topics/07-electoral.css",
+          "css/topics/08-philosophers.css"
+        ],
+        "pages": [
+          "index.html",
+          "projects/01-congress.html",
+          "projects/03-lady-macbeth.html",
+          "projects/04-prado.html",
+          "projects/06-cartel.html",
+          "projects/07-electoral.html",
+          "projects/08-philosophers.html"
+        ]
+      },
+      {
+        "id": "reading-spanish-politics",
+        "name": "Reading Spanish Politics",
+        "tokenPrefix": "rsp- (hub), dash- (dashboard), cw- (long read), ba- (atlas), wv- (who votes)",
+        "stylesheets": [
+          "css/archivo.css",
+          "css/spanish-politics.css",
+          "css/surveys-29n.css",
+          "css/citizens-worries.css",
+          "css/born-abroad.css",
+          "css/who-votes.css"
+        ],
+        "scripts": [
+          "js/spanish-politics.js",
+          "js/surveys-29n.js",
+          "js/citizens-worries.js",
+          "js/born-abroad.js",
+          "js/who-votes.js"
+        ],
+        "fonts": [
+          "assets/fonts/archivo-latin.woff2",
+          "assets/fonts/archivo-latin-ext.woff2"
+        ],
+        "pages": [
+          "projects/02-spanish-politics.html",
+          "projects/02-keeping-up-with-the-surveys.html",
+          "projects/02-citizens-worries.html",
+          "projects/02-born-abroad.html",
+          "projects/02-who-votes.html"
+        ]
+      },
+      {
+        "id": "off-the-record",
+        "name": "Off the Record",
+        "documented": false,
+        "note": "A third self-contained world shipping in css/off-the-record.css (ground #101413, accent #56e39f, Big Shoulders Display + Archivo). Observed, not systematized in this pass; do not infer its rules from this file.",
+        "stylesheets": [
+          "css/off-the-record.css"
+        ],
+        "pages": [
+          "projects/09-off-the-record.html",
+          "projects/09-off-the-record-tyler-the-creator.html"
+        ]
+      }
+    ],
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "world": "night-edition",
+        "displayName": "Gilt Gold",
+        "canonical": "#c9a45c",
+        "tonalRamp": [
+          "#2b2821",
+          "#504737",
+          "#7f6a43",
+          "#b58f47",
+          "#c7a96f",
+          "#cebfa2",
+          "#ddd8cd",
+          "#f4f3f1"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "world": "night-edition",
+        "displayName": "Signal Sage",
+        "canonical": "#8fc1a9",
+        "tonalRamp": [
+          "#242926",
+          "#3c4a44",
+          "#4f7261",
+          "#5e9d7f",
+          "#82b49c",
+          "#abc5b8",
+          "#d1dad5",
+          "#f1f3f2"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Night Edge",
+        "canonical": "#131315",
+        "note": "Overridden per hero plate by js/paintings.js; the body crossfades over 1.2s.",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5e5e64",
+          "#787883",
+          "#96969f",
+          "#b6b6ba",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Surface",
+        "canonical": "#1a1a1d",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5d5d64",
+          "#787884",
+          "#9696a0",
+          "#b6b6ba",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Surface Two",
+        "canonical": "#212125",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5d5d64",
+          "#777784",
+          "#9696a0",
+          "#b5b5ba",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Bone",
+        "canonical": "#ece5d6",
+        "tonalRamp": [
+          "#2a2823",
+          "#4c473a",
+          "#76694b",
+          "#a68c55",
+          "#bba67b",
+          "#c8bea8",
+          "#dbd7cf",
+          "#f3f3f1"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Bone Dim",
+        "canonical": "#bfb6a6",
+        "tonalRamp": [
+          "#282725",
+          "#47453f",
+          "#6a6357",
+          "#90836c",
+          "#a99f8d",
+          "#bfbab1",
+          "#d8d6d3",
+          "#f3f2f2"
+        ]
+      },
+      "text-3": {
+        "role": "neutral",
+        "world": "night-edition",
+        "displayName": "Bone Faint",
+        "canonical": "#9d9384",
+        "tonalRamp": [
+          "#272625",
+          "#464441",
+          "#67625a",
+          "#8a8071",
+          "#a59d91",
+          "#bdb9b3",
+          "#d7d5d3",
+          "#f3f2f2"
+        ]
+      },
+      "rsp-ink": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Hub Ink",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#262627",
+          "#424244",
+          "#5e5e63",
+          "#797982",
+          "#97979f",
+          "#b6b6ba",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "rsp-ink-2": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Hub Ink Two",
+        "canonical": "#141416",
+        "tonalRamp": [
+          "#262627",
+          "#424245",
+          "#5e5e63",
+          "#787883",
+          "#97979f",
+          "#b6b6ba",
+          "#d4d4d6",
+          "#f2f2f2"
+        ]
+      },
+      "rsp-paper": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Hub Paper",
+        "canonical": "#f4f4f2",
+        "tonalRamp": [
+          "#272725",
+          "#454541",
+          "#66665c",
+          "#878775",
+          "#a2a294",
+          "#bcbcb4",
+          "#d6d6d4",
+          "#f3f3f2"
+        ]
+      },
+      "rsp-paper-3": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Paper Three",
+        "canonical": "#8c8c93",
+        "tonalRamp": [
+          "#262626",
+          "#434344",
+          "#5f5f62",
+          "#7b7b80",
+          "#99999d",
+          "#b7b7b9",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "rsp-alert": {
+        "role": "tertiary",
+        "world": "reading-spanish-politics",
+        "displayName": "Missing-credit Coral",
+        "canonical": "#ff8f7a",
+        "note": "An alarm state for a plate with no recorded source, not a palette colour."
+      },
+      "dash-ground": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Ground",
+        "canonical": "#eef0f3",
+        "tonalRamp": [
+          "#252628",
+          "#3f4348",
+          "#565e6b",
+          "#6b7a91",
+          "#8c98aa",
+          "#b0b6c0",
+          "#d2d5d8",
+          "#f2f2f3"
+        ]
+      },
+      "dash-card": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7e7e7e",
+          "#9b9b9b",
+          "#b8b8b8",
+          "#d5d5d5",
+          "#f2f2f2"
+        ]
+      },
+      "dash-card-2": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Card Two",
+        "canonical": "#f7f8fa",
+        "tonalRamp": [
+          "#242628",
+          "#3e4249",
+          "#535c6e",
+          "#647597",
+          "#8794af",
+          "#aeb5c2",
+          "#d2d4d9",
+          "#f2f2f3"
+        ]
+      },
+      "dash-edge": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Edge",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "#252628",
+          "#3f4247",
+          "#575e6a",
+          "#6b7990",
+          "#8c97a9",
+          "#b1b6bf",
+          "#d3d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "dash-edge-2": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Edge Two",
+        "canonical": "#d3d8e0",
+        "tonalRamp": [
+          "#252628",
+          "#3f4248",
+          "#565e6b",
+          "#6b7991",
+          "#8c97aa",
+          "#b0b6c0",
+          "#d2d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "dash-ink": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Ink",
+        "canonical": "#15181d",
+        "tonalRamp": [
+          "#252628",
+          "#3f4247",
+          "#575e6a",
+          "#6c798f",
+          "#8d97a9",
+          "#b1b6bf",
+          "#d3d4d8",
+          "#f2f2f3"
+        ]
+      },
+      "dash-ink-2": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Ink Two",
+        "canonical": "#434b58",
+        "tonalRamp": [
+          "#252628",
+          "#404347",
+          "#585f69",
+          "#6f7a8d",
+          "#8f98a7",
+          "#b2b7be",
+          "#d3d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "dash-muted": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Muted",
+        "canonical": "#626b7a",
+        "tonalRamp": [
+          "#252627",
+          "#414346",
+          "#5a5f67",
+          "#727b8a",
+          "#9198a4",
+          "#b3b7bd",
+          "#d3d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "dash-party-fallback": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Uncatalogued Force",
+        "canonical": "#727b8a",
+        "note": "colour() in js/surveys-29n.js falls back to this when a party has no colour in data/spain/surveys-29n.json.",
+        "tonalRamp": [
+          "#252627",
+          "#414346",
+          "#5b5f66",
+          "#737b88",
+          "#9299a3",
+          "#b4b7bc",
+          "#d4d5d7",
+          "#f2f2f3"
+        ]
+      },
+      "cw-faint": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Faint",
+        "canonical": "rgba(21, 24, 29, 0.22)",
+        "note": "Long read: Ink at 22%, every unfollowed worry line."
+      },
+      "cw-point": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Point",
+        "canonical": "rgba(21, 24, 29, 0.34)",
+        "note": "Long read: Ink at 34%, unfollowed dots and ring strokes. A faint dot reads as a smudge where a faint line still reads."
+      },
+      "wv-party": {
+        "role": "neutral",
+        "world": "reading-spanish-politics",
+        "displayName": "Followed Party",
+        "canonical": "var(--party)",
+        "note": "Who votes: a runtime property set by js/who-votes.js to the followed party's colour (with --party-ink for its darkened ink). Not a palette colour: the Followed Party Exception. Unfollowed parties are a 26% tint in bars, Ink 22%/34% in lines and dots, Ink Two in words; Other parties #8A929E, Would not vote #AEB5BF, Undecided #D3D7DD keep their greys. Off-token greys recorded as shipped: leaders #c3c9d1, Undecided ribbon #9aa3b0."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (italic serif)",
+        "world": "night-edition",
+        "purpose": "The name in the hero. One per page at most, Cormorant italic."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "world": "night-edition",
+        "purpose": "Section headings and project titles, italic serif."
+      },
+      "title": {
+        "displayName": "Card Title",
+        "world": "night-edition",
+        "purpose": "Project card titles, padded 72px right to clear the seal."
+      },
+      "body": {
+        "displayName": "Body (mono)",
+        "world": "night-edition",
+        "purpose": "Running text at 65–75ch. Mono body is deliberate: it makes the serif read as display."
+      },
+      "label": {
+        "displayName": "Label",
+        "world": "night-edition",
+        "purpose": "Nav, filters, status keys. The 11px functional floor of World 1."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "world": "night-edition",
+        "purpose": "Non-interactive credits and captions only, 8–10px."
+      },
+      "rsp-display": {
+        "displayName": "Fitted Hub Title",
+        "world": "reading-spanish-politics",
+        "purpose": "Set to the measure by js/spanish-politics.js, not from a scale. The clamp is the no-JS fallback."
+      },
+      "rsp-lede": {
+        "displayName": "Hub Lede",
+        "world": "reading-spanish-politics",
+        "purpose": "The single line under the full-width rule, capped at 46ch."
+      },
+      "rsp-card-title": {
+        "displayName": "Plate Title",
+        "world": "reading-spanish-politics",
+        "purpose": "A reading's name on its cover, over the scrim."
+      },
+      "rsp-label": {
+        "displayName": "Hub Label",
+        "world": "reading-spanish-politics",
+        "purpose": "Rail, counts, state chips and facts: uppercase, 0.17–0.18em."
+      },
+      "dash-title": {
+        "displayName": "Dashboard Masthead",
+        "world": "reading-spanish-politics",
+        "purpose": "The one heading on the screen."
+      },
+      "dash-figure": {
+        "displayName": "Figure",
+        "world": "reading-spanish-politics",
+        "purpose": "A party's average. Archivo 700, tabular, with a muted 11px unit."
+      },
+      "dash-label": {
+        "displayName": "Dashboard Label",
+        "world": "reading-spanish-politics",
+        "purpose": "The uppercase grey string that introduces every figure."
+      },
+      "dash-body": {
+        "displayName": "Dashboard Body",
+        "world": "reading-spanish-politics",
+        "purpose": "Table and panel text; tabular lining numerals are set globally on body.dash-page."
+      },
+      "cw-title": {
+        "displayName": "Reading Title",
+        "world": "reading-spanish-politics",
+        "purpose": "The long read's name on two stacked lines in 800, with its window beneath in 300 at 0.34em."
+      },
+      "cw-finding": {
+        "displayName": "Finding",
+        "world": "reading-spanish-politics",
+        "purpose": "Every long-read section heading is a finding written from the data, max 21ch, balanced. No label above it."
+      },
+      "cw-deck": {
+        "displayName": "Deck",
+        "world": "reading-spanish-politics",
+        "purpose": "The paragraph under a finding, max 66ch; 15px under 680px."
+      },
+      "cw-now-figure": {
+        "displayName": "Readout Figure",
+        "world": "reading-spanish-politics",
+        "purpose": "The followed worry's figure in each section's live readout, under an 11px label and over a 13px sub."
+      },
+      "ba-title": {
+        "displayName": "Atlas Title",
+        "world": "reading-spanish-politics",
+        "purpose": "Españoles nacidos fuera, over a 300-weight English subtitle and a 12px muted note. Fluid, not fitted."
+      },
+      "ba-heading": {
+        "displayName": "Atlas Heading",
+        "world": "reading-spanish-politics",
+        "purpose": "The overview's finding: the largest gap between all born abroad and the Spain-born, the party in its darkened ink."
+      },
+      "ba-country": {
+        "displayName": "Country Name",
+        "world": "reading-spanish-politics",
+        "purpose": "The selected country in its header, with region and continent beside it at 13px muted."
+      },
+      "ba-find": {
+        "displayName": "Card Finding",
+        "world": "reading-spanish-politics",
+        "purpose": "The heading of a chart card, written from the data, balanced, signed figures at 800. A muted sentence-case scope line sits under it; no label above it."
+      },
+      "ba-figure": {
+        "displayName": "Atlas Figure",
+        "world": "reading-spanish-politics",
+        "purpose": "A fact's value under an 11px/600 label at 0.13em; units and comparisons in a 12px/500 muted small. Fluid where the dashboard's figure is a fixed 20px."
+      },
+      "wv-title": {
+        "displayName": "Census Title",
+        "world": "reading-spanish-politics",
+        "purpose": "Quién vota a cada partido on two block lines in 800, over a 300 English subtitle at clamp(18px, 2.4vw, 34px) and a one-sentence lede at max 64ch."
+      },
+      "wv-sub": {
+        "displayName": "Census Subtitle",
+        "world": "reading-spanish-politics",
+        "purpose": "Who votes for each party, in the same face at 300, Ink Two, 0.32em under the title."
+      },
+      "wv-finding": {
+        "displayName": "Census Finding",
+        "world": "reading-spanish-politics",
+        "purpose": "The heading in each section's rail, written by rules from the data and rewritten for the followed party. The all-adults card's heading, which has no rail, runs at clamp(24px, 2.6vw, 36px)."
+      },
+      "wv-fact": {
+        "displayName": "Fact",
+        "world": "reading-spanish-politics",
+        "purpose": "A rail fact: a sentence over a 1px Edge Two rule, numbers in 700 Ink tabular, party names at 650 (13px in the all-adults row of three)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "world": "night-edition",
+        "value": "0 24px 60px -24px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,164,92,0.06)",
+        "purpose": "A hovered project card only. The second layer is a gold hairline halo, not a glow."
+      },
+      {
+        "name": "seal-drop",
+        "world": "night-edition",
+        "value": "0 10px 30px -12px rgba(0,0,0,0.8)",
+        "purpose": "The wax seal, the one element above the card rather than in it."
+      },
+      {
+        "name": "masthead-rule",
+        "world": "night-edition",
+        "value": "0 3px 0 -2px var(--line)",
+        "purpose": "A shadow used as a second printer's rule, not as depth."
+      },
+      {
+        "name": "focus-ring",
+        "world": "night-edition",
+        "value": "0 0 0 4px var(--gold-faint)",
+        "purpose": "Every focusable element in the Night Edition."
+      },
+      {
+        "name": "live-glow",
+        "world": "night-edition",
+        "value": "0 0 8px rgba(143,193,169,0.6)",
+        "purpose": "The live dot only."
+      },
+      {
+        "name": "lift",
+        "world": "reading-spanish-politics",
+        "value": "0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.04)",
+        "purpose": "The resting state of every dashboard card, figure, timeline and party row."
+      },
+      {
+        "name": "lift-2",
+        "world": "reading-spanish-politics",
+        "value": "0 6px 16px -6px rgba(16,24,40,0.16), 0 1px 3px rgba(16,24,40,0.06)",
+        "purpose": "A party card under the pointer or in focus, with its border stepping to Edge Two."
+      },
+      {
+        "name": "scrubber",
+        "world": "reading-spanish-politics",
+        "value": "0 1px 4px rgba(16,24,40,0.25)",
+        "purpose": "The 14px timeline handle, held above its rail."
+      },
+      {
+        "name": "drawer",
+        "world": "reading-spanish-politics",
+        "value": "0 24px 60px -20px rgba(16,24,40,0.3)",
+        "purpose": "The side panel only."
+      },
+      {
+        "name": "point-halo",
+        "world": "reading-spanish-politics",
+        "value": "0 0 0 2px #ffffff",
+        "purpose": "Not depth: a white keyline that keeps the gauge point readable where it crosses its own band."
+      },
+      {
+        "name": "docked",
+        "world": "reading-spanish-politics",
+        "value": "0 8px 18px -14px rgba(16,24,40,0.3)",
+        "purpose": "The long read's follow row, only while stuck under the top edge."
+      },
+      {
+        "name": "globe-floor",
+        "world": "reading-spanish-politics",
+        "value": "canvas radial gradient rgba(16,24,40,0.13) -> 0.05 at 45% -> 0, radius 0.85R, scaled to 10% height, centred 1.07R below the globe",
+        "purpose": "The atlas globe resting on the ground. Painted on the canvas, not CSS; the same cool shadow colour as Lift."
+      },
+      {
+        "name": "marker-keyline",
+        "world": "reading-spanish-politics",
+        "value": "2px #ffffff stroke (canvas, SVG); 0 0 0 2px var(--card) on the row's marker dot",
+        "purpose": "Not depth: keeps a party colour readable where a globe marker, a slope point or a row's marker dot crosses a line or another mark."
+      },
+      {
+        "name": "chip-square-keyline",
+        "world": "reading-spanish-politics",
+        "value": "0 0 0 1.5px var(--card)",
+        "purpose": "Not depth: keeps a pressed census chip's party square readable on its Ink fill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-house",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Expo-out. The only easing in either world: fast start, silk landing."
+      },
+      {
+        "name": "ground-crossfade",
+        "value": "background-color 1.2s",
+        "purpose": "World 1 only: the page taking the current hero plate's --edge."
+      },
+      {
+        "name": "state",
+        "value": "0.22s – 0.45s",
+        "purpose": "Hover, focus, opacity and border changes in both worlds."
+      },
+      {
+        "name": "travel",
+        "value": "0.4s",
+        "purpose": "The timeline handle and fill, and the drawer's slide."
+      },
+      {
+        "name": "cover-scale",
+        "value": "transform 1.3s",
+        "purpose": "The hub cover easing to 1.035 under the pointer."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Both worlds ship a block that removes transition and transform and stops dimming content while the timeline moves."
+      },
+      {
+        "name": "agenda-travel",
+        "value": "transform 1.15s",
+        "purpose": "The long read's one authored motion: Year 3 marks travel from Year 1 once, when the agenda card is 35% in view. Skipped for reduced motion, print and navigator.webdriver; released by a timer, not animation frames."
+      },
+      {
+        "name": "view-crossfade",
+        "value": "opacity 0.35s, transform 0.45s (translateY 8px)",
+        "purpose": "The atlas's two panel views (overview, country) swapping in place; the hidden one is aria-hidden and inert."
+      },
+      {
+        "name": "bar-tween",
+        "value": "width 0.7s",
+        "purpose": "Atlas stacked vote bars and 'Where they live' bars tweening to a new country's values. HTML bars so the width can transition."
+      },
+      {
+        "name": "globe-turn",
+        "value": "1.1s in-out cubic (script); arrow keys 380ms",
+        "purpose": "The atlas globe turning to frame the chosen country and Madrid at their great-circle midpoint. Script-driven, not on the house easing: recorded as shipped."
+      },
+      {
+        "name": "globe-idle",
+        "value": "0.0045 deg/ms after 2.6s untouched; inertia capped 3/2 deg per frame, decay 0.94",
+        "purpose": "The unasked globe turning slowly; never while a country is selected or under reduced motion. A row rested on for 260ms turns the globe to it."
+      },
+      {
+        "name": "slope-tween",
+        "value": "650ms out cubic (script)",
+        "purpose": "The atlas slope chart redrawn between old and new values. Not on the house easing: recorded as shipped."
+      },
+      {
+        "name": "arc-travel",
+        "value": "4.2s per arc at rest, 2.2s on the selected arc",
+        "purpose": "A small dot travelling each arc toward Madrid. Off under reduced motion."
+      },
+      {
+        "name": "follow-swap",
+        "value": "opacity 0.25 -> 1 over 320ms, house easing (Web Animations)",
+        "purpose": "Who votes: the chart areas and rails fading in after following another party redraws them. Skipped under reduced motion. The page's only authored motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "night-wide",
+        "world": "night-edition",
+        "value": "1100px"
+      },
+      {
+        "name": "night-compact",
+        "world": "night-edition",
+        "value": "680px",
+        "purpose": "Gutter drops 56px → 20px; the project grid becomes one column."
+      },
+      {
+        "name": "dash-lock",
+        "world": "reading-spanish-politics",
+        "value": "1040px x 700px",
+        "purpose": "At and above this, the dashboard locks to one screen with no page scroll; below it the cards stack and the page scrolls."
+      },
+      {
+        "name": "dash-narrow-rail",
+        "world": "reading-spanish-politics",
+        "value": "1240px",
+        "purpose": "The party rail narrows 320px → 276px."
+      },
+      {
+        "name": "rsp-stack",
+        "world": "reading-spanish-politics",
+        "value": "760px",
+        "purpose": "Hub grid to one column and the reading card stops overlaying: the plate keeps 16:10, the scrim is switched off and the body stacks beneath the picture on --ink-2. Dashboard timeline prints only the first, last and selected week, horizontally at 8px. The fact row's gap opens to 12px 20px."
+      },
+      {
+        "name": "rsp-bare",
+        "world": "reading-spanish-politics",
+        "value": "420px",
+        "purpose": "Hub rail stacks; the plate's title and supporting line step down to 25px and 12px."
+      },
+      {
+        "name": "cw-stack",
+        "world": "reading-spanish-politics",
+        "value": "980px",
+        "purpose": "Long read: opening, heads and figure pairs stack; the cover moves above the title; chips stop wrapping and scroll under a 28px edge fade."
+      },
+      {
+        "name": "cw-row",
+        "world": "reading-spanish-politics",
+        "value": "680px",
+        "purpose": "Long read: the follow label hides; a split-index row stacks into name, verdict, then bars at full width."
+      },
+      {
+        "name": "cw-nav",
+        "world": "reading-spanish-politics",
+        "value": "420px",
+        "purpose": "Long read: the nav stacks."
+      },
+      {
+        "name": "ba-lock",
+        "world": "reading-spanish-politics",
+        "value": "1100px x 700px",
+        "purpose": "At and above this the atlas locks to one screen (44:56 columns); below it the columns stack, the globe takes min(92vw, 560px), rows go to 32px, the slope plot to 300px, and the page scrolls."
+      },
+      {
+        "name": "ba-country",
+        "world": "reading-spanish-politics",
+        "value": "720px",
+        "purpose": "Atlas: the country view becomes one column; a country row stacks into name and change over a full-width bar and drops its interview count."
+      },
+      {
+        "name": "ba-nav",
+        "world": "reading-spanish-politics",
+        "value": "420px",
+        "purpose": "Atlas: the rail stacks."
+      },
+      {
+        "name": "rsp-two-up",
+        "world": "reading-spanish-politics",
+        "value": "900px",
+        "purpose": "Hub: from here up, three or more readings set two equal columns; an odd last reading spans the row and lies down at 2.9:1."
+      },
+      {
+        "name": "wv-stack",
+        "world": "reading-spanish-politics",
+        "value": "1020px",
+        "purpose": "Who votes: rail and card stack, the rail stops sticking, the all-adults head and the definitions go to one column."
+      },
+      {
+        "name": "wv-narrow",
+        "world": "reading-spanish-politics",
+        "value": "700px",
+        "purpose": "Who votes: hero facts stack, the follow label hides, chips tighten, the ideology pair stacks, the social map scrolls sideways and its head unsticks."
+      },
+      {
+        "name": "wv-nav",
+        "world": "reading-spanish-politics",
+        "value": "420px",
+        "purpose": "Who votes: the nav stacks."
+      },
+      {
+        "name": "wv-chart-widths",
+        "world": "reading-spanish-politics",
+        "value": "plot < 640px; >= 760px; < 520px",
+        "purpose": "Who votes, read per figure when drawn: the all-adults bar swaps its labels for a three-column key under 640px; the portrait runs two columns from 760px; the dumbbell charts take a narrow mode under 520px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "world": "night-edition",
+      "refersTo": "project-card",
+      "description": "The home gallery card: a thumbnail bleeding to the edges under a surface fade, an italic serif title, and the seal clearing its right side.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card-thumb\"></span><span class=\"ds-card-body\"><span class=\"ds-card-title\">Reading Spanish Politics</span><span class=\"ds-card-credit\">Cover · Congreso de los Diputados</span></span></a>",
+      "css": ".ds-card { display: block; width: 300px; background: #1a1a1d; border: 1px solid rgba(236,229,214,0.09); border-radius: 14px; overflow: hidden; color: #bfb6a6; text-decoration: none; transition: box-shadow 0.7s cubic-bezier(0.22,1,0.36,1), border-color 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); } .ds-card-thumb { display: block; height: 150px; background: linear-gradient(180deg, #2a2a30 0%, #1a1a1d 100%); } .ds-card-body { display: block; padding: 20px 22px 24px; } .ds-card-title { display: block; font-family: \"Cormorant Garamond\", Georgia, serif; font-style: italic; font-size: 23px; font-weight: 400; line-height: 1.18; color: #ece5d6; padding-right: 72px; } .ds-card-credit { display: block; margin-top: 10px; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #9d9384; } .ds-card:hover { border-color: rgba(236,229,214,0.18); transform: translateY(-3px); box-shadow: 0 24px 60px -24px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,164,92,0.06); } .ds-card:focus-visible { outline: 1px solid #c9a45c; outline-offset: 4px; box-shadow: 0 0 0 4px rgba(201,164,92,0.14); }"
+    },
+    {
+      "name": "Status Seal",
+      "kind": "custom",
+      "world": "night-edition",
+      "refersTo": "card-seal",
+      "description": "An 80px blurred disc carrying a project's number and status. The world's one piece of ornament, and it does a job.",
+      "html": "<span class=\"ds-seal\"><b>02</b><i>Live</i></span>",
+      "css": ".ds-seal { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 80px; height: 80px; border-radius: 50%; background: rgba(19,19,21,0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(236,229,214,0.18); box-shadow: 0 10px 30px -12px rgba(0,0,0,0.8); font-family: \"JetBrains Mono\", ui-monospace, monospace; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), border-color 0.8s cubic-bezier(0.22,1,0.36,1); } .ds-seal b { font-size: 15px; font-weight: 400; color: #ece5d6; } .ds-seal i { font-style: normal; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(201,164,92,0.6); } .ds-seal:hover { transform: rotate(-8deg) scale(1.04); border-color: rgba(201,164,92,0.4); }"
+    },
+    {
+      "name": "Filter Rail",
+      "kind": "chip",
+      "world": "night-edition",
+      "refersTo": "filter-button",
+      "description": "The gallery filter: a hairline rail whose inner pills nest concentrically, with one light pill marking the active filter.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter is-on\" type=\"button\">All</button><button class=\"ds-filter\" type=\"button\">NLP</button><button class=\"ds-filter\" type=\"button\">Vision</button></div>",
+      "css": ".ds-filters { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid rgba(236,229,214,0.09); border-radius: 12px; background: rgba(236,229,214,0.02); } .ds-filter { padding: 8px 16px; border: 0; border-radius: 8px; background: none; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9d9384; cursor: pointer; transition: color 0.45s cubic-bezier(0.22,1,0.36,1), background-color 0.45s cubic-bezier(0.22,1,0.36,1); } .ds-filter:hover { color: #ece5d6; } .ds-filter.is-on { background: #ece5d6; color: #131315; } .ds-filter:focus-visible { outline: 1px solid #c9a45c; outline-offset: 4px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "world": "night-edition",
+      "description": "Mono 11px at 0.12em with a 1px underline that draws in from the left on hover, focus and current state.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link is-on\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">About</a><a class=\"ds-nav-link\" href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 36px; } .ds-nav-link { position: relative; font-family: \"JetBrains Mono\", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #9d9384; text-decoration: none; padding-bottom: 6px; transition: color 0.45s cubic-bezier(0.22,1,0.36,1); } .ds-nav-link::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #ece5d6; transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); } .ds-nav-link:hover, .ds-nav-link:focus-visible, .ds-nav-link.is-on { color: #ece5d6; } .ds-nav-link:hover::after, .ds-nav-link:focus-visible::after, .ds-nav-link.is-on::after { transform: scaleX(1); transform-origin: left; }"
+    },
+    {
+      "name": "Reading Plate",
+      "kind": "card",
+      "world": "reading-spanish-politics",
+      "refersTo": "rsp-plate",
+      "description": "The hub's only content object: a 16:10 cover at 12px radius (2.9:1 when it is the only reading, or the odd last of three or more from 900px up), one link, with the name, a line and a fact row on a bottom-up scrim and a circular control at the shoulder. Each cover sets its own object-position; the born-abroad cover is the reading's own globe, drawn by the build in the atlas's light, and the who-votes cover is the census's own all-adults bar, drawn by build/who_votes_29n.py and framed at 50% 20%. Four readings make a 2x2 grid from 900px up.",
+      "html": "<a class=\"ds-plate\" href=\"#\"><span class=\"ds-plate-img\"></span><span class=\"ds-plate-scrim\"></span><span class=\"ds-plate-open\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M17 7H9M17 7v8\"/></svg></span><span class=\"ds-plate-body\"><span class=\"ds-plate-title\">Keeping up with the Surveys</span><span class=\"ds-plate-line\">Every published poll of the 29-N campaign, week by week.</span><span class=\"ds-plate-facts\"><span class=\"ds-fact\"><i>Polls</i><b>94</b></span><span class=\"ds-fact\"><i>Houses</i><b>17</b></span></span></span></a>",
+      "css": ".ds-plate { position: relative; display: block; width: 420px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #141416; color: #fff; text-decoration: none; isolation: isolate; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-plate-img { position: absolute; inset: 0; background: linear-gradient(135deg, #2b2f3a 0%, #14161b 100%); transform: scale(1.001); transition: transform 1.3s cubic-bezier(0.22,1,0.36,1); } .ds-plate-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,9,0.94) 0%, rgba(8,8,9,0.78) 26%, rgba(8,8,9,0.12) 58%, rgba(8,8,9,0) 78%); } .ds-plate-body { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 26px 24px 22px; } .ds-plate-title { font-size: 30px; font-weight: 700; line-height: 1.02; letter-spacing: -0.034em; } .ds-plate-line { margin-top: 8px; max-width: 42ch; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.72); } .ds-plate-facts { display: flex; gap: 0 30px; margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.18); } .ds-fact { display: flex; flex-direction: column-reverse; gap: 3px; } .ds-fact i { font-style: normal; font-size: 9px; font-weight: 500; letter-spacing: 0.17em; text-transform: uppercase; color: rgba(255,255,255,0.66); } .ds-fact b { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; } .ds-plate-open { position: absolute; top: 20px; right: 20px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.34); background: rgba(10,10,11,0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; transition: background-color 0.4s cubic-bezier(0.22,1,0.36,1), border-color 0.4s cubic-bezier(0.22,1,0.36,1), transform 0.4s cubic-bezier(0.22,1,0.36,1); } .ds-plate-open svg { width: 17px; height: 17px; } .ds-plate:hover .ds-plate-img { transform: scale(1.035); } .ds-plate:hover .ds-plate-open { background: #fff; border-color: #fff; color: #0b0b0c; transform: scale(1.06); } .ds-plate:focus-visible { outline: 2px solid #f4f4f2; outline-offset: 3px; }"
+    },
+    {
+      "name": "Party Card",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "refersTo": "dash-stat",
+      "description": "The dashboard's signature component: label over figure, a four-mark uncertainty gauge, and four help strings. The party's own colour is the only hue; direction is Ink plus weight plus the printed sign, never green or red.",
+      "html": "<div class=\"ds-party\" style=\"--c:#e30613;--c-ink:#a30410\"><div class=\"ds-party-head\"><span class=\"ds-party-name\">PSOE</span><span class=\"ds-party-val\">28.4<i>%</i></span><span class=\"ds-party-move is-up\">+0.6</span></div><div class=\"ds-gauge\"><span class=\"ds-g-spread\" style=\"left:12%;right:14%\"></span><span class=\"ds-g-moe\" style=\"left:34%;right:36%\"></span><span class=\"ds-g-ref\" style=\"left:62%\"></span><span class=\"ds-g-point\" style=\"left:48%\"></span></div><div class=\"ds-party-foot\"><span>±2.1 sampling</span><span>3.4 apart</span><span>7 houses</span><span class=\"is-down\">−3.3 vs 23J</span></div></div>",
+      "css": ".ds-party { width: 320px; display: flex; flex-direction: column; gap: 3px; padding: 6px 12px 7px; background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.04); font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; transition: border-color 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-party:hover { border-color: #d3d8e0; box-shadow: 0 6px 16px -6px rgba(16,24,40,0.16), 0 1px 3px rgba(16,24,40,0.06); } .ds-party-head { display: flex; align-items: baseline; gap: 8px; } .ds-party-name { flex: 1 1 auto; position: relative; padding-left: 14px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #626b7a; } .ds-party-name::before { content: \"\"; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 2px; background: var(--c); } .ds-party-val { font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: -0.035em; color: #15181d; font-variant-numeric: tabular-nums; } .ds-party-val i { font-style: normal; font-size: 11px; font-weight: 500; color: #626b7a; margin-left: 1px; } .ds-party-move { min-width: 36px; text-align: right; font-size: 10.5px; font-weight: 600; color: #434b58; cursor: help; } .ds-party-move.is-up, .ds-party-move.is-down { color: #15181d; font-weight: 700; } .ds-party-move.is-flat { color: #626b7a; } .ds-party-foot .is-up, .ds-party-foot .is-down { color: #15181d; font-weight: 600; } .ds-gauge { position: relative; height: 10px; margin-top: 2px; } .ds-gauge::before { content: \"\"; position: absolute; left: 0; right: 0; top: 4.5px; height: 1px; background: #e3e6eb; } .ds-g-spread { position: absolute; top: 0; height: 10px; border-left: 1.5px solid var(--c); border-right: 1.5px solid var(--c); opacity: 0.5; } .ds-g-moe { position: absolute; top: 3px; height: 4px; border-radius: 2px; background: var(--c); opacity: 0.28; } .ds-g-ref { position: absolute; top: 0; width: 1px; height: 10px; background: #15181d; opacity: 0.4; } .ds-g-point { position: absolute; top: 1px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff; } .ds-party-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 8px; font-weight: 500; color: #626b7a; white-space: nowrap; } .ds-party-foot span { cursor: help; }"
+    },
+    {
+      "name": "Dashboard Button",
+      "kind": "button",
+      "world": "reading-spanish-politics",
+      "refersTo": "dash-button",
+      "description": "The one filled control on the dashboard: ink on white, full width, with the drawn 15px arrow travelling on hover. The arrow is an injected SVG at the world's 1.6 stroke weight, never a typed glyph.",
+      "html": "<button class=\"ds-dash-btn\" type=\"button\">Every force measured<span class=\"ds-arrow\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h13M13 6l6 6-6 6\"/></svg></span></button>",
+      "css": ".ds-dash-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 320px; padding: 10px 14px; border: 1px solid #15181d; border-radius: 8px; background: #15181d; color: #fff; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22,1,0.36,1), transform 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-dash-btn .ds-arrow { display: flex; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1); } .ds-dash-btn:hover { background: #000; transform: translateY(-1px); } .ds-dash-btn:hover .ds-arrow { transform: translateX(4px); } .ds-dash-btn:focus-visible { outline: 2px solid #15181d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Icon Set",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "Every icon in World 2 is drawn, not typed: a 24-unit viewBox, no fill, currentColor stroke, round caps and joins, one weight (1.6 on the dashboard's back/arrow/close, 1.5 on the hub's open arrow, 1.6 on the long read's back and chevron on the atlas's back, previous and next, and on the census's back and chevron), sized by attribute and injected into an empty host by paintIcons().",
+      "html": "<span class=\"ds-icons\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H6M11 6l-6 6 6 6\"/></svg><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h13M13 6l6 6-6 6\"/></svg><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></span>",
+      "css": ".ds-icons { display: inline-flex; align-items: center; gap: 18px; color: #15181d; } .ds-icon { display: block; flex: 0 0 auto; } .ds-icons:hover .ds-icon { color: #434b58; }"
+    },
+    {
+      "name": "Poll Table",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "refersTo": "dash-card",
+      "description": "The week's polls: an 8px framed, internally scrolling table with sticky heads on Card Two, right-aligned tabular numbers, and a middle dot where a house published nothing.",
+      "html": "<div class=\"ds-table-wrap\"><table class=\"ds-table\"><thead><tr><th class=\"t-house\">House</th><th>Published</th><th class=\"t-num\">n</th><th class=\"t-num\" style=\"--c:#a30410\">PSOE</th><th class=\"t-num\" style=\"--c:#0b4f8a\">PP</th></tr></thead><tbody><tr><td class=\"t-house\"><b>GAD3</b><i>ABC</i><span class=\"ds-tag\">tracking</span></td><td>21 Nov</td><td class=\"t-num\">1,204</td><td class=\"t-num\">28.4</td><td class=\"t-num is-none\">·</td></tr><tr><td class=\"t-house\"><b>40dB</b><i>El País</i></td><td>20 Nov</td><td class=\"t-num\">1,800</td><td class=\"t-num\">29.1</td><td class=\"t-num\">31.7</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { max-width: 560px; max-height: 180px; overflow: auto; border: 1px solid #e3e6eb; border-radius: 8px; background: #fff; scrollbar-width: thin; scrollbar-color: #d3d8e0 transparent; } .ds-table { width: 100%; border-collapse: collapse; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-size: 11px; } .ds-table th { position: sticky; top: 0; z-index: 1; background: #f7f8fa; padding: 8px 11px; text-align: left; font-weight: 600; font-size: 8.5px; letter-spacing: 0.13em; text-transform: uppercase; color: #626b7a; border-bottom: 1px solid #e3e6eb; white-space: nowrap; } .ds-table th[style*=\"--c\"] { color: var(--c); } .ds-table td { padding: 7px 11px; border-bottom: 1px solid #e3e6eb; color: #434b58; white-space: nowrap; } .ds-table tbody tr:last-child td { border-bottom: 0; } .ds-table tbody tr:hover td { background: #f7f8fa; } .ds-table .t-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; } .ds-table .t-num.is-none { color: #d3d8e0; } .ds-table .t-house b { font-weight: 600; color: #15181d; } .ds-table .t-house i { font-style: normal; color: #626b7a; margin-left: 7px; } .ds-tag { display: inline-block; margin-left: 7px; padding: 1.5px 6px; border-radius: 999px; background: #f7f8fa; border: 1px solid #e3e6eb; font-size: 7.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #626b7a; cursor: help; }"
+    },
+    {
+      "name": "Timeline Scrubber",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "refersTo": "dash-card",
+      "description": "The campaign rail: each week is a button whose bar height is that week's poll count, with a white handle on a 3px ink border travelling over 0.4s.",
+      "html": "<div class=\"ds-tl\"><div class=\"ds-tl-inner\"><span class=\"ds-tl-line\"></span><span class=\"ds-tl-done\" style=\"width:58%\"></span><button class=\"ds-tl-node\" style=\"left:20%;--h:40%\" type=\"button\"><span class=\"ds-tl-bar\"></span><span class=\"ds-tl-when\">3 Nov</span></button><button class=\"ds-tl-node is-on\" style=\"left:58%;--h:85%\" type=\"button\"><span class=\"ds-tl-bar\"></span><span class=\"ds-tl-when\">17 Nov</span></button><span class=\"ds-tl-handle\" style=\"left:58%\"></span></div></div>",
+      "css": ".ds-tl { position: relative; height: 60px; width: 420px; padding: 11px 18px 7px; background: #fff; border: 1px solid #e3e6eb; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.04); font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; cursor: ew-resize; } .ds-tl-inner { position: absolute; inset: 0 43px; } .ds-tl-line, .ds-tl-done { position: absolute; left: 0; right: 0; bottom: 24px; height: 2px; border-radius: 2px; background: #e3e6eb; } .ds-tl-done { right: auto; background: #15181d; transition: width 0.4s cubic-bezier(0.22,1,0.36,1); } .ds-tl-node { position: absolute; bottom: 0; transform: translateX(-50%); width: 86px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0; border: 0; background: none; color: #626b7a; cursor: pointer; } .ds-tl-bar { width: 9px; height: var(--h, 20%); max-height: 30px; margin-bottom: 13px; border-radius: 2px; background: #d3d8e0; transition: background-color 0.3s cubic-bezier(0.22,1,0.36,1); } .ds-tl-node:hover .ds-tl-bar { background: #434b58; } .ds-tl-node.is-on .ds-tl-bar { background: #15181d; } .ds-tl-when { font-size: 8.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; } .ds-tl-node.is-on .ds-tl-when { color: #15181d; font-weight: 700; } .ds-tl-handle { position: absolute; bottom: 18px; width: 14px; height: 14px; border-radius: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #15181d; box-shadow: 0 1px 4px rgba(16,24,40,0.25); pointer-events: none; transition: left 0.4s cubic-bezier(0.22,1,0.36,1); } .ds-tl-node:focus-visible { outline: 2px solid #15181d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Follow Row",
+      "kind": "chip",
+      "world": "reading-spanish-politics",
+      "refersTo": "cw-chip",
+      "description": "The long read's one shared focus: a row of worry chips that docks under the top edge. Every worry mark on the page carries data-k; following is a class toggle (.is-on) that lights the same worry in Ink in every figure at once.",
+      "html": "<div class=\"ds-follow\"><span class=\"ds-follow-label\">Follow a worry</span><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Housing</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Immigration</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">The economy</button></div>",
+      "css": ".ds-follow { display: flex; align-items: baseline; gap: 18px; padding: 10px 16px; background: rgba(238,240,243,0.96); border-bottom: 1px solid #e3e6eb; box-shadow: 0 8px 18px -14px rgba(16,24,40,0.3); font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-follow-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #626b7a; } .ds-chip { padding: 7px 11px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; font: inherit; font-size: 13px; font-weight: 500; letter-spacing: -0.005em; color: #434b58; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22,1,0.36,1), color 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-chip:hover { background: #fff; border-color: #e3e6eb; color: #15181d; } .ds-chip[aria-pressed=\"true\"] { background: #15181d; border-color: #15181d; color: #fff; font-weight: 600; } .ds-chip:focus-visible { outline: 2px solid #15181d; outline-offset: 2px; }"
+    },
+    {
+      "name": "Live Readout",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "Beside each finding: the followed worry's figure for that section. A 2px Ink rule over an 11px uppercase label, a 700 figure and a 13px sub line.",
+      "html": "<div class=\"ds-now\"><span class=\"ds-now-k\">Housing · Year 3</span><span class=\"ds-now-fig\">31.4%</span><span class=\"ds-now-sub\">named it, up from <b>24.0%</b> in Year 1</span></div>",
+      "css": ".ds-now { display: flex; flex-direction: column; gap: 3px; width: 280px; padding-top: 11px; border-top: 2px solid #15181d; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-now-k { font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #626b7a; } .ds-now-fig { font-size: 36px; font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; color: #15181d; font-variant-numeric: tabular-nums; } .ds-now-sub { font-size: 13px; line-height: 1.4; color: #434b58; } .ds-now-sub b { font-weight: 650; }"
+    },
+    {
+      "name": "Split-Index Bar",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "One worry's partisanship index per year, split by the electorates that over-represent it: party-coloured segments with 2px gaps drawn as an inset shadow in the row's ground, 5px bars for Year 1 and 2 and a 15px bar for Year 3, rounded only at the data end. A name goes inside a swatch only where white or Ink clears 4.5:1.",
+      "html": "<div class=\"ds-split\"><div class=\"ds-sl\"><span class=\"ds-sy\">Y1</span><span class=\"ds-sb\" style=\"width:42%\"><span style=\"flex:3;background:#63B22F\"></span><span style=\"flex:2;background:#1C7CD6\"></span></span></div><div class=\"ds-sl\"><span class=\"ds-sy\">Y2</span><span class=\"ds-sb\" style=\"width:55%\"><span style=\"flex:4;background:#63B22F\"></span><span style=\"flex:2;background:#1C7CD6\"></span></span></div><div class=\"ds-sl ds-p3\"><span class=\"ds-sy\">Y3</span><span class=\"ds-sb\" style=\"width:70%\"><span style=\"flex:5;background:#63B22F\"><i style=\"color:#15181d\">VOX</i></span><span style=\"flex:2;background:#1C7CD6\"></span></span></div></div>",
+      "css": ".ds-split { --gap-bg: #fff; width: 360px; display: flex; flex-direction: column; gap: 3px; padding: 9px 10px; background: var(--gap-bg); border-radius: 8px; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-split:hover { --gap-bg: #f7f8fa; } .ds-sl { display: grid; grid-template-columns: 22px 1fr; align-items: center; } .ds-sy { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: #626b7a; } .ds-sb { display: flex; height: 5px; border-radius: 0 2px 2px 0; overflow: hidden; } .ds-p3 { margin-top: 1px; } .ds-p3 .ds-sb { height: 15px; border-radius: 0 4px 4px 0; } .ds-sb > span { position: relative; height: 100%; box-shadow: inset -2px 0 0 var(--gap-bg); } .ds-sb > span:last-child { box-shadow: none; } .ds-sb i { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1; white-space: nowrap; }"
+    },
+    {
+      "name": "Stacked Vote Bar",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "Atlas: seven party segments in one HTML flex row on a Card Two track, so widths tween (0.7s) between countries. 14px default, 22px thick for the row that matters most, 12px inside, 10px in a list row; clipped at 3px, 4px or 2px on both ends (outside the two-radius scale, recorded as shipped). 2px gaps from an inset shadow in the row's ground. Values, where they must be read, sit in Ink above the bar, never inside a swatch.",
+      "html": "<div class=\"ds-vb\"><div class=\"ds-vv\"><span style=\"left:9%\">18</span><span style=\"left:37%\">38</span><span style=\"left:67%\">22</span><span style=\"left:88%\">14</span></div><div class=\"ds-vr\"><span class=\"ds-vn\">Venezuela<small>n 412</small></span><span class=\"ds-bar ds-thick\"><span style=\"width:6%;background:#7B2D8E\"></span><span style=\"width:12%;background:#D63384\"></span><span style=\"width:38%;background:#D62B2B\"></span><span style=\"width:22%;background:#1C7CD6\"></span><span style=\"width:14%;background:#63B22F\"></span><span style=\"width:8%;background:#8A929E\"></span></span></div><div class=\"ds-vr\"><span class=\"ds-vn\">Born in Spain<small>n 9,870</small></span><span class=\"ds-bar\"><span style=\"width:4%;background:#7B2D8E\"></span><span style=\"width:11%;background:#D63384\"></span><span style=\"width:31%;background:#D62B2B\"></span><span style=\"width:33%;background:#1C7CD6\"></span><span style=\"width:15%;background:#63B22F\"></span><span style=\"width:6%;background:#8A929E\"></span></span></div></div>",
+      "css": ".ds-vb { --gap-bg: #fff; width: 460px; display: grid; gap: 6px; padding: 12px 14px; background: #fff; border: 1px solid #e3e6eb; border-radius: 12px; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-vv { position: relative; height: 14px; margin-left: 162px; font-size: 11px; font-weight: 700; color: #15181d; } .ds-vv span { position: absolute; transform: translateX(-50%); } .ds-vr { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 12px; } .ds-vn { font-size: 12.5px; font-weight: 600; color: #15181d; white-space: nowrap; } .ds-vn small { margin-left: 5px; font-size: 11px; font-weight: 500; color: #626b7a; } .ds-bar { display: flex; height: 14px; border-radius: 3px; overflow: hidden; background: #f7f8fa; } .ds-bar.ds-thick { height: 22px; border-radius: 4px; } .ds-bar > span { height: 100%; box-shadow: inset -2px 0 0 var(--gap-bg); transition: width 0.7s cubic-bezier(0.22,1,0.36,1); } .ds-bar > span:last-child { box-shadow: none; }"
+    },
+    {
+      "name": "Country Row",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "refersTo": "ba-row",
+      "description": "Atlas: one country in the overview list, a button on four columns (marker dot and name, interviews, a 10px stacked bar, the largest move since 23-J with the bloc in its darkened ink). Card Two at 8px radius on hover or when its marker is hovered on the globe; resting on it turns the globe to the country.",
+      "html": "<button type=\"button\" class=\"ds-row\"><span class=\"ds-rn\"><i style=\"background:#D62B2B\"></i>Argentina</span><span class=\"ds-rc\">1,204</span><span class=\"ds-rb\"><span style=\"width:5%;background:#7B2D8E\"></span><span style=\"width:10%;background:#D63384\"></span><span style=\"width:41%;background:#D62B2B\"></span><span style=\"width:26%;background:#1C7CD6\"></span><span style=\"width:10%;background:#63B22F\"></span><span style=\"width:8%;background:#8A929E\"></span></span><span class=\"ds-rm\"><b style=\"color:#1b76cb\">PP</b> +6</span></button>",
+      "css": ".ds-row { --gap-bg: #fff; appearance: none; display: grid; grid-template-columns: 130px 44px minmax(0, 1fr) 90px; align-items: center; gap: 10px; width: 520px; height: 30px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; font-variant-numeric: tabular-nums; transition: background-color 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-row:hover { background: #f7f8fa; --gap-bg: #f7f8fa; } .ds-rn { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #15181d; } .ds-rn i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 2px #fff; } .ds-rc { font-size: 11.5px; color: #626b7a; text-align: right; } .ds-rb { display: flex; height: 10px; border-radius: 2px; overflow: hidden; background: #f7f8fa; } .ds-rb > span { height: 100%; box-shadow: inset -2px 0 0 var(--gap-bg); } .ds-rb > span:last-child { box-shadow: none; } .ds-rm { font-size: 12px; font-weight: 600; color: #434b58; text-align: right; } .ds-rm b { font-weight: 700; }"
+    },
+    {
+      "name": "Atlas Button",
+      "kind": "button",
+      "world": "reading-spanish-politics",
+      "refersTo": "ba-button",
+      "description": "Atlas: a 30px control at 8px radius, 1px Edge on Card, 11px/600 uppercase at 0.12em in Ink Two with a drawn 14px icon; hover to Card Two, Edge Two and Ink. The step buttons are 30px squares.",
+      "html": "<span class=\"ds-btns\"><button type=\"button\" class=\"ds-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H6M11 6l-6 6 6 6\"/></svg>All countries</button><button type=\"button\" class=\"ds-btn ds-ico\" aria-label=\"Previous country\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 6l-6 6 6 6\"/></svg></button><span class=\"ds-pos\">3 / 18</span><button type=\"button\" class=\"ds-btn ds-ico\" aria-label=\"Next country\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button></span>",
+      "css": ".ds-btns { display: inline-flex; align-items: center; gap: 6px; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-btn { appearance: none; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid #e3e6eb; border-radius: 8px; background: #fff; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #434b58; cursor: pointer; transition: background-color 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s cubic-bezier(0.22,1,0.36,1), color 0.2s cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #f7f8fa; border-color: #d3d8e0; color: #15181d; } .ds-btn svg { display: block; } .ds-ico { width: 30px; padding: 0; justify-content: center; } .ds-btns:first-child .ds-btn:first-child { margin-right: 10px; } .ds-pos { min-width: 42px; text-align: center; font-size: 11.5px; color: #626b7a; }"
+    },
+    {
+      "name": "Party Follow Row",
+      "kind": "chip",
+      "world": "reading-spanish-politics",
+      "refersTo": "wv-chip",
+      "description": "Who votes: the sticky 'Follow a party' row. Chips carry a 9px party square; Card with an Edge border at rest, Ink fill with Card text when pressed. Following redraws every figure and rewrites every heading and fact for the party, sets --party and --party-ink on the root and the hash (#pp, #vox...). The chips wrap at every width.",
+      "html": "<div class=\"ds-wvf\"><span class=\"ds-wvf-label\">Follow a party</span><button class=\"ds-wvc\" type=\"button\" aria-pressed=\"false\"><i style=\"background:#D62B2B\"></i>PSOE</button><button class=\"ds-wvc\" type=\"button\" aria-pressed=\"true\"><i style=\"background:#1C7CD6\"></i>PP</button><button class=\"ds-wvc\" type=\"button\" aria-pressed=\"false\"><i style=\"background:#63B22F\"></i>VOX</button></div>",
+      "css": ".ds-wvf { display: flex; align-items: center; gap: 18px; padding: 10px 16px; background: rgba(238,240,243,0.96); border-bottom: 1px solid #e3e6eb; box-shadow: 0 8px 18px -14px rgba(16,24,40,0.3); font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-wvf-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #626b7a; } .ds-wvc { display: inline-flex; align-items: center; gap: 8px; margin: 0 6px 0 0; padding: 7px 12px 8px; border: 1px solid #e3e6eb; border-radius: 8px; background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: #434b58; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.22,1,0.36,1), border-color 0.25s cubic-bezier(0.22,1,0.36,1), color 0.25s cubic-bezier(0.22,1,0.36,1); } .ds-wvc i { width: 9px; height: 9px; border-radius: 2px; } .ds-wvc:hover { border-color: #d3d8e0; color: #15181d; } .ds-wvc[aria-pressed=\"true\"] { background: #15181d; border-color: #15181d; color: #fff; } .ds-wvc[aria-pressed=\"true\"] i { box-shadow: 0 0 0 1.5px #fff; } .ds-wvc:focus-visible { outline: 2px solid #15181d; outline-offset: 2px; border-radius: 3px; }"
+    },
+    {
+      "name": "Rail Figure",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "Who votes: the followed party's own figure in each section's rail. The long read's Live readout with a 2px rule in the party's colour (--party); Ink on Cramér's V, which follows no party. Facts follow beneath over Edge Two rules.",
+      "html": "<div class=\"ds-wvr\"><div class=\"ds-wvn\"><span class=\"ds-wvn-k\">Strongest group</span><b class=\"ds-wvn-fig\">48.2%</b><span class=\"ds-wvn-sub\">Practising Catholic</span></div><ul class=\"ds-wvfacts\"><li>Next: <b>41%</b> among the over-65s.</li><li>Its largest gain since Year 1: <b>+6.1 points</b>.</li></ul></div>",
+      "css": ".ds-wvr { --party: #1C7CD6; width: 300px; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-wvn { display: grid; gap: 3px; padding-top: 12px; border-top: 2px solid var(--party); } .ds-wvn-k { font-size: 11px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: #626b7a; } .ds-wvn-fig { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: #15181d; font-variant-numeric: tabular-nums; } .ds-wvn-sub { font-size: 13px; line-height: 1.4; color: #434b58; } .ds-wvfacts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; } .ds-wvfacts li { padding-top: 10px; border-top: 1px solid #d3d8e0; font-size: 14px; line-height: 1.45; color: #434b58; } .ds-wvfacts b { font-weight: 700; color: #15181d; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "All-Adults Bar",
+      "kind": "custom",
+      "world": "reading-spanish-politics",
+      "description": "Who votes: every adult as one bar, nine electorates, a 12px Year 1 bar flowing by translucent ribbons into the 46px Year 3 bar, with 'Year 1' and 'Year 3' captions in a 62px left gutter. The followed party at full colour with a 2px Ink outline; other parties at a 26% tint; non-party blocs in their greys. Labels under the bar slide along their row before dropping a row, tied back by 1px elbow leaders; under 640px of plot a three-column key replaces them.",
+      "html": "<svg class=\"ds-wvbar\" viewBox=\"-62 0 520 150\" width=\"520\" height=\"150\"><text x=\"-62\" y=\"18\">YEAR 1</text><text x=\"-62\" y=\"97\">YEAR 3</text><path d=\"M0,20L150,20L130,70L0,70Z\" fill=\"rgba(214,43,43,0.07)\"/><path d=\"M152,20L330,20L330,70L132,70Z\" fill=\"rgba(28,124,214,0.32)\"/><path d=\"M332,20L458,20L458,70L332,70Z\" fill=\"rgba(154,163,176,0.12)\"/><rect x=\"0\" y=\"8\" width=\"148\" height=\"12\" rx=\"1.5\" fill=\"rgba(214,43,43,0.26)\"/><rect x=\"152\" y=\"8\" width=\"176\" height=\"12\" rx=\"1.5\" fill=\"#1C7CD6\"/><rect x=\"332\" y=\"8\" width=\"126\" height=\"12\" rx=\"1.5\" fill=\"#D3D7DD\"/><rect x=\"0\" y=\"70\" width=\"128\" height=\"46\" rx=\"3\" fill=\"rgba(214,43,43,0.26)\"/><rect x=\"132\" y=\"70\" width=\"196\" height=\"46\" rx=\"3\" fill=\"#1C7CD6\"/><rect x=\"129.5\" y=\"67.5\" width=\"201\" height=\"51\" rx=\"5\" fill=\"none\" stroke=\"#15181d\" stroke-width=\"2\"/><rect x=\"332\" y=\"70\" width=\"126\" height=\"46\" rx=\"3\" fill=\"#D3D7DD\"/><text class=\"n\" x=\"40\" y=\"138\" fill=\"#434b58\">PSOE</text><text class=\"n\" x=\"212\" y=\"138\" fill=\"#1b76cb\">PP</text><text class=\"n\" x=\"362\" y=\"138\" fill=\"#434b58\">Undecided</text></svg>",
+      "css": ".ds-wvbar { display: block; background: #fff; font-family: \"Archivo\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-wvbar text { font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; fill: #626b7a; } .ds-wvbar text.n { font-size: 12px; font-weight: 700; letter-spacing: 0; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "toggle",
+      "world": "reading-spanish-politics",
+      "refersTo": "sp-lang",
+      "description": "EN / ES at the right end of every Reading Spanish Politics top bar, in the bar's own face and colour. The chosen language at full ink, underlined 1.5px at 6px; the other at 62% ink. 32px targets, aria-pressed. The page redraws in place in the other language and keeps the reader's state; the choice is shared with the home page.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button type=\"button\" class=\"is-on\" aria-pressed=\"true\">EN</button><span aria-hidden=\"true\">/</span><button type=\"button\" aria-pressed=\"false\">ES</button></div>",
+      "css": ".ds-lang { display: inline-flex; align-items: center; font-family: Archivo, sans-serif; color: #15181d; } .ds-lang button { appearance: none; border: 0; background: none; padding: 0 6px; min-width: 32px; min-height: 32px; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: inherit; opacity: 0.62; cursor: pointer; } .ds-lang button.is-on { opacity: 1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } .ds-lang span { opacity: 0.4; font-size: 12px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two worlds: \"The Night Edition\" and \"Reading Spanish Politics\"",
+    "overview": "This site ships two complete visual worlds, and a third project world this document does not yet cover. A world owns its files outright: it defines its own ground, faces, radii and label grammar on its own :root, and inherits nothing from the others. Where two worlds disagree on a value, that is not drift. Look up the file first, then the rule.\n\nWorld 1, \"The Night Edition\", is a broadsheet printed on dark stock. The ground is near black, the paper has grain in it, hairlines behave like printer's rules, and a single gold is spent on the one thing per view that deserves it. Cormorant Garamond carries the argument and JetBrains Mono carries the apparatus, the way a newspaper separates its prose from its furniture. The ground is not static: each hero plate carries its own --edge, and the page crossfades to it over 1.2s.\n\nWorld 2, \"Reading Spanish Politics\", is one face in two lights. Archivo, self-hosted and variable, is worn by every page: the hub on near-black spending its whole first viewport on the name, the dashboard on pale grey spending everything on legibility. Same face, same 12px radius, same uppercase label grammar over figures. The third page, the long read Citizen's Worries, adds no third light: it wears the dashboard's light as a scrolling page of four figures. The fourth page, the atlas Españoles nacidos fuera, wears the same light locked to one screen again: a globe drawn on a canvas floats on the ground at left, and a panel of white cards at right answers whatever the globe was asked. The fifth page, the census Quién vota a cada partido, wears the same light as a second long read: the whole adult population as one bar, then one party followed at a time through seven figures, each finding in a sticky rail beside its card. No page owns a hue: the hub's only colour is its cover images, the dashboard's only colour is the parties' own, the long read's only colours are the parties' where the question is \"whose\" and its one cover drawing, the atlas's only colours are the parties' on its votes and on each country's marker, the census's only colours are the parties', at full strength for the one being followed (its named exception, the Followed Party Exception), and direction is stated in ink rather than in green and red. The hub is an entrance; the dashboard is an instrument; the long read is a reading; the atlas is an index that answers back; the census is a reading the reader steers. None carries the parchment, Cormorant, gold or shared header of World 1.",
+    "keyCharacteristics": [
+      "Worlds are file-scoped and total. No page mixes two of them.",
+      "World 1: near-black ground, 5% film grain, one gold spent rarely, serif display against mono apparatus, flat at rest.",
+      "World 2: one variable grotesk, two grounds, 12px radius, uppercase tracked labels over tabular figures, and no hue of its own on any page — only the covers' and the parties'.",
+      "Both worlds set every transition on cubic-bezier(0.22, 1, 0.36, 1) and both answer prefers-reduced-motion by removing transition and transform.",
+      "Static HTML, CSS and JS with no build step: every token is a CSS custom property on a stylesheet's own :root."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "(World 1.) Gold appears on at most a few elements per view and never as a filled area. Its rarity is the entire reason it reads as gold and not as a theme colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm White Rule",
+        "body": "(World 1.) There is no #ffffff and no #000000 in the Night Edition. Text is bone, the ground is #131315. World 2 is the opposite case and uses both deliberately, which is one reason the two worlds may not be mixed on a page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Borrowed Hue Rule",
+        "body": "(World 2.) No page owns an accent. Every colour on the dashboard belongs to a party or is grey; every colour on the hub belongs to a cover. On the long read a party colour appears only where the question is \"whose\" (the split index, the scatter's endpoints), everything else is Ink or grey, and its one raster is a public-domain cover drawing carried with its credit. On the atlas a party colour appears on a vote segment and on a country's marker and nowhere else: the globe, its arcs, Madrid and the selected country are Ink and grey. A new element that wants a colour of its own is answered with weight, size or a hairline instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Followed Worry Rule",
+        "body": "(World 2, long read.) Focus is Ink, not a hue. The followed worry is drawn in Ink at 2.6px with filled points and 700 labels; every other worry stays Faint (lines) or Point (dots and rings). One choice lights the same worry in every figure at once.",
+        "section": "colors"
+      },
+      {
+        "name": "The Followed Party Exception",
+        "section": "colors",
+        "body": "(World 2, who votes only; scoped to the \"follow a party\" pattern.) The census follows a party, so the followed party wears its own colour: this page departs from the Followed Worry Rule (focus is Ink) and the Borrowed Hue Rule's limit (party colour only where the question is \"whose\"), and both stand unchanged elsewhere. The followed party is drawn in its own colour in every figure, named in its darkened ink, and a 2px rule in its colour (--party) tops each rail's figure, except Cramér's V, which follows no party and is ruled in Ink. Every other party is named in Ink Two, drawn as ink in lines (22%, dots 34%) and as a 26% tint of its own colour in bars (the age chart's \"Leads\" squares use Ink at 30%). The non-party blocs (Other parties, Would not vote, Undecided) keep their greys. Ink still carries emphasis that is not identity: a 2px Ink outline on the followed segment, Ink Year 1 rings, 700 Ink numbers. A future page may borrow this only if it, too, follows one party through every figure."
+      },
+      {
+        "name": "The Uncoloured Direction Rule",
+        "body": "(World 2, dashboard.) This world states direction without colouring it. There is no status pair: a week-on-week move, a distance from the 23J result and a failed check are all set in --fig (Ink, #15181d) and separated from a flat or absent value by weight alone — 700 on a party card's move, 600 in the card's foot, in the panel table and on the diagnostic's reason — with the printed sign (+, −, ±, ·) carrying the rest. The reason is not neutrality for its own sake: on a political figure, green-up and red-down assert a judgement about the party that this page does not make. A future surface that wants to show a rise reaches for weight, sign and position, not for green. The atlas follows it: a change since 23-J is a signed figure, 700 Ink when beyond sampling noise and 500 Ink Two when not, beside the bloc's name in its darkened ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Darkened Ink Rule",
+        "body": "(World 2.) A party's colour is not negotiable as a mark, but several land near 2.6:1 as small text. ink() in js/surveys-29n.js keeps the true colour on swatches, dots, gauges and line segments, and gives the letters a darkened variant: the RGB triple is multiplied down in 5% steps, up to 18 steps, stopping at the first value that clears 4.5:1 against the white card, cached per party. js/citizens-worries.js and js/born-abroad.js (ink(), partyInk(); Others to Ink Two) carry the same method. Any future surface that must set a borrowed brand colour as text derives it this way rather than substituting grey, outlining the text, or shipping the failing value.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Display Rule",
+        "body": "(World 1.) Cormorant appears in italic at display, headline and title sizes. Roman Cormorant is not part of that world; if a serif needs to be upright, it is the wrong size for a serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracking Inverse Rule",
+        "body": "(Both worlds.) Letter-spacing moves opposite to size. World 1 display is -0.01em and its labels 0.12em; World 2 runs harder in both directions, -0.045em on the fitted hub title and 0.18em on its rail labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label-Over-Figure Rule",
+        "body": "(World 2.) Every number on the dashboard is introduced by an uppercase tracked grey label and set in Archivo 700 with tabular numerals. Nothing on that screen is a bare number, and nothing is a label with no number under it. The long read's live readout is the same grammar at reading size: an 11px label over a 700 figure over a 13px sub line. The atlas's facts are the same pair: an 11px/600 label at 0.13em over a 700 fluid figure.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fitted Measure Rule",
+        "body": "(World 2, hub.) The hub title is not set from a type scale. js/spanish-politics.js sets it to a 200px probe and measures each line with a DOM Range over the span's text contents — not the element's box and not scrollWidth, both of which report the full column whenever the text is narrower than it, which at probe size is always. It divides the container measure by the widest range, applies the ratio at 99.5% so a line landing exactly on the margin cannot read as clipped on a sub-pixel rounding, and adds is-fitted, which pulls -0.012em of optical overhang off the first stem. The clamp is the no-JS fallback and 34px is the floor.",
+        "section": "typography"
+      },
+      {
+        "name": "The Heading-Then-Scope Rule",
+        "section": "typography",
+        "body": "(World 2, atlas; the long read's Finding head is the same idea at reading size.) A chart card is headed by a sentence written from the data, and directly under it a muted sentence-case 12px scope line says what is measured and over which span. There is no uppercase label above a heading; an uppercase label is used only as a card's caption where the card has no heading."
+      },
+      {
+        "name": "The Eleven Pixel Floor Rule",
+        "body": "(World 1 only.) Every functional string in the Night Edition sits at 11px or above, the one exception being non-interactive credit and caption text in the 8–10px micro band. Scoped to World 1's files; it does not license the sub-9px strings the dashboard currently carries. Nor does it license the 9–9.5px strings the long read carries. Nor the atlas's 10–10.5px strings (continent heads, the indicative tag, the slope chart's column heads).",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Structure Rule",
+        "body": "(World 1.) Structure is drawn with 1px hairlines at --line, not with background changes. If two regions need separating, a rule does it before a fill does.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reachable Lock Rule",
+        "body": "(World 2, dashboard.) A no-scroll screen is a privilege of size. Any layout that locks the viewport states the floor it locks above and ships the scrolling fallback below it. The dashboard locks at 1040 x 700, the atlas at 1100 x 700; each page states its own floor.",
+        "section": "layout"
+      },
+      {
+        "name": "The Fill-What-Is-Left Rule",
+        "section": "layout",
+        "body": "(World 2, atlas.) On a locked screen a chart takes its size from the space its card has left, never from the chart already drawn in it (flex: 1 1 0; min-height: 0; redrawn when its box changes). Content that cannot fit gives way in a stated order: the Inside card hides the Madrid comparison first, then the smallest places they live, never fewer than two."
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "(World 1 and the World 2 hub.) Surfaces are flat at rest. A shadow is a response to state or a sign that an object is physically above the page. A resting card with a drop shadow is out of system.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One-Step Lift Rule",
+        "body": "(World 2, dashboard.) Depth is the ground, the card and the drawer: three levels, and the shadow is always low and cool. Cards do not nest inside cards; a party row sits on the ground beside the chart, never inside the chart's panel.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Nesting Rule",
+        "body": "(World 1.) A container's radius equals its child's radius plus its own padding. The filter rail is the reference implementation.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Two-Radius Rule",
+        "body": "(World 2.) Twelve for anything that sits on the ground, eight for anything that sits inside something else, a pill only for a status chip. There is no third radius, and a new panel does not get one.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do establish which world owns the file before touching it, and keep a page inside one world. World 1's files are listed in the Overview table; World 2's are exactly six stylesheets (archivo, spanish-politics, surveys-29n, citizens-worries, born-abroad, who-votes), five scripts and five pages.",
+      "Do derive a borrowed brand colour's text form with ink()'s method — step the colour down until it clears 4.5:1 on its own ground — rather than substituting grey or shipping the failing value.",
+      "Do put an uppercase tracked grey label on every figure in World 2, and set the figure in Archivo 700 with tabular numerals.",
+      "Do spend gold on one thing per view in World 1, and leave the rest neutral.",
+      "Do draw structure with hairlines before reaching for a background change in World 1, and with a 1px Edge border plus the Lift shadow in World 2's dashboard.",
+      "Do set every transition on cubic-bezier(0.22, 1, 0.36, 1) and ship a prefers-reduced-motion block that removes transition, transform and the dimming of moving content.",
+      "Do give every scrubbed, hovered or truncated control a keyboard path: the timeline answers arrows, Home, End and PageUp/PageDown; the drawer answers Escape; focus is a visible 2px outline in both worlds.",
+      "Do state the size floor when a layout locks the viewport, and ship the scrolling fallback below it.",
+      "Do state direction in World 2 with Ink, weight and the printed sign, and let a borrowed colour appear only when a reader asks for it (the chart's focused series).",
+      "Do draw every icon in World 2 as a 24-viewBox stroked SVG on currentColor at the page's one stroke weight, injected into an empty host.",
+      "Do give any pointable line, tick or 2px target a transparent fat-stroke hit path with pointer-events: stroke.",
+      "Do let a card stop overlaying when the picture under it cannot carry text: switch off the scrim and stack the body beneath the plate rather than deepening the gradient.",
+      "Do give a World 2 reading one shared focus: tag every mark with data-k, follow by toggling .is-on, and light the followed item in Ink in every figure at once.",
+      "Do label a mark only where the label covers nothing and is unmistakably its own; always name the followed item, with a leader if it must move out.",
+      "Do put a party's name inside its swatch only when white or Ink clears 4.5:1 on it; otherwise leave the swatch bare and name it elsewhere.",
+      "Do give every figure its numbers in a table a reader can open.",
+      "Do head a chart card with a sentence written from the data and put a muted sentence-case scope line under it, not an uppercase label above it.",
+      "Do size a chart on a locked screen from the space its card has left, and give the card's optional content a stated order in which it gives way.",
+      "Do set a stacked bar's values in Ink above the bar when they must be read on it, so no party colour has to carry text.",
+      "Do let an atlas country be linked to by its code in the hash, and keep the hash in step with the selection.",
+      "Do let a census party be linked to by its key in the hash (#vox), and keep the hash in step with the followed party.",
+      "Do write every heading and fact on a reading that follows something from rules over the data, with prose forms for each group, so following another item rewrites the page rather than leaving a stale sentence.",
+      "Do draw a Year 1 ring over its Year 3 dot, so a change too small to separate them still shows both marks."
+    ],
+    "donts": [
+      "Don't carry World 1's parchment, Cormorant, gold, grain or shared header into projects/02-*, and don't carry Archivo, white cards or the pale ground back into the Night Edition.",
+      "Don't give any World 2 page an accent colour of its own. If an element needs emphasis, use weight, size, a hairline or the ink/grey ramp.",
+      "Don't colour a political figure's direction green-up and red-down, and don't reintroduce a status pair to World 2 under another name. Ink, weight and the printed sign say it without taking a side.",
+      "Don't type an icon — no content: \"←\", no icon font, no glyph standing in for a drawn mark.",
+      "Don't nest a card inside a card in World 2, or add a third radius: 12 on the ground, 8 inside, a pill only for a status chip.",
+      "Don't rest a World 1 surface or a hub plate on a drop shadow; shadows there are state.",
+      "Don't put a bare number on the dashboard, or a legend on a chart where direct labelling fits.",
+      "Don't name every line at its end on a World 2 reading, or use a party colour on a figure that does not ask \"whose\".",
+      "Don't add a second authored motion to the long read, or let the agenda's travel run under reduced motion, in print or under automation.",
+      "Don't put an uppercase label above a heading in World 2; the label is a caption only where a card has no heading.",
+      "Don't extend the Followed Party Exception past its pattern: only a page that follows one party through every figure may colour the followed item, and even there every other party stays ink in lines, a 26% tint in bars and Ink Two in words.",
+      "Don't let the atlas's globe turn by itself while a country is selected or under reduced motion, or let a flick spin it all the way round.",
+      "Don't publish a plate, chart or figure without its source credit on the element — a missing credit is an alarm state (coral), not an omission.",
+      "Don't read World 3's files (css/off-the-record.css, projects/09-*) as an expression of either system, and don't extend them from this document."
+    ]
+  }
+}
