@@ -32,6 +32,8 @@ What the figures are:
   unrescaled.
 * Year 1 is fixed (field months Oct 2023 – Oct 2024). Year 3 is the twelve
   calendar months that end with the latest edition. Year 2 is in between.
+* A study that takes only one answer instead of three is left out (one so
+  far: 3481, September 2024), since its shares cannot be compared.
 * An edition the Observatorio flags (red) is drawn in the series and kept
   out of every period figure.
 """
@@ -166,6 +168,16 @@ def build(obs: Path) -> dict:
         M = FA.marco(svc, base)
         if M is None:
             raise SystemExit("The Observatorio returned no CIS frame.")
+        # A study that takes one answer instead of three cannot be compared with
+        # the rest (3481, the Latinobarómetro of September 2024): every worry
+        # would seem to halve that month. It is left out of everything here.
+        t0 = M["t"]
+        single = []
+        for i, e in enumerate(M["meta"]):
+            if e["problemas"] and not np.any(np.not_equal(t0["problema2"][t0["ed"] == i], None)):
+                e["problemas"] = False
+                single.append(e["estudio"])
+        print(f"left out, one answer instead of three: {', '.join(map(str, single)) or 'none'}")
         mk = FA._mascaras(M)
         a3 = FA.agg3(M, mk)
         meta = FA._meta(svc, M)

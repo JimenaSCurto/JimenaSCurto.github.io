@@ -4,144 +4,271 @@
   <meta charset="utf-8">
   <title data-es="Preocupaciones ciudadanas · Jimena Sánchez Curto">Citizen's Worries · Jimena Sánchez Curto</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="What Spaniards name as the country's main problems, from the 23 July 2023 election to the vote of 29 November 2026: 35 CIS studies, reweighted, read for who carries each worry."
-        data-es-content="Lo que los españoles citan como los principales problemas del país, de las elecciones del 23 de julio de 2023 a la votación del 29 de noviembre de 2026: 35 estudios del CIS, reponderados, leídos según quién sostiene cada preocupación.">
+  <meta name="description" content="What Spaniards name as the country's main problems, from the 23 July 2023 election to the vote of 29 November 2026: 34 CIS studies, reweighted, read for who carries each worry."
+        data-es-content="Lo que los españoles citan como los principales problemas del país, de las elecciones del 23 de julio de 2023 a la votación del 29 de noviembre de 2026: 34 estudios del CIS, reponderados, leídos según quién sostiene cada preocupación.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#eef0f3">
+  <meta name="theme-color" content="#e3e5e1">
 
-  <!-- The project's own branding, in the dashboard's light. Nothing
-       from the rest of the site is loaded. See UPKEEP.md. -->
+  <!-- Nothing from the rest of the site is loaded but the project's typeface
+       and its language switch. See UPKEEP.md, "The worries page". -->
   <link rel="stylesheet" href="../css/archivo.css">
-  <link rel="stylesheet" href="../css/citizens-worries.css">
-  <link rel="stylesheet" href="../css/sp-lang.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="../css/citizens-worries.css?v=20261230">
 </head>
-<body class="cw-page">
+<body>
+  <!-- js/citizens-worries.js draws the template below into #cw, from
+       data/spain/worries-23j-29n.json and data/spain/worries-depth.json.
+       {{name}} is a value it works out; data-each repeats, data-if shows or
+       hides, data-click names the action. No figure is typed by hand. -->
+  <div id="cw"></div>
+  <noscript><p class="cw-note">This reading is drawn from its data and needs JavaScript. <a href="02-spanish-politics.html">Reading Spanish Politics</a></p></noscript>
 
-  <nav class="cw-nav" aria-label="Site">
-    <a class="cw-home" href="../index.html">Jimena Sánchez Curto</a>
-    <a class="cw-up" href="02-spanish-politics.html"><span data-es="Leyendo la Política Española">Reading Spanish Politics</span></a>
-    <div data-sp-lang></div>
-  </nav>
+<template id="cw-view">
+<div id="top" style="background: #e3e5e1; color: #17181a; font-family: Archivo, system-ui, sans-serif; overflow: hidden">
+<nav aria-label="{{navL}}" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 {{pad}}; font-size: 15px; color: #4b4e50">
+<a href="02-spanish-politics.html" style="padding: 14px 0; text-decoration: none">← {{back}}</a>
+<button type="button" data-click="flip" lang="{{otherLang}}" style="background: none; border: 0; color: inherit; padding: 14px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 4px">{{other}}</button>
+</nav>
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 40px; padding: {{headPad}}">
+<h1 style="margin: 0; font-size: {{h1}}; line-height: .95; font-weight: 800; letter-spacing: -.04em">{{title}}</h1>
+<div style="display: flex; gap: 24px">
+<template data-each="years" data-as="y">
+<button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: 17px; font-weight: 500">{{y.name}}</button>
+</template>
+</div>
+</header>
+<div style="position: relative; display: flex; flex-direction: column">
+<template data-each="beams" data-as="b">
+<div style="display: flex; justify-content: space-between; gap: 20px; padding: 0 {{pad}} 10px; font-size: 16px; color: #4b4e50"><span>{{b.left}}</span><span>{{b.right}}</span></div>
+<section style="position: relative; height: {{b.h}}; border-top: 7px solid #17181a">
+<template data-each="b.items" data-as="i">
+<div class="t" aria-hidden="true" style="position: absolute; left: {{i.x}}; top: 0; width: {{i.thick}}; margin-left: {{i.half}}; height: {{i.len}}; background: {{i.color}}; transform-origin: 50% 0; transform: rotate({{i.rot}})"></div>
+<button class="l" type="button" data-click="i.go" aria-pressed="{{i.on}}" style="position: absolute; left: {{i.lx}}; top: {{i.ly}}; width: {{i.lw}}; margin-left: {{i.lm}}; background: none; border: 0; padding: 0; min-height: 44px; color: {{i.ink}}; font-size: {{i.fs}}; line-height: 1.12; font-weight: {{i.wt}}; text-align: center"><span class="t" style="{{i.mark}}">{{i.vin}}</span>{{i.name}}<span style="display: block; margin-top: 2px; font-size: {{i.ns}}; letter-spacing: -.02em">{{i.vout}}</span></button>
+</template>
+</section>
+</template>
+<template data-each="drops" data-as="d"><div class="l" aria-hidden="true" style="position: absolute; left: {{d.x}}; bottom: 0; width: 5px; margin-left: -2.5px; height: {{dropH}}; background: {{d.color}}"></div></template>
+<div style="{{slipBox}}">
+<div style="background: #fffdf8; color: #1b1714; padding: {{slipPad}}; transform: rotate(-1.2deg); box-shadow: 0 26px 60px rgba(20,24,26,.24)">
+<template data-each="lines" data-as="l">
+<button type="button" data-click="l.go" aria-pressed="{{l.on}}" style="display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: {{l.rule}}; padding: 12px 0 8px; color: inherit">
+<span style="display: block; font-size: 16px; line-height: 1.3">{{l.q}}</span>
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="display: flex; align-items: center; gap: 12px; font-size: {{answer}}; line-height: 1.1; font-weight: 800; letter-spacing: -.035em"><span aria-hidden="true" style="{{l.mark}}"></span>{{l.a}}</span><span style="font-size: 15px; color: #a3201a; text-align: right">{{l.hint}}</span></span>
+</button>
+</template>
+</div>
+</div>
+</div>
+<main style="background: #e3e5e1"><section style="position: relative; padding: 0">
+<div style="position: relative; padding: 0 {{pad}}; min-height: {{matchMin}}">
+<div style="{{matchHead}}"><h2 style="margin: 0; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{oneIn}}</h2><p style="margin: 14px 0 0; font-size: 19px; line-height: 1.35; max-width: 24em">{{oneSub}}</p></div>
+<template data-each="drops" data-as="d">
+<div class="l" style="position: absolute; left: {{d.x}}; top: 0; width: {{dropW}}; margin-left: {{dropM}}; display: flex; flex-direction: column; align-items: center; text-align: center; color: {{d.color}}">
+<div style="width: 5px; height: {{dropLen}}; background: {{d.color}}"></div>
+<span aria-hidden="true" style="{{d.mark}}"></span>
+<b style="margin-top: 6px; font-size: {{dropF}}; line-height: 1.1; letter-spacing: -.02em">{{d.name}}</b>
+<span style="margin-top: 3px; color: #17181a; font-size: 15px; line-height: 1.3">{{d.a}}<br>{{d.b}}</span>
+</div>
+</template>
+</div>
+<div style="position: relative; height: {{crowdH}}">
+<svg role="img" aria-label="{{crowdText}}" width="{{crowdW}}" height="{{crowdH}}" style="position: absolute; left: 0; top: 0"><path d="{{crowdBeam}}" fill="#17181a"></path><path d="{{c0}}" stroke="#959a97" stroke-width="{{crowdS}}" fill="none"></path><path d="{{s0}}" stroke="#b8141b" stroke-width="{{crowdS}}" fill="none"></path><path d="{{s1}}" stroke="#0b6067" stroke-width="{{crowdS}}" fill="none"></path><path d="{{s2}}" stroke="#17181a" stroke-width="{{crowdS}}" fill="none"></path>
+<path d="{{f0}}" stroke="{{fc0}}" stroke-width="{{thW}}" fill="none"></path><path d="{{f1}}" stroke="{{fc1}}" stroke-width="{{thW}}" fill="none"></path><path d="{{f2}}" stroke="{{fc2}}" stroke-width="{{thW}}" fill="none"></path>
+<path d="{{b0}}" fill="#b8141b"></path><path d="{{b1}}" fill="#0b6067"></path><path d="{{b2}}" fill="#17181a"></path></svg>
+<template data-each="stairs" data-as="s"><div style="position: absolute; {{s.side}}; top: {{s.y}}; font-size: 15px; line-height: 1.25; text-align: {{s.al}}"><b style="display: block; font-size: {{stairF}}; line-height: 1; letter-spacing: -.03em">{{s.n}}</b>{{s.t}}</div></template>
+</div>
+</section>
+<div style="position: relative; padding-bottom: {{secTop}}"><template data-each="run" data-as="r"><div aria-hidden="true" class="l" style="position: absolute; left: {{r.x}}; top: 0; bottom: 0; width: {{thPx}}; margin-left: {{thM}}; background: {{r.color}}"></div></template><div style="position: relative"><section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{mineT}}</h2>
 
-  <!-- Everything inside #cw is drawn by js/citizens-worries.js from
-       data/spain/worries-23j-29n.json (written by build/worries_29n.py),
-       so no figure on this page is typed by hand. -->
-  <main id="cw" class="cw">
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="mine_" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; height: {{pulleyH}}">
+<svg aria-hidden="true" width="{{colW}}" height="160" style="position: absolute; left: 0; top: 0; overflow: visible"><path d="{{wheel}}" stroke="#17181a" stroke-width="5" fill="#e3e5e1"></path><path d="{{rope}}" stroke="{{c.color}}" stroke-width="5" fill="none"></path><path d="{{axle}}" fill="{{c.color}}"></path></svg>
+<template data-each="c.ends" data-as="e"><div class="l" style="position: absolute; left: {{e.x}}; top: {{ropeY}}; width: 130px; margin-left: -65px; display: flex; flex-direction: column; align-items: center; text-align: center"><div class="t" style="width: {{e.th}}; height: {{e.cord}}; background: {{e.color}}"></div>
+<span style="{{e.mark}}">{{e.vin}}</span>
+<b style="font-size: {{e.vf}}; line-height: 1.05; letter-spacing: -.03em">{{e.vout}}</b>
+<span style="font-size: {{e.nf}}; line-height: 1.2">{{e.name}}</span></div></template>
+</div>
+<p style="min-height: {{noteH}}; box-sizing: border-box; margin: 26px 0 0; padding: 8px 0; background: #e3e5e1; font-size: 16px; line-height: 1.45; color: #4b4e50; text-align: center; text-wrap: balance">{{c.note}}</p>
+</div>
+</template>
+</div>
+</section>
+<section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{whom}}</h2>
+<div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; max-width: {{tabW}}; box-sizing: border-box">
+<template data-each="tabs" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div>
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="scales" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; height: {{scaleH}}">
+<template data-if="pairs"><div class="t" style="position: absolute; left: {{armL}}; right: {{armL}}; top: {{pivot}}; height: 7px; margin-top: -3.5px; z-index: 1; background: #17181a; transform: rotate({{c.tilt}})"></div></template>
+<template data-if="party6"><div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #e3e5e1; border-top: 7px solid #17181a"></div></template>
+<template data-each="c.ends" data-as="e"><div class="l" style="position: absolute; left: {{e.x}}; top: {{e.y}}; width: {{endW}}; margin-left: {{endM}}; display: flex; flex-direction: column; align-items: center; text-align: center"><div class="t" style="width: {{e.th}}; height: {{e.cord}}; background: {{e.color}}"></div>
+<span style="{{e.mark}}">{{e.vin}}</span>
+<b style="font-size: {{e.vf}}; line-height: 1.05; letter-spacing: -.03em">{{e.vout}}</b>
+<span style="font-size: {{e.nf}}; line-height: 1.2">{{e.name}}</span></div></template>
+</div>
 
-    <header class="cw-open">
-      <div class="cw-open-text">
-        <h1 class="cw-title">
-          <span class="cw-t1" data-es="Preocupaciones">Citizen's</span>
-          <span class="cw-t2" data-es="ciudadanas">Worries</span>
-          <span class="cw-t3" data-es="del 23-J al 29-N">from 23-J to 29-N</span>
-        </h1>
-        <p class="cw-lede" data-es="Lo que los españoles citan como los tres principales problemas del país, en cada estudio del CIS que lo preguntó entre las dos elecciones, reponderado por el Observatorio.">What Spaniards name as the country's three main problems, in
-          every CIS study that asked between the two elections, reweighted by the
-          Observatorio.</p>
-        <figure class="cw-strip" id="cw-strip" aria-label="The evidence: one tick per CIS study" data-es-aria="La evidencia: una marca por estudio del CIS"></figure>
-      </div>
+</div>
+</template>
+</div>
+</section>
+<section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{since}}</h2>
 
-      <figure class="cw-plate">
-        <img src="../images/02-citizens-worries-cover.webp" width="1260" height="815"
-             alt="Jacques-Louis David's drawing of the Tennis Court Oath: deputies crowd a bare hall with their arms raised to swear, while spectators lean in from the high windows and a curtain blows in"
-             data-es-alt="Dibujo de Jacques-Louis David del Juramento del Juego de Pelota: los diputados llenan una sala desnuda con los brazos alzados para jurar, mientras el público se asoma desde los ventanales altos y una cortina ondea"
-             decoding="async" fetchpriority="high">
-        <span class="cw-plate-credit" data-es="Jacques-Louis David, 1791 · Dominio público">Jacques-Louis David, 1791 · Public domain</span>
-        <figcaption class="cw-credit" data-es-html="Jacques-Louis David, <i>El Juramento del Juego de Pelota, 20 de junio de 1789</i>, dibujo, 1791. Musée du Louvre, en depósito en el Château de Versailles. Dominio público. <a href='https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html' target='_blank' rel='noopener noreferrer'>Fuente de la imagen</a>">
-          Jacques-Louis David, <i>The Tennis Court Oath, 20 June 1789</i>, drawing, 1791.
-          Musée du Louvre, on deposit at the Château de Versailles. Public domain.
-          <a href="https://www.meisterdrucke.es/impresion-art%C3%ADstica/Jacques-Louis-David/42446/El-Juramento-del-Juego-de-Pelota,-20-de-junio-de-1789,-1791.html"
-             target="_blank" rel="noopener noreferrer">Image source</a>
-        </figcaption>
-      </figure>
-    </header>
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="times" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; flex: none; margin: {{timeOut}}; padding: 0 {{frameIn}} 14px; background: #e3e5e1; border: solid transparent; border-width: 0 2px"><div aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 0; height: 7px; background: #17181a"></div>
+<div class="t" style="position: relative; height: {{c.low}}">
+<div role="img" aria-label="{{c.gapL}}" style="position: absolute; left: {{gapX0}}; top: {{c.gapT}}; width: 18px; height: {{c.gapH}}; background: {{c.color}}"></div>
+<b aria-hidden="true" style="position: absolute; left: {{gapX0}}; top: {{c.gapY}}; width: 60px; margin-left: -21px; text-align: center; font-size: 20px; line-height: 1.1; letter-spacing: -.03em; color: {{c.color}}">{{c.gapN}}</b>
+<svg aria-hidden="true" width="{{timeW}}" height="{{timeH}}" style="position: absolute; left: 0; top: 0"><path d="{{c.d}}" stroke="{{c.color}}" stroke-width="{{timeS}}" fill="none"></path></svg>
+<div style="position: absolute; left: 0; top: {{c.y0}}; font-size: 15px; color: #4b4e50"><b style="display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.03em; color: #17181a">{{c.v0}}</b>{{from}}</div>
+<div style="position: absolute; right: 0; top: {{c.y1}}; text-align: right; font-size: 15px; color: #4b4e50"><b style="display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.03em; color: #17181a">{{c.v1}}</b>{{to}}</div>
+</div>
+</div>
 
-    <div class="cw-follow" id="cw-follow" role="group" aria-label="Follow a worry through every figure" data-es-aria="Sigue una preocupación por todas las figuras">
-      <span class="cw-follow-label" data-es="Sigue una preocupación">Follow a worry</span>
-      <div class="cw-chips" id="cw-chips"></div>
-    </div>
+</div>
+</template>
+</div>
+</section>
+<section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{whereT}}</h2>
 
-    <section class="cw-sec" id="agenda" aria-labelledby="agenda-h">
-      <div class="cw-head">
-        <h2 id="agenda-h">·</h2>
-        <p class="cw-deck" id="agenda-deck"></p>
-      </div>
-      <div class="card cw-card cw-pair">
-        <figure class="cw-fig" id="fig-agenda">
-          <figcaption class="cw-cap"><span data-es="Del Año 1 al Año 3">Year 1 to Year 3</span><span class="cw-key" data-key="years"></span></figcaption>
-          <div class="cw-chart" id="chart-agenda"></div>
-        </figure>
-        <figure class="cw-fig" id="fig-series">
-          <figcaption class="cw-cap"><span data-es="Estudio a estudio">Study by study</span><span class="cw-key" data-key="series"></span></figcaption>
-          <div class="cw-chart" id="chart-series"></div>
-        </figure>
-      </div>
-      <p class="cw-source" id="agenda-source"></p>
-      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-agenda"></div></details>
-    </section>
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="wheres" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; flex: none; margin: 0 {{frameOut}}; padding: 0 {{frameIn}} 14px; background: #e3e5e1; border: solid transparent; border-width: 0 2px"><div aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 0; height: 7px; background: #17181a"></div>
+<div class="t" style="position: relative; height: {{c.low}}">
+<template data-each="c.items" data-as="i"><div style="position: absolute; left: {{i.x}}; top: 0; width: {{whereW}}; display: flex; flex-direction: column; align-items: center; color: {{i.ink}}">
+<div class="t" style="width: {{i.th}}; height: {{i.len}}; background: {{i.color}}"></div>
+<span style="margin-top: 8px; writing-mode: vertical-rl; font-size: 13px; line-height: {{whereW}}; white-space: nowrap; font-weight: {{i.wt}}">{{i.name}}</span>
+</div></template>
+</div>
+</div>
 
-    <section class="cw-sec" id="whose" aria-labelledby="whose-h">
-      <div class="cw-head">
-        <h2 id="whose-h">·</h2>
-        <p class="cw-deck" id="whose-deck"></p>
-      </div>
-      <div class="card cw-card">
-        <figure class="cw-fig cw-fig-wide" id="fig-whose">
-          <figcaption class="cw-cap"><span data-es="Índice de partidismo, repartido por electorado">Partisanship index, split by electorate</span><span class="cw-key cw-key-groups" data-key="groups"></span></figcaption>
-          <div class="cw-split" id="chart-whose"></div>
-        </figure>
-      </div>
-      <p class="cw-source" id="whose-source"></p>
-      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-whose"></div></details>
-    </section>
+</div>
+</template>
+</div>
+</section>
+<section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{votesT}}</h2>
+<div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="parties" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div>
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="votes" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; flex: none; margin: 0 {{frameOut}}; padding: 0 {{frameIn}} 14px; background: #e3e5e1; border: solid transparent; border-width: 0 2px"><div aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 0; height: 7px; background: #17181a"></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px">
+<template data-each="c.looms" data-as="m"><div style="text-align: center">
+<svg role="img" aria-label="{{m.v}}" width="{{loomW}}" height="172" style="display: block"><path d="{{loomBeams}}" fill="#17181a"></path><path d="{{m.held}}" stroke="{{m.color}}" stroke-width="3" fill="none"></path><path d="{{m.cut}}" stroke="{{m.color}}" stroke-width="2" stroke-opacity=".6" fill="none"></path></svg>
+<b style="display: block; margin-top: 10px; font-size: 36px; line-height: 1.05; letter-spacing: -.03em">{{m.v}}</b>
+<span style="display: block; font-size: 16px; line-height: 1.25">{{m.t}}</span>
+</div></template>
+</div>
+</div>
+<p style="min-height: {{noteH}}; box-sizing: border-box; margin: 0; padding: 8px 0; background: #e3e5e1; font-size: 16px; line-height: 1.45; color: #4b4e50; text-align: center; text-wrap: balance">{{c.note}}</p>
+</div>
+</template>
+</div>
+</section>
+<section style="padding: {{secTop}} {{pad}} 0">
+<div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left">
+<h2 style="margin: 0; padding: 8px {{plate}} 8px 0; background: #e3e5e1; max-width: {{h2w}}; font-size: {{h2}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{tied}}</h2>
 
-    <section class="cw-sec" id="pressing" aria-labelledby="pressing-h">
-      <div class="cw-head">
-        <h2 id="pressing-h">·</h2>
-        <p class="cw-deck" id="pressing-deck"></p>
-      </div>
-      <div class="card cw-card">
-        <figure class="cw-fig cw-fig-wide" id="fig-pressing">
-          <figcaption class="cw-cap"><span data-es="Cuántos la citan, frente a cuán partidista es">How many name it, against how partisan it is</span><span class="cw-key" data-key="pressing"></span></figcaption>
-          <div class="cw-chart" id="chart-pressing"></div>
-        </figure>
-      </div>
-      <p class="cw-source" id="pressing-source"></p>
-      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-pressing"></div></details>
-    </section>
+<template data-if="ph"><div style="display: inline-flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 22px; background: #e3e5e1; padding: 0 {{plate}} 0 0; ">
+<template data-each="names" data-as="y"><button type="button" data-click="y.go" aria-pressed="{{y.on}}" style="background: none; border: 0; border-bottom: 3px solid {{y.line}}; padding: 10px 0; min-height: 44px; color: {{y.color}}; font-size: {{tabF}}; line-height: 1.15; font-weight: 500">{{y.name}}</button></template>
+</div></template>
+</div>
+<div style="display: grid; grid-template-columns: {{three}}; gap: {{threeGap}}; margin-top: {{colTop}}">
+<template data-each="ties" data-as="c">
+<div style="display: flex; flex-direction: column">
+<div style="align-self: center; background: #e3e5e1; padding: 6px 12px; text-align: center; min-height: {{vh}}; box-sizing: border-box">
+<template data-if="wide"><h3 style="margin: 0 0 3px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: {{c.color}}">{{c.name}}</h3></template>
+<p style="margin: 0; font-size: 18px; line-height: 1.3; text-wrap: balance">{{c.verdict}}</p>
+</div>
+<div style="height: 26px; flex: none"></div>
+<div style="position: relative; flex: none; margin: 0 {{frameOut}}; padding: 0 {{frameIn}} 14px; background: #e3e5e1; border: solid transparent; border-width: 0 2px"><div aria-hidden="true" style="position: absolute; left: -2px; right: -2px; top: 0; height: 7px; background: #17181a"></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<template data-each="c.items" data-as="i"><div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div class="t" style="width: 7px; height: {{i.len}}; background: {{c.color}}"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: {{i.avg}}; width: 34px; height: 3px; margin-left: -17px; background: #17181a; box-shadow: 0 0 0 2px #e3e5e1"></div>
+<span aria-hidden="true" style="{{i.mark}}"></span>
+<b style="margin-top: 6px; font-size: 28px; line-height: 1.05; letter-spacing: -.03em">{{i.v}}</b>
+<span style="font-size: 15px; line-height: 1.2; padding: 0 4px">{{i.name}}</span>
+<span style="margin-top: 5px; font-size: 14px; line-height: 1.2; color: #4b4e50">{{i.all}}</span>
+</div></template>
+</div>
+</div>
 
-    <section class="cw-sec" id="who" aria-labelledby="who-h">
-      <div class="cw-head">
-        <h2 id="who-h">·</h2>
-        <p class="cw-deck" id="who-deck"></p>
-      </div>
-      <div class="card cw-card cw-pair cw-pair-even">
-        <figure class="cw-fig" id="fig-age">
-          <figcaption class="cw-cap"><span data-es="Por edad, Año 3">By age, Year 3</span></figcaption>
-          <div class="cw-chart" id="chart-age"></div>
-        </figure>
-        <figure class="cw-fig" id="fig-born">
-          <figcaption class="cw-cap"><span data-es="Nacidos en España y nacidos fuera, los tres años">Born in Spain and born abroad, all three years</span><span class="cw-key" data-key="born"></span></figcaption>
-          <div class="cw-chart" id="chart-born"></div>
-        </figure>
-      </div>
-      <p class="cw-source" id="who-source"></p>
-      <details class="cw-numbers"><summary><span data-es="Las cifras">The numbers</span></summary><div id="table-who"></div></details>
-    </section>
-
-    <section class="cw-sec cw-method" id="method" aria-labelledby="method-h">
-      <div class="cw-head">
-        <h2 id="method-h" data-es="Cómo se ha leído">How it was read</h2>
-      </div>
-      <dl class="card cw-card cw-defs" id="method-list"></dl>
-    </section>
-
-  </main>
-
-  <div class="cw-tip" id="cw-tip" role="tooltip" hidden></div>
+</div>
+</template>
+</div>
+</section>
+</div></div><section style="position: relative; background: #e3e5e1">
+<svg aria-hidden="true" width="{{crowdW}}" height="{{endH}}" style="display: block"><path d="{{e0}}" stroke="{{fc0}}" stroke-width="{{thW}}" fill="none"></path><path d="{{e1}}" stroke="{{fc1}}" stroke-width="{{thW}}" fill="none"></path><path d="{{e2}}" stroke="{{fc2}}" stroke-width="{{thW}}" fill="none"></path><path d="{{eb0}}" fill="#b8141b"></path><path d="{{eb1}}" fill="#0b6067"></path><path d="{{eb2}}" fill="#17181a"></path></svg>
+<h2 style="margin: 0; padding: 18px {{endPad}} {{gap}}; max-width: 15em; text-align: left; font-size: {{endF}}; line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance">{{endT}}</h2>
+</section>
+</main><footer style="border-top: 1px solid #b9bdb9; color: #4b4e50; padding: 26px {{pad}} 32px; font-size: 15px; line-height: 1.5"><div style="max-width: 58em">{{source}}</div></footer>
+</div>
+</template>
 
   <script src="../js/sp-i18n.js"></script>
-  <script src="../js/citizens-worries.js"></script>
+  <script src="../js/citizens-worries.js?v=20261230"></script>
 </body>
 </html>

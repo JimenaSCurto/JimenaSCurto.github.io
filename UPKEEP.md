@@ -669,8 +669,7 @@ pictures alike, and it wraps rather than truncating: a credit cut off is not a
 credit. The credit names its kind or the work: «Photo: …», «Illustration: …»,
 «Collage: …», or for a painting the painter, the title, the year and the collection.
 Where it lives: the home cards (`.card-credit`, bottom-left of the plate), the Spanish and Argentine hubs
-(`.sp-credit`, top-left under the state pill), *Citizen's Worries*
-(`.cw-plate-credit`, top-right, with the full credit as the caption underneath) and
+(`.sp-credit`, top-left under the state pill) and
 the Off the Record wall (`.plate-credit`, top-left). Pictures drawn here (the `.svg`
 covers) and the *Lady Macbeth* charts are Jimena's own and carry no credit.
 
@@ -736,8 +735,9 @@ projects/02-keeping-up-with-the-surveys.html   the reading
 
 projects/02-citizens-worries.html          the second reading
   css/archivo.css
-  css/citizens-worries.css                 the dashboard's light, as a long read
+  css/citizens-worries.css                 newsprint, weights hanging from a beam
   js/citizens-worries.js                   reads data/spain/worries-23j-29n.json
+                                           and data/spain/worries-depth.json
 
 projects/02-born-abroad.html               the third reading
   css/archivo.css
@@ -855,14 +855,18 @@ outvote six other houses.
 
 ## The worries snapshot (23-J to 29-N)
 
-*Citizen's Worries* reads one file:
+*Citizen's Worries* reads two files (the home page's worries chart reads the first too):
 
 ```
 data/spain/worries-23j-29n.json  the twelve most named worries, by year, by study, by age,
                                  by birthplace, and split by electorate
+data/spain/worries-depth.json    what the later sections add: combinations of answers, worries
+                                 for oneself, sex, income, town size, communities, 2023 voters
 ```
 
-written by **`build/worries_29n.py`**, which runs the Observatorio's aggregation of
+The second is written by **`build/worries_depth_29n.py`**, which explains each key at its
+top. Always run it after the first: the page refuses to draw if the two follow different
+worries. The first is written by **`build/worries_29n.py`**, which runs the Observatorio's aggregation of
 «España tras el 23J» (`backend/observatorio/cis/foto_actual.py`, in the portfolio's copy)
 on the CIS microdata with its corrected weights. The data service checks its schema when
 it opens a database, so the script copies the three databases it needs into a temporary
@@ -871,14 +875,25 @@ folder, works there, and deletes the copies: not even the portfolio's copy is wr
 ```bash
 python3 build/worries_29n.py --dry-run   # print the summary, write nothing
 python3 build/worries_29n.py             # write the snapshot
+python3 build/worries_depth_29n.py       # then the deeper figures
 ```
 
-Re-run it if a new CIS study lands before 29-N. Year 3 is always the twelve months that
+**The worries page** (redesigned 30 December 2026, approved by Jimena on a canvas of
+mockups). Newsprint ground `#e3e5e1`; the three picks are red, teal and black; threads end
+in square blocks sized by area; titles are left-aligned; boxes have no border but the bar
+their threads hang from. The words and rules are in `js/citizens-worries.js`; the layout is
+the `<template>` in the page. Under 1260px wide it shows one worry at a time (at 760 to 1240
+the three columns collided). When either data file or the page's css or js changes, raise
+the `?v=` dates in the page and at the foot of the script, or returning visitors may mix
+versions. Study 3481 (September 2024) is left out: it asked for one problem, not three.
+
+Re-run both if a new CIS study lands before 29-N. Year 3 is always the twelve months that
 end with the latest study, so the page moves with it; every headline on the page is a
 rule over the data (top of `js/citizens-worries.js`), so a rebuilt snapshot cannot leave
-a stale sentence behind. The cover is David's 1791 drawing of the Tennis Court Oath,
-public domain; its origin is recorded in `images/02-citizens-worries-cover.webp.json`
-and its credit is printed under it on both pages.
+a stale sentence behind. The study dates in the source note at the foot are the exception:
+they are typed, in `common()`. The cover, David's 1791 drawing of the Tennis Court Oath
+(public domain, origin in `images/02-citizens-worries-cover.webp.json`), is used by the
+hub's card and is no longer on the page itself.
 
 ---
 
