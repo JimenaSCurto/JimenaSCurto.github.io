@@ -231,14 +231,6 @@ components:
     rounded: "{rounded.full}"
     textColor: "{colors.text-3}"
     size: "80px"
-  filter-button:
-    textColor: "{colors.text-3}"
-    typography: "{typography.label}"
-    rounded: "{rounded.md}"
-  filter-button-active:
-    backgroundColor: "{colors.text}"
-    textColor: "{colors.edge}"
-    rounded: "{rounded.md}"
   rsp-plate:
     backgroundColor: "{colors.rsp-ink-2}"
     rounded: "{rounded.rsp-plate}"
@@ -375,9 +367,9 @@ Garamond carries the argument and JetBrains Mono carries the apparatus — label
 credits, dates, call numbers — the way a newspaper separates its prose from its
 furniture. Nothing glows for the sake of glowing.
 
-The ground is not static. Each hero plate carries its own `--edge`, sampled from
-the painting's own borders, and `js/paintings.js` crossfades the page to it over
-1.2s. The site takes its colour from whatever is currently hanging.
+The ground is one fixed near-black. The home page opens on a one-row masthead
+(name, one sentence, language switch) and goes straight to the work: no hero
+image, no call to action, no contents list.
 
 **World 2 — "Reading Spanish Politics."** One face in two lights. Archivo,
 self-hosted and variable (100–900), is worn by every page: the hub on near-black
@@ -469,8 +461,7 @@ from this file.
 
 ### Neutral
 
-**World 1.** **Night Edge** (`#131315`), the page ground and the one token that
-is not constant — `js/paintings.js` overrides it per hero plate. **Surface**
+**World 1.** **Night Edge** (`#131315`), the page ground. **Surface**
 (`#1a1a1d`) for cards and raised panels, **Surface Two** (`#212125`) for panels
 on panels. **Bone** (`#ece5d6`) for headlines, **Bone Dim** (`#bfb6a6`) for body
 copy, **Bone Faint** (`#9d9384`) for labels and meta. **Rule** (bone at 9%) is
@@ -624,14 +615,14 @@ with two faces on it is a brochure.
 
 ### Hierarchy — World 1
 
-- **Display** (300, `clamp(52px, 7vw, 96px)`, line-height 0.92, `-0.01em`,
-  italic): the name in the hero. One per page at most.
+- **Display** (Archivo 650, `clamp(30px, 3.7vw, 50px)`, line-height 1.05,
+  `-0.025em`, upright): the name in the home masthead. One per page at most.
 - **Headline** (400, `clamp(34px, 4vw, 46px)`, line-height 1, italic): section
   headings. Project pages run their own titles up to `clamp(34px, 4.6vw, 64px)`.
 - **Title** (400, 23px, line-height 1.18, italic): card titles, padded 72px
   right to clear the seal.
 - **Body** (400, 15px, line-height 1.7, mono): running text, 65–75 characters.
-- **Label** (400, 11px, `0.12em`, mono): nav links, filter buttons, status keys.
+- **Label** (400, 11px, `0.12em`, mono): nav links, status keys.
 - **Micro** (400, 8–10px, `0.07em`–`0.14em`, uppercase, mono): non-interactive
   credits and captions only. A truncated credit is not a credit.
 
@@ -962,8 +953,7 @@ ground beside the chart, never inside the chart's panel.
 ## Shapes
 
 **World 1** runs a three-step radius scale — 4px, 8px and 14px — plus a full
-circle for the seal. Cards take the largest radius, controls take 8px, and the
-filter rail takes `calc(8px + 4px)` so its inner pills nest concentrically. The
+circle for the seal. Cards take the largest radius, and controls take 8px. The
 recurring silhouettes are the plate, the pill and the seal: an 80px circle,
 blurred and bordered, rotated slightly on hover, carrying project number and
 status. It is the one piece of ornament in the world, and it is earned.
@@ -1013,8 +1003,7 @@ centre's bars), the social map's wash (4px), and the focus outline (3px, as on
 the atlas).
 
 **The Concentric Nesting Rule.** *(World 1.)* A container's radius equals its
-child's radius plus its own padding. The filter rail is the reference
-implementation.
+child's radius plus its own padding.
 
 **The Two-Radius Rule.** *(World 2.)* Twelve for anything that sits on the
 ground, eight for anything that sits inside something else, a pill only for a

@@ -243,7 +243,7 @@ hand past three, the site shows the first three and the admin says so on load.
 
 ### Reading Politics
 
-Right under Highlighted Projects sits **Reading Politics**: one project per
+Right above Highlighted Projects sits **Reading Politics**: one project per
 country, each a hub of readings with its own branding. Tick **Reading Politics**
 on a project row (`"readingPolitics": true`) to put it there. It wins over
 Highlighted, so a country never appears twice and never spends a highlight slot,
@@ -251,14 +251,19 @@ and on the live site the group shows whatever the hubs' status.
 
 Today it holds **Reading Spanish Politics** and **Reading Argentine Politics**.
 
-**The two cards carry no picture.** In this group a card is painted in its country
-instead: a thin ribbon of the flag down the left edge (true proportions, official
-colours), the flag's colours as a soft diagonal sweep from the far corner, and its
-emblem drawn as a line in the lower corner (Argentina's Sun of May, Spain's coat of
-arms). It is driven by `"flag": "es"` / `"ar"` on the project row; `js/gallery.js`
-draws it and the end of `css/styles.css` styles it. A Reading Politics row with no
-`flag` falls back to the normal topic card with its cover. The cover pictures stay
-in use on the hubs, credited there.
+**The two projects are drawn as newspapers.** Each one is a tilted front page with the
+project's name on a coloured band, one finding as the headline, and its other readings as
+stories. The lead chart is printed on the paper and runs off its edge into the dark page.
+`js/politics-press.js` draws them and `css/politics-press.css` styles them; `"flag": "es"` /
+`"ar"` on the project row picks the edition.
+
+- **The words** (headlines and decks, English and Spanish) are in
+  `data/politics-press.json`. **Read them again whenever a poll snapshot is updated**: the
+  lines, the big figure and the worry labels follow the data on their own, the headlines do not.
+- **The small facts** (91 polls, 85 speeches): poll counts are read from the snapshot named in
+  `"count"`; the rest come from `facts` in `data/topics/<slug>.json`.
+- **A new reading** needs a story in `data/politics-press.json` to appear on the front page.
+- Without `js/politics-press.js` the group falls back to the old flag cards in `js/gallery.js`.
 Both hubs are drawn by the same `js/spanish-politics.js` and
 `css/spanish-politics.css`; a hub names its own manifest on its mount
 (`<main id="sp" data-manifest="../data/topics/<slug>.json">`) and its country
@@ -276,14 +281,6 @@ snapshot is written by `build/voto_snapshot.py` from `data/eventos_voto.json` an
 from `data/eventos_2027.json`. `css/ar-reading.css` is no longer worn by any page; it
 stays on the local-only list so it is never published as a stray file. Their data lives outside this repo, in
 `~/Desktop/Portfolio/Reading Argentine Politics/data/encuestas.sqlite`.
-**The two cards carry no picture.** In this group a card is painted in its country
-instead: a thin ribbon of the flag down the left edge (true proportions, official
-colours), the flag's colours as a soft diagonal sweep from the far corner, and its
-emblem drawn as a line in the lower corner (Argentina's Sun of May, Spain's coat of
-arms). It is driven by `"flag": "es"` / `"ar"` on the project row; `js/gallery.js`
-draws it and the end of `css/styles.css` styles it. A Reading Politics row with no
-`flag` falls back to the normal topic card with its cover. The cover pictures stay
-in use on the hubs, credited there.
 
 ### The two project types
 
@@ -505,40 +502,16 @@ A publication needs a row in **two** places, and the admin keeps them together:
 
 ---
 
-## TASK 9 — Add a painting to the hero
+## TASK 9 — Change the home masthead
 
-The hero cycles through a roster of paintings. The scanner bar takes **15 seconds**
-to sweep the canvas; when it reaches the bottom the next painting takes over —
-the outgoing plate drifts up and softens as the incoming one settles out of a
-blur, a single pass of light crosses the canvas, and the read-outs are held back
-a beat so they land on a picture that is already in focus. All of that is one
-swap, timed off `--scan-dur` in `css/styles.css`. Change that one value and the
-whole rotation changes pace with it.
+The home page opens with one row: the name, one sentence and the EN / ES switch.
+The English is in `index.html` (`<section class="hero">`), the Spanish in
+`js/i18n.js` under `hero.role` and `hero.tagline`. Keep it to one sentence or two:
+its job is to leave the Work section on the first screen.
 
-1. Crop the picture to **924 × 1072** (the portrait frame) keeping the main
-   subject in view, save it as a `.webp` under about 260 KB, and drop it in
-   `images/` as `hero-<name>.webp`.
-2. Open **`js/paintings.js`** and add an entry to `window.PAINTINGS`:
-
-   - `src` — `images/hero-<name>.webp`
-   - `edge` — a very dark hex sampled from the painting's own borders. The page
-     background fades to this while the painting is on screen.
-   - `cropped` — `true` if you cut a wider painting down to the frame. It shows
-     the "cropped to the frame" note under the picture.
-   - `alt` / `caption` — `{ en: "…", es: "…" }`
-   - `annotations` — the four scanner read-outs. `pos` is plain CSS
-     (`"top:14%; left:4%"`), so place them over the part of the painting they
-     describe. `bars` draws the little sentiment meter instead of a `meta` line.
-
-Nothing else changes: the order in the array is the order they appear.
-
-### The note in the margin
-
-Under the frame there is a pencilled aside with an arrow curling back up into the
-picture, saying that the scanner is the next project and is not finished. It is
-plain markup in `index.html` (`.plate-aside`) with its Spanish in `js/i18n.js`
-under `hero.aside` — change the sentence, the link, or delete the whole `<aside>`
-and nothing else notices.
+The rotating paintings that used to sit here were retired on 30 December 2026.
+`js/paintings.js` and `images/hero-*.webp` are still in the folder, but no page
+loads them.
 
 ---
 
@@ -639,6 +612,8 @@ git push
 | `deploy/publicar.sh` | Sends the folder to IONOS — see PUBLICAR.md | No |
 | `js/header.js`, `css/header.css` | Shared header + nav | No |
 | `js/gallery.js` | Home-page cards | No |
+| `js/politics-press.js`, `css/politics-press.css` | The two newspapers in Reading Politics | No |
+| `data/politics-press.json` | Their headlines, in English and Spanish | Yes |
 | `js/topic.js`, `css/topic.css` | The topic page shell — shared by all four | No |
 | `js/topics/<layout>.js` | How one kind of gateway is drawn | No |
 | `css/topics/<slug>.css` | One topic's own look | Yes — see TASK 7 |
@@ -651,7 +626,7 @@ git push
 | `css/archivo.css`, `assets/fonts/` | Archivo, self-hosted; that project's only face | No |
 | `DESIGN.md` | Both visual worlds, and which files each governs | No |
 | `js/orbs.js` | Status orbs | No |
-| `js/paintings.js` | Hero painting roster | Yes — see TASK 9 |
+| `js/paintings.js` | Retired hero paintings, loaded by no page | No |
 | `js/i18n.js` | The Spanish half of the site | Yes — see TASK 10 |
 
 ---
@@ -685,8 +660,7 @@ carries its credit on the image itself, on a dark chip so it reads on light and 
 pictures alike, and it wraps rather than truncating: a credit cut off is not a
 credit. The credit names its kind or the work: «Photo: …», «Illustration: …»,
 «Collage: …», or for a painting the painter, the title, the year and the collection.
-Where it lives: the home cards (`.card-credit`, bottom-left of the plate), the hero
-paintings (`.painting-caption`, bottom-left), the Spanish and Argentine hubs
+Where it lives: the home cards (`.card-credit`, bottom-left of the plate), the Spanish and Argentine hubs
 (`.sp-credit`, top-left under the state pill), *Citizen's Worries*
 (`.cw-plate-credit`, top-right, with the full credit as the caption underneath) and
 the Off the Record wall (`.plate-credit`, top-left). Pictures drawn here (the `.svg`

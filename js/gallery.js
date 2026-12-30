@@ -1,6 +1,6 @@
 /* ──────────────────────────────────────────────────────────────────
    Project gallery: loads data/projects.json, renders cards,
-   and wires up the category filter buttons.
+   and wires up the status filter.
 
    Status axis (projects.json → "status"):
      · completed    → "solving" orb
@@ -56,16 +56,9 @@
      · a slug whose page isn't built → card shows "forthcoming", no dead link
    ────────────────────────────────────────────────────────────────── */
 
-// The filter row is built from the categories actually present in
-// projects.json, so adding a category is a data change, not a code
-// change. This only fixes the order they appear in.
-const CATEGORY_ORDER = ["nlp-politics", "nlp-literature", "nlp-art", "simulation", "data-viz"];
-
 // Three is the point: a highlight that includes everything highlights
 // nothing. Kept in step with admin/admin.js MAX_HIGHLIGHTED.
 const MAX_HIGHLIGHTED = 3;
-const ALL_WORKS = { key: "all", label: "All Works" };
-let categories = [ALL_WORKS];
 
 // Reading this page from Jimena's own machine rather than from the web
 // space. Written as a list of LOCAL hosts (not a list of public ones)
@@ -85,11 +78,10 @@ const STATUSES = {
 
 let allProjects = [];   // every published project, issues included
 let topLevel = [];      // what the home page shows: articles + series
-let activeFilter = "all";
 let activeStatus = null; // null = every published status
 const pageExists = new Map(); // slug → Promise<boolean>
 
-const filterRowEl = document.getElementById("filter-row");
+const statusFilterEl = document.getElementById("status-filter");
 const gridEl = document.getElementById("project-grid");
 const seriesGridEl = document.getElementById("series-grid");
 const highlightGridEl = document.getElementById("highlight-grid");
@@ -97,32 +89,9 @@ const politicsGridEl = document.getElementById("politics-grid");
 const countEl = document.getElementById("project-count");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function renderFilterRow() {
-  filterRowEl.innerHTML = '<span class="filter-indicator" aria-hidden="true"></span>';
-  categories.forEach((cat) => {
-    const btn = document.createElement("button");
-    btn.className = "filter-btn" + (cat.key === activeFilter ? " active" : "");
-    btn.textContent = cat.label;
-    btn.type = "button";
-    btn.setAttribute("aria-pressed", cat.key === activeFilter);
-    btn.addEventListener("click", () => {
-      if (activeFilter === cat.key) return;
-      activeFilter = cat.key;
-      filterRowEl.querySelectorAll(".filter-btn").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on);
-      });
-      moveIndicator();
-      transitionGrid();
-    });
-    filterRowEl.appendChild(btn);
-  });
-  // Status legend — doubles as a status filter.
-  const legend = document.createElement("div");
-  legend.className = "status-legend";
-  legend.setAttribute("role", "group");
-  legend.setAttribute("aria-label", "Filter by status");
+// Three status keys; pressing the active one again shows everything.
+function renderStatusFilter() {
+  statusFilterEl.innerHTML = "";
   Object.keys(STATUSES).forEach((key) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -136,19 +105,15 @@ function renderFilterRow() {
     b.innerHTML = `${orbTag(key, 20)}<span>${statusLabel(key)}</span>`;
     b.addEventListener("click", () => {
       activeStatus = activeStatus === key ? null : key;
-      legend.querySelectorAll(".status-key").forEach((k) => {
+      statusFilterEl.querySelectorAll(".status-key").forEach((k) => {
         const on = k.dataset.status === activeStatus;
         k.setAttribute("aria-pressed", on);
         k.classList.toggle("is-dim", !!activeStatus && !on);
       });
       transitionGrid();
     });
-    legend.appendChild(b);
+    statusFilterEl.appendChild(b);
   });
-  filterRowEl.parentElement.querySelector(".status-legend")?.remove();
-  filterRowEl.insertAdjacentElement("afterend", legend);
-
-  requestAnimationFrame(moveIndicator);
 }
 
 function transitionGrid() {
@@ -198,23 +163,8 @@ function isTrue(v) {
   return v === true || v === 1 || v === "true" || v === "1" || v === "yes";
 }
 
-// Slide the ink pill under the active filter button.
-function moveIndicator() {
-  const ind = filterRowEl.querySelector(".filter-indicator");
-  const btn = filterRowEl.querySelector(".filter-btn.active");
-  if (!ind || !btn) return;
-  ind.style.width = btn.offsetWidth + "px";
-  ind.style.height = btn.offsetHeight + "px";
-  ind.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
-}
-addEventListener("resize", moveIndicator, { passive: true });
-if (document.fonts) document.fonts.ready.then(moveIndicator);
-
 function renderGrid(animateIn = true) {
-  const filtered = topLevel.filter((p) =>
-    (activeFilter === "all" || p.cat === activeFilter) &&
-    (!activeStatus || statusOf(p) === activeStatus)
-  );
+  const filtered = topLevel.filter((p) => !activeStatus || statusOf(p) === activeStatus);
   // Highlighted first, and only once: a project in the top group is
   // taken out of the two below it so the eye is never asked to read
   // the same card twice.
@@ -235,7 +185,10 @@ function renderGrid(animateIn = true) {
     highlightGridEl.dataset.n = String(highlighted.length);
     fillGroup(highlightGridEl, highlighted, animateIn, false);
   }
-  if (politicsGridEl) fillGroup(politicsGridEl, politics, animateIn, false);
+  // Reading Politics is drawn as newspapers by js/politics-press.js. The
+  // flag cards below are what the group falls back to without that file.
+  if (politicsGridEl && window.politicsPress) window.politicsPress.render(politicsGridEl, politics);
+  else if (politicsGridEl) fillGroup(politicsGridEl, politics, animateIn, false);
   fillGroup(seriesGridEl, series, animateIn, false);
   // The articles group carries the "nothing here" state for the whole
   // section, so it only claims to be empty when all three groups are.
@@ -357,7 +310,6 @@ function buildCard(project, i, animateIn, featured = false) {
   }
 
   card.innerHTML = `
-    ${featured ? `<span class="card-featured">${galleryText("gallery.featured", "Highlighted")}</span>` : ""}
     ${isLocalOnly(project) ? `<span class="card-local" title="${escapeHtml(
       galleryText("gallery.local.title", "On this Mac only. Not uploaded, not reachable from the web."))}">${
       galleryText("gallery.local", "Local only")}</span>` : ""}
@@ -535,25 +487,13 @@ async function init() {
     allProjects = [];
     topLevel = [];
   }
-  categories = buildCategories(topLevel);
   setEditionCount();
-  renderFilterRow();
+  renderStatusFilter();
   renderGrid();
   // Topic cards show how many publications the topic holds; that count
   // lives in the topic's own manifest, so fetch those and fill it in
   // afterwards rather than blocking the grid on them.
   loadTopicCounts();
-}
-
-// Only offer a filter for categories that actually have work in them.
-function buildCategories(projects) {
-  const seen = new Map();
-  projects.forEach((p) => {
-    if (p.cat && !seen.has(p.cat)) seen.set(p.cat, p.catLabel || p.cat);
-  });
-  const known = CATEGORY_ORDER.filter((k) => seen.has(k));
-  const rest = [...seen.keys()].filter((k) => !CATEGORY_ORDER.includes(k));
-  return [ALL_WORKS, ...[...known, ...rest].map((k) => ({ key: k, label: seen.get(k) }))];
 }
 
 // slug → { count, latest } from data/topics/<slug>.json.
@@ -602,6 +542,6 @@ document.addEventListener("i18n:changed", () => {
   setEditionCount();
   // The status legend is built once at init, so it needs rebuilding too —
   // otherwise the cards translate and the legend above them does not.
-  renderFilterRow();
+  renderStatusFilter();
   renderGrid(false);
 });

@@ -1,0 +1,42 @@
+{
+  "es": {
+    "place": "Madrid",
+    "kicker": { "en": "Reading", "es": "Leyendo la" },
+    "name": { "en": "Spanish Politics", "es": "Política Española" },
+    "chart": "worries",
+    "data": "data/spain/worries-23j-29n.json",
+    "lead": {
+      "headline": { "en": "Housing becomes Spain’s first worry", "es": "La vivienda, primera preocupación de España" },
+      "deck": {
+        "en": "What Spaniards name as the country’s main problems, October 2023 to October 2026.",
+        "es": "Lo que los españoles señalan como los principales problemas del país, de octubre de 2023 a octubre de 2026."
+      }
+    },
+    "stories": [
+      { "page": "02-citizens-worries", "fact": 1, "headline": { "en": "Twelve worries, followed study by study", "es": "Doce preocupaciones, estudio a estudio" } },
+      { "page": "02-keeping-up-with-the-surveys", "fact": 1, "count": "data/spain/surveys-29n.json", "headline": { "en": "The PP led in every week of the campaign", "es": "El PP fue primero todas las semanas de campaña" } },
+      { "page": "02-spain-on-air", "fact": 1, "headline": { "en": "No farewell has ended in prayer since 1996", "es": "Ninguna despedida acaba en oración desde 1996" } },
+      { "page": "02-born-abroad", "fact": 2, "headline": { "en": "One ballot, eighteen countries of birth", "es": "Un mismo voto, dieciocho países de origen" } },
+      { "page": "02-who-votes", "fact": 2, "headline": { "en": "A portrait of every electorate", "es": "El retrato de cada electorado" } }
+    ]
+  },
+  "ar": {
+    "place": "Buenos Aires",
+    "kicker": { "en": "Reading", "es": "Leyendo la" },
+    "name": { "en": "Argentine Politics", "es": "Política Argentina" },
+    "chart": "gap",
+    "data": "data/argentina/voto.json",
+    "lead": {
+      "headline": { "en": "A ten-point lead shrinks to one", "es": "Una ventaja de diez puntos se queda en uno" },
+      "deck": {
+        "en": "Milei’s party, in purple, and Peronism, in blue: national vote, February to November 2026.",
+        "es": "El partido de Milei, en morado, y el peronismo, en azul: voto nacional, de febrero a noviembre de 2026."
+      }
+    },
+    "stories": [
+      { "page": "10-intencion-de-voto", "fact": 1, "count": "data/argentina/voto.json", "headline": { "en": "A lead lost, and a race within the margin since", "es": "Una ventaja perdida y una carrera dentro del margen desde entonces" } },
+      { "page": "10-milei", "fact": 1, "count": "data/argentina/milei.json", "headline": { "en": "Milei’s image finds a floor and holds it", "es": "La imagen de Milei encuentra un suelo y lo sostiene" } },
+      { "page": "10-presidencial-2027", "fact": 1, "count": "data/argentina/r2027.json", "headline": { "en": "Milei and Kicillof, close to a tie", "es": "Milei y Kicillof, cerca del empate" } }
+    ]
+  }
+}

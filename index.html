@@ -10,10 +10,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:wght@800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Reading Politics, printed as newspapers (js/politics-press.js) -->
+  <link rel="stylesheet" href="css/archivo.css">
+  <link rel="stylesheet" href="css/politics-press.css">
   <!-- Marks JS as available before first paint so reveal animations never flash. -->
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -27,136 +30,20 @@
 
   <main>
 
-  <!-- ─── HERO ────────────────────────────────────────────────────── -->
+  <!-- ─── MASTHEAD: who this is, then straight to the work ─────────── -->
   <section class="hero" data-i18n-aria="hero.aria" aria-label="Introduction">
-
-    <!-- Language switch, sitting alone where the masthead strip used to -->
-    <div class="hero-lang" data-reveal>
-      <!-- English / Spanish. English is the markup; js/i18n.js holds the Spanish. -->
-      <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-        <span class="ls-sep" aria-hidden="true">/</span>
-        <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
-      </div>
-    </div>
-
-    <div class="hero-inner">
-
-      <!-- LEFT — Painting with NLP scanner.
-           The roster lives in js/paintings.js: the scanner sweeps the
-           canvas once, and when the pass finishes the plate changes.
-           Each painting carries its own --edge, sampled from its own
-           borders, so the page background follows the picture. The
-           markup below is the Vermeer, which is also the no-JS state. -->
-      <figure class="frame-outer" data-reveal>
-        <div class="frame-canvas">
-          <div class="plate-stack" id="plate-stack">
-            <!-- alt is kept in step with the language by js/paintings.js -->
-            <img class="plate is-on" src="images/hero-pearl-earring.webp"
-                 alt="Girl with a Pearl Earring · Johannes Vermeer, c.1665"
-                 width="676" height="799" fetchpriority="high">
-          </div>
-          <!-- A single pass of light across the canvas at the moment a
-               plate changes; js/paintings.js runs it. -->
-          <div class="plate-wipe" id="plate-wipe" aria-hidden="true"></div>
-          <div class="frame-vignette"></div>
-          <div class="frame-bottom-fade"></div>
-
-          <div class="scan-line"></div>
-
-          <div class="annotations" id="plate-annotations">
-            <div class="nlp-annotation" style="top:12.7%; left:3.5%">
-              <div class="label">ENTITY</div>
-              <div class="value">subject · PERSON</div>
-              <div class="meta">conf: 0.97</div>
-            </div>
-
-            <div class="nlp-annotation" style="top:35.8%; left:6.9%; animation-delay:0.9s; animation-duration:4s">
-              <div class="label">GAZE_VECTOR</div>
-              <div class="value">direct · viewer</div>
-              <div class="meta">θ: 0.02 rad</div>
-            </div>
-
-            <div class="nlp-annotation" style="top:60%; left:25%; animation-delay:0.4s; animation-duration:3.7s">
-              <div class="label">SENTIMENT</div>
-              <div class="value">neutral · longing</div>
-              <div class="bars">
-                <div class="bar" style="width:22px;background:var(--gold);"></div>
-                <div class="bar" style="width:16px;background:rgba(201,164,92,0.42);"></div>
-                <div class="bar" style="width:8px;background:rgba(157,147,132,0.4);"></div>
-              </div>
-            </div>
-
-            <div class="nlp-annotation" style="bottom:14%; left:36%; animation-delay:1.3s; animation-duration:4.4s">
-              <div class="label">OBJECT</div>
-              <div class="value">pearl earring</div>
-              <div class="meta">status_marker: 1</div>
-            </div>
-          </div>
-
-          <div class="painting-caption" id="plate-caption">GIRL WITH A PEARL EARRING · VERMEER · C.1665 · MAURITSHUIS, THE HAGUE</div>
-        </div>
-        <!-- Printer's crop marks: where the press room meets the plotter -->
-        <span class="crop tl" aria-hidden="true"></span>
-        <span class="crop tr" aria-hidden="true"></span>
-        <span class="crop bl" aria-hidden="true"></span>
-        <span class="crop br" aria-hidden="true"></span>
-        <figcaption class="frame-label">
-          <thinking-orb state="searching" size="20" color="#c9a45c" aria-hidden="true"></thinking-orb>
-          <span data-i18n="hero.scan">ALGORITHMIC GAZE · ACTIVE SCAN</span>
-        </figcaption>
-        <!-- Most plates are landscape paintings cut to this portrait frame. -->
-        <p class="frame-note" id="plate-note" data-i18n="hero.cropped" hidden>Landscape painting, cropped to the frame</p>
-
-        <!-- Casual aside: a hand-drawn arrow curling back up into the
-             plate, so the reader knows the scanner is not decoration —
-             it is the next project, and it is not finished. -->
-        <aside class="plate-aside" data-reveal>
-          <svg class="plate-aside-arrow" viewBox="0 0 96 64" fill="none" aria-hidden="true">
-            <path d="M88 60C74 60 40 58 22 44 10 34 7 21 9 8"
-                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M3 17C5.2 12.6 7.4 9.4 9 7c1.6 2.8 3.6 6 6 9.6"
-                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p class="plate-aside-text">
-            <span data-i18n="hero.aside">This is what I’m building next (reading the Prado with computer vision). Very much a work in progress.</span>
-            <a href="projects/04-prado.html" class="plate-aside-link"><span data-i18n="hero.aside.link">peek at the skeleton</span> <span class="arrow">→</span></a>
-          </p>
-        </aside>
-      </figure>
-
-      <!-- RIGHT — Identity -->
-      <div class="identity">
-        <canvas class="embedding-field" aria-hidden="true"></canvas>
-
-        <div class="eyebrow" data-i18n="hero.eyebrow" data-reveal>DATA_ANALYST</div>
-        <h1 class="name" data-split>
-          <span class="line">Jimena</span>
-          <span class="line">Sánchez Curto</span>
-        </h1>
-        <div class="location" data-reveal>
-          <div class="rule"></div>
-          <span data-i18n="hero.location">MADRID, SPAIN</span>
-        </div>
-        <p class="tagline" data-i18n="hero.tagline" data-reveal>
-          Leveraging statistics to understand ourselves.
-          At the intersection of data, politics,
-          and the humanities (through NLP).
-        </p>
-        <div class="cta-row" data-reveal>
-          <a href="#work" class="btn-primary" data-magnetic><span data-i18n="hero.cta.work">view_work()</span></a>
-          <a href="#about" class="btn-link"><span data-i18n="hero.cta.about">about_me</span> <span class="arrow">→</span></a>
-        </div>
-
-        <!-- "In this edition" — a newspaper contents box -->
-        <nav class="edition" data-i18n-aria="edition.head" aria-label="In this edition" data-reveal>
-          <div class="edition-head" data-i18n="edition.head">In this edition</div>
-          <a href="#work"><span class="ed-num">§01</span><span class="ed-title" data-i18n="edition.works">Work</span><span class="ed-lead"></span><span class="ed-page" id="ed-count">—</span></a>
-          <a href="#about"><span class="ed-num">§02</span><span class="ed-title" data-i18n="edition.profile">Profile</span><span class="ed-lead"></span><span class="ed-page">p. 2</span></a>
-          <a href="#contact"><span class="ed-num">§03</span><span class="ed-title" data-i18n="edition.contact">Correspondence</span><span class="ed-lead"></span><span class="ed-page">p. 3</span></a>
-        </nav>
-      </div>
-
+    <h1 class="name">Jimena Sánchez Curto</h1>
+    <p class="tagline">
+      <strong data-i18n="hero.role">Data analyst in Madrid.</strong>
+      <span data-i18n="hero.tagline">5th-year student at IE University,
+      dual bachelor in Philosophy, Politics, Law &amp; Economics
+      and Data &amp; Business Analytics.</span>
+    </p>
+    <!-- English / Spanish. English is the markup; js/i18n.js holds the Spanish. -->
+    <div class="lang-switch" role="group" data-i18n-aria="lang.aria" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      <span class="ls-sep" aria-hidden="true">/</span>
+      <button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button>
     </div>
   </section>
 
@@ -171,8 +58,8 @@
       </header>
 
       <div class="gallery-controls">
-        <div class="filter-row" id="filter-row" role="group" data-i18n-aria="work.filter.aria" aria-label="Filter projects"></div>
-        <!-- status legend is inserted here by gallery.js -->
+        <!-- filled by js/gallery.js -->
+        <div class="status-legend" id="status-filter" role="group" data-i18n-aria="work.filter.aria" aria-label="Filter by status"></div>
       </div>
 
       <!-- Group 1 — Reading Politics. One project per country, each a hub
@@ -390,11 +277,11 @@
   <!-- <thinking-orb> animations (thinking-orbs engine, vendored) -->
   <script type="module" src="js/orbs.js"></script>
   <!-- i18n first: it translates the static markup, then re-applies to
-       anything header.js / paintings.js inject afterwards. -->
+       anything header.js / gallery.js inject afterwards. -->
   <script src="js/i18n.js"></script>
   <script src="js/header.js"></script>
+  <script src="js/politics-press.js"></script>
   <script src="js/gallery.js"></script>
-  <script src="js/paintings.js"></script>
   <script src="js/home.js" defer></script>
 </body>
 </html>

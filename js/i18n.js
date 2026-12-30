@@ -26,22 +26,9 @@
 
     // Hero
     "hero.aria": "Introducción",
-    "hero.eyebrow": "ANALISTA_DE_DATOS",
-    "hero.location": "MADRID, ESPAÑA",
+    "hero.role": "Analista de datos en Madrid.",
     "hero.tagline":
-      "Usar la estadística para entendernos. En la intersección entre datos, política y humanidades (a través del PLN).",
-    "hero.cta.work": "ver_trabajo()",
-    "hero.cta.about": "sobre_mí",
-    "hero.scan": "MIRADA ALGORÍTMICA · ESCANEO ACTIVO",
-    "hero.cropped": "Obra apaisada, recortada al marco",
-    "hero.aside":
-      "Esto es lo que estoy montando ahora (leer el Prado con visión por computador). Todavía muy en obras.",
-    "hero.aside.link": "ver el esqueleto",
-
-    "edition.head": "En este número",
-    "edition.works": "Trabajo",
-    "edition.profile": "Perfil",
-    "edition.contact": "Correspondencia",
+      "Estudiante de 5.º año en IE University, doble grado en Filosofía, Política, Derecho y Economía y en Data & Business Analytics.",
 
     // Sections
     "work.title": "Trabajo",
@@ -50,7 +37,7 @@
     "work.group.politics": "Leyendo la Política",
     "work.group.series": "Proyectos futuros",
     "work.group.standalone": "Otros proyectos",
-    "work.filter.aria": "Filtrar proyectos",
+    "work.filter.aria": "Filtrar por estado",
 
     "about.title": "Perfil",
     "about.count": "Madrid",
