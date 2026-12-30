@@ -9,7 +9,9 @@
 
    Left, an atlas: a globe drawn on a canvas, floating on the ground,
    every country on the page tied to Madrid by an arc. Right, what the
-   atlas answers: the overview, or the country it was asked about.
+   atlas answers: the overview, or the country it was asked about,
+   printed straight on the ground like the globe. No panel, no edge,
+   no shadow: space alone separates one part from the next.
 
    No hue of its own. Party colours for votes and for each country's
    marker (the party its Spaniards lead with now); focus is Ink.
@@ -18,20 +20,19 @@
 :root {
   --ground: #eef0f3;
   --card: #ffffff;
-  --card-2: #f7f8fa;
   --edge: #e3e6eb;
   --edge-2: #d3d8e0;
   --ink: #15181d;
   --ink-2: #434b58;
   --muted: #626b7a;
-  --r: 12px;
   --r-sm: 8px;
-  --lift: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.04);
   --lift-2: 0 6px 16px -6px rgba(16, 24, 40, 0.16), 0 1px 3px rgba(16, 24, 40, 0.06);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --gutter: clamp(14px, 1.7vw, 26px);
-  --gap: clamp(8px, 1vh, 12px);
+  --gap: clamp(14px, 5vh - 18px, 34px);
+  --wash: rgba(21, 24, 29, 0.05);      /* Ink on the ground: hover */
+  --washed: #e3e5e8;                   /* the ground under that wash */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -53,18 +54,11 @@ body.ba-page {
   flex-direction: column;
 }
 
-::selection { background: var(--ink); color: var(--card); }
+::selection { background: var(--ink); color: #fff; }
 body.ba-page a { color: inherit; text-decoration: none; }
 body.ba-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
 button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--edge);
-  border-radius: var(--r);
-  box-shadow: var(--lift);
-}
 
 /* ─── The rail ───────────────────────────────────────────────────── */
 
@@ -99,7 +93,7 @@ button { font: inherit; color: inherit; }
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(22px, 3vw, 52px);
   padding: 4px var(--gutter) var(--gutter);
 }
 
@@ -208,7 +202,7 @@ button { font: inherit; color: inherit; }
   position: absolute;
   inset: 0;
   display: grid;
-  gap: var(--gap);
+  gap: var(--gap) clamp(24px, 2.8vw, 48px);
   transition: opacity 0.35s var(--ease), transform 0.45s var(--ease), visibility 0s linear 0.45s;
 }
 
@@ -247,7 +241,7 @@ button { font: inherit; color: inherit; }
 
 .fig small { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
 
-.ba-card { padding: clamp(12px, 1.6vh, 18px) clamp(14px, 1.3vw, 20px); min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+.ba-card { min-height: 0; min-width: 0; display: flex; flex-direction: column; }
 
 .ba-cap {
   display: flex;
@@ -294,7 +288,7 @@ button { font: inherit; color: inherit; }
 
 .ba-all { grid-template-rows: auto minmax(0, 1fr); }
 
-.ba-ahead { padding: clamp(12px, 1.6vh, 18px) clamp(14px, 1.3vw, 20px); display: grid; gap: 12px; }
+.ba-ahead { display: grid; gap: 12px; }
 
 .ba-ahead-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
 .ba-ahead h2 { margin: 2px 0 0; font-size: clamp(20px, 1.9vw, 27px); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: var(--ink); }
@@ -316,8 +310,8 @@ button { font: inherit; color: inherit; }
   height: 14px;
   border-radius: 3px;
   overflow: hidden;
-  background: var(--card-2);
-  --gap-bg: var(--card);
+  background: var(--edge);
+  --gap-bg: var(--ground);
 }
 
 .vbar.is-thick { height: 22px; border-radius: 4px; }
@@ -335,7 +329,7 @@ button { font: inherit; color: inherit; }
 
 
 /* The 18 countries, by continent: a row is the way in. */
-.ba-list { padding: clamp(12px, 1.6vh, 16px) clamp(14px, 1.3vw, 20px) 8px; display: flex; flex-direction: column; min-height: 0; }
+.ba-list { display: flex; flex-direction: column; min-height: 0; }
 
 .ba-rows { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; margin-top: 8px; }
 
@@ -344,7 +338,7 @@ button { font: inherit; color: inherit; }
   align-items: baseline;
   gap: 10px;
   padding: 6px 0 3px;
-  border-bottom: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge-2);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.13em;
@@ -360,10 +354,10 @@ button { font: inherit; color: inherit; }
   grid-template-columns: minmax(104px, 150px) 44px minmax(0, 1fr) minmax(128px, 150px);
   align-items: center;
   gap: 10px;
-  width: 100%;
+  width: calc(100% + 16px);            /* the hover wash hangs out, the text aligns */
   min-height: 0;
   height: clamp(20px, 2.85vh, 30px);
-  margin: 0;
+  margin: 0 -8px;
   padding: 0 8px;
   border: 0;
   border-radius: var(--r-sm);
@@ -371,10 +365,10 @@ button { font: inherit; color: inherit; }
   text-align: left;
   cursor: pointer;
   transition: background-color 0.2s var(--ease);
-  --gap-bg: var(--card);
+  --gap-bg: var(--ground);
 }
 
-.ba-row:hover, .ba-row.is-hot { background: var(--card-2); --gap-bg: var(--card-2); }
+.ba-row:hover, .ba-row.is-hot { background: var(--wash); --gap-bg: var(--washed); }
 .ba-row .rn { font-size: 13px; font-weight: 600; color: var(--ink); min-width: 0; display: flex; align-items: center; gap: 8px; }
 .ba-row .nm { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ba-row .rn .mk { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 2px var(--card); }
@@ -388,7 +382,7 @@ button { font: inherit; color: inherit; }
 /* ─── A country ──────────────────────────────────────────────────── */
 
 .ba-country { grid-template-rows: auto minmax(0, 1fr) minmax(0, auto); grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
-.ba-chead { grid-column: 1 / -1; padding: clamp(10px, 1.4vh, 16px) clamp(14px, 1.3vw, 20px); display: grid; gap: clamp(8px, 1.2vh, 12px); }
+.ba-chead { grid-column: 1 / -1; display: grid; gap: clamp(8px, 1.2vh, 12px); }
 .ba-slope { grid-column: 1; grid-row: 2; }
 .ba-inside { grid-column: 2; grid-row: 2; }
 .ba-compare { grid-column: 1 / -1; grid-row: 3; }
@@ -404,20 +398,22 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 7px;
   height: 30px;
-  padding: 0 11px;
-  border: 1px solid var(--edge);
+  padding: 0 8px;
+  border: 0;
   border-radius: var(--r-sm);
-  background: var(--card);
+  background: transparent;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-2);
   cursor: pointer;
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.btn:hover { background: var(--card-2); border-color: var(--edge-2); color: var(--ink); }
+.btn:hover { background: var(--wash); color: var(--ink); }
+#c-back { margin-left: -8px; }
+.ba-steps { margin-right: -8px; }
 .btn svg { display: block; }
 .btn-ico { width: 30px; padding: 0; justify-content: center; }
 .ba-steps { display: inline-flex; align-items: center; gap: 6px; }
@@ -432,7 +428,7 @@ button { font: inherit; color: inherit; }
 .ba-svg text { font-family: var(--sans); }
 .ba-svg .ax { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; fill: var(--muted); text-transform: uppercase; }
 .ba-svg .ax-sub { font-size: 10px; font-weight: 500; fill: var(--muted); }
-.ba-svg .tick { stroke: var(--edge); stroke-width: 1; shape-rendering: crispEdges; }
+.ba-svg .tick { stroke: var(--edge-2); stroke-width: 1; shape-rendering: crispEdges; }
 .ba-svg .ln { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.2s var(--ease); }
 .ba-svg .lv { font-size: 11px; font-weight: 600; fill: var(--ink-2); }
 .ba-svg .rv { font-size: 12px; font-weight: 700; }
@@ -451,7 +447,7 @@ button { font: inherit; color: inherit; }
 .live .lrow { display: grid; grid-template-columns: minmax(124px, 152px) minmax(0, 1fr) 40px; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-2); }
 .live .lbar { height: 6px; border-radius: 0 2px 2px 0; background: var(--ink-2); transition: width 0.7s var(--ease); }
 .live .lv { text-align: right; font-weight: 600; color: var(--ink); }
-.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--edge); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); vertical-align: 1px; }
+.tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--wash); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); vertical-align: 1px; }
 
 /* Region and continent. */
 .cmp { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(5px, 0.8vh, 8px); margin-top: 10px; }
@@ -496,6 +492,8 @@ button { font: inherit; color: inherit; }
   .ba-view[aria-hidden="true"] { display: none; }
   .ba-rows { justify-content: flex-start; gap: 2px; }
   .ba-row { height: 32px; }
+  .ba { gap: 34px; }
+  .ba-view { row-gap: 34px; }
   .ba-plot { height: 300px; flex: 0 0 auto; }
 }
 

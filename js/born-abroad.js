@@ -119,6 +119,7 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const GROUND = [238, 240, 243];         // --ground: names are printed on it, not on a card
   const inkCache = {};
   function ink(hex) {
     if (inkCache[hex]) return inkCache[hex];
@@ -126,7 +127,7 @@
     let out = hex;
     for (let k = 0; k <= 18; k++) {
       const c = rgb.map((v) => Math.round(v * (1 - k * 0.05)));
-      if (contrast(c, [255, 255, 255]) >= 4.5) { out = "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); break; }
+      if (contrast(c, GROUND) >= 4.5) { out = "#" + c.map((v) => v.toString(16).padStart(2, "0")).join(""); break; }
     }
     return (inkCache[hex] = out);
   }
@@ -285,7 +286,7 @@
     C.forEach((c) => { (cont[c.continent] = cont[c.continent] || []).push(c); });
     const order = Object.keys(cont).sort((a, b) => cont[b].reduce((s, c) => s + c.n, 0) - cont[a].reduce((s, c) => s + c.n, 0));
     el.innerHTML = `
-      <header class="card ba-ahead">
+      <header class="ba-ahead">
         <div class="ba-ahead-top">
           <div>
             <h2><span style="color:${partyInk(gap.k)}">${esc(PARTY[gap.k].name)}</span> ${sg(gap.d)} ${T("points against the Spain-born, now", "puntos frente a los nacidos en España, hoy")}</h2>
@@ -300,7 +301,7 @@
         </div>
         <div class="pair" id="ov-pair"></div>
       </header>
-      <section class="card ba-list" aria-label="${T("The countries", "Los países")}">
+      <section class="ba-list" aria-label="${T("The countries", "Los países")}">
         <div class="ba-cap">
           <span class="lbl">${T(`The ${C.length} countries · decided vote`, `Los ${C.length} países · voto decidido`)}, ${esc(nowLabel())}</span>
           <span class="ba-key">${P7.map((k) => `<span><i class="sq" style="background:${PARTY[k].color}"></i>${PARTY[k].name}</span>`).join("")}</span>
@@ -360,7 +361,7 @@
     const el = document.createElement("div");
     el.className = "ba-view ba-country";
     el.innerHTML = `
-      <header class="card ba-chead">
+      <header class="ba-chead">
         <div class="ba-crow">
           <button type="button" class="btn" id="c-back">${icon(I_BACK)}${T("All countries", "Todos los países")}</button>
           <span class="ba-steps">
@@ -373,19 +374,19 @@
         <dl class="facts" id="c-facts"></dl>
       </header>
 
-      <figure class="card ba-card ba-slope" style="margin:0" aria-labelledby="c-slope-find">
+      <figure class="ba-card ba-slope" style="margin:0" aria-labelledby="c-slope-find">
         <h3 class="ba-find" id="c-slope-find">·</h3>
         <p class="ba-scope"><span>${T("From 23-J to now · vote by bloc", "Del 23-J a hoy · voto por bloques")}</span></p>
         <div class="ba-plot" id="c-slope"></div>
         <p class="ba-plotfoot" id="c-slope-foot"></p>
       </figure>
 
-      <figure class="card ba-card ba-inside" style="margin:0">
+      <figure class="ba-card ba-inside" style="margin:0">
         <figcaption class="ba-cap"><span class="lbl" id="c-inside-lbl">·</span><span class="ba-key">${esc(mon(D.meta.window.desde))} – ${esc(mon(D.meta.window.hasta))}</span></figcaption>
         <div class="ins" id="c-inside"></div>
       </figure>
 
-      <figure class="card ba-card ba-compare" style="margin:0" aria-labelledby="c-cmp-find">
+      <figure class="ba-card ba-compare" style="margin:0" aria-labelledby="c-cmp-find">
         <h3 class="ba-find" id="c-cmp-find">·</h3>
         <p class="ba-scope"><span>${T("Against its region and continent · decided vote", "Frente a su región y su continente · voto decidido")}, ${esc(nowLabel())}</span>
           <span class="ba-key">${P7.map((k) => `<span><i class="sq" style="background:${PARTY[k].color}"></i>${PARTY[k].name}</span>`).join("")}</span></p>

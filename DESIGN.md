@@ -798,14 +798,15 @@ width) and 420px (the nav stacks).
 **World 2, atlas.** One screen, no page scroll, at 1100px × 700px and above:
 `body` is a flex column (the rail, then the instrument), and the instrument is
 a two-column grid at 44:56 (`minmax(0, 44fr) minmax(0, 56fr)`) with a
-`clamp(14px, 1.6vw, 24px)` gap and a `clamp(14px, 1.7vw, 26px)` gutter. The left
+`clamp(22px, 3vw, 52px)` gap and a `clamp(14px, 1.7vw, 26px)` gutter. The left
 column is the title block, the globe at whatever height is left
 (`minmax(0, 1fr)`, the canvas sized to the smaller side of its box), and the
 legend. The right column holds two views stacked in the same place
 (`position: absolute; inset: 0`), only one of them shown, each a grid at a
-`clamp(8px, 1vh, 12px)` gap. The overview is a header card over the country
+`clamp(14px, 5vh - 18px, 34px)` row gap (34px once stacked) and a
+`clamp(24px, 2.8vw, 48px)` column gap. The overview is a header over the country
 list (`auto minmax(0, 1fr)`); the country view is a full-width header, then the
-slope and Inside cards side by side at 1.12:1, then the full-width comparison
+slope and Inside parts side by side at 1.12:1, then the full-width comparison
 (`auto minmax(0, 1fr) minmax(0, auto)`). Heights on that screen come from the
 viewport: a country row is `clamp(20px, 2.85vh, 30px)` tall and the rows spread
 to fill the card. Below 1100px wide or 700px high the page stops locking: the
@@ -874,9 +875,11 @@ a darker border under the pointer.
 and "The numbers" table frame rest on Lift; the tooltip floats on Lift Two;
 the follow row gains one soft underside shadow only once it is docked.
 
-**World 2's atlas is layered the same way, except for the globe.** Every panel
-card rests on Lift; the name pin over the globe and the tooltip float on Lift
-Two. The globe is not in a card: it stands on the ground, a white sphere with a
+**World 2's atlas has no cards.** Both halves are printed straight on the
+ground: the results on the right carry no panel, edge or shadow, and space alone
+separates one part from the next (Jimena's choice, 30 December 2026; where the
+atlas component notes below say "card", read a part of the page, not a box). Only
+the name pin over the globe and the tooltip float, on Lift Two. The globe stands on the ground, a white sphere with a
 soft floor shadow painted under it on the canvas, so it reads as an object
 resting on the page rather than as a picture inside a frame.
 
@@ -921,12 +924,11 @@ stands on the ground beside its card.
 
 *World 2, atlas*
 
-- **Lift** and **Lift Two** as above: resting cards; the name pin and the
-  tooltip.
+- **Lift Two** as above: the name pin and the tooltip. Nothing rests on Lift.
 - **Floor** (canvas, not CSS: a radial gradient of `rgba(16,24,40,0.13)` to
   `0.05` at 45% to clear, radius 0.85 of the globe's, squashed to 10% height and
   centred 1.07 radii below the globe's centre): the globe resting on the ground.
-  The same cool shadow colour as Lift, so the globe and the cards sit under one
+  The same cool shadow colour as Lift, so the globe and the pin sit under one
   light.
 - **Keylines** (not depth): a 2px white stroke round every globe marker and
   every slope point, and a 2px Card ring (`0 0 0 2px var(--card)`) round a
@@ -976,8 +978,8 @@ highlight, the tooltip, inline code). Bars are marks, not containers: a
 split-index bar rounds only its data end (2px on the 5px Year 1 and Year 2
 bars, 4px on the 15px Year 3 bar) and stays square where it starts at zero.
 
-The atlas keeps the two radii too: 12px on every card, 8px on what sits inside
-or floats small (the 30px buttons, a country row and its hover, the name pin,
+The atlas keeps only the 8px radius, having no cards: on what floats small or
+answers the pointer (the 30px buttons, a country row and its hover, the name pin,
 the tooltip). Its circles are points and the one round object: globe markers,
 the row's 8px marker dot (a circle because it repeats the globe's marker, while
 the party key beside it stays the 8px square at 2px radius), Madrid, the slope's
@@ -1393,25 +1395,26 @@ Venezuela; the hash follows the selection by `replaceState`).
   marker dot and the name at 13px/600 Ink, the interview count at 11.5px muted,
   a 10px stacked bar, and the largest move since 23-J (the bloc in its darkened
   ink at 700, the signed figure in Ink Two at 600). Hover or a hovered marker
-  takes the row to Card Two at 8px radius. A foot line at 11.5px muted says how
+  takes the row to a wash of Ink at 5% at 8px radius, hung 8px outside the text
+  so names and figures stay on the page's edges. A foot line at 11.5px muted says how
   the move is read.
 - **Country header:** "All countries" and the previous/next pair with its
   position (`3 / 18`) on one row, the country name with its region and
   continent, then six facts: Interviews, Decided voters, Naturalised, Mean age,
   Ideology (of 10) and Undecided.
-- **Buttons:** 30px tall, 8px radius, 1px Edge on Card, 11px/600 uppercase at
-  `0.12em` in Ink Two, a drawn 14px icon; hover goes to Card Two, Edge Two and
+- **Buttons:** 30px tall, 8px radius, no fill or border, 11px/600 uppercase at
+  `0.12em` in Ink Two, a drawn 14px icon; hover goes to a wash of Ink at 5% and
   Ink. The step buttons are 30px squares.
 
 ### Stacked vote bar *(World 2, atlas)*
 
 HTML rather than SVG, so a bar's segments tween in width (0.7s on the house
 easing) when the country changes. One flex row of seven segments in party
-order, on a Card Two track, clipped at a small radius (see Shapes): 14px by
+order, on an Edge track, clipped at a small radius (see Shapes): 14px by
 default, 22px thick for the row that matters most in its card (born abroad;
 the chosen country), 12px in the Inside card, 10px in a country row. Segments
 are separated by 2px drawn as an inset shadow in the row's own ground
-(`--gap-bg`: Card, or Card Two when the country row is hovered), the long
+(`--gap-bg`: Ground, or `#e3e5e8`, the washed ground, when the row is hovered), the long
 read's method. The row's name sits in a `minmax(96px, 150px)` column (wider in
 the Inside and comparison cards) at 12.5px/600 Ink with `n` in 11px muted, and
 an `indicative` pill where fewer than 40 decided voters stand behind it. Every
