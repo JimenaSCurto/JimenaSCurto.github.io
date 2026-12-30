@@ -363,9 +363,10 @@ drift. Look up the file first, then the rule.
 
 | World | Creative North Star | Files it governs |
 | --- | --- | --- |
-| 1 | **"The Night Edition"** | `index.html`; `css/styles.css`, `css/header.css`, `css/topic.css`, `css/topics/*.css`; `projects/01-congress.html`, `03-lady-macbeth.html`, `04-prado.html`, `06-cartel.html`, `07-electoral.html`, `08-philosophers.html` |
+| 1 | **"The Night Edition"** | `index.html`; `css/styles.css`, `css/header.css`, `css/topic.css`, `css/topics/*.css`; `projects/01-congress.html`, `03-lady-macbeth.html`, `04-prado.html`, `06-cartel.html`, `07-electoral.html` |
 | 2 | **"Reading Spanish Politics"** | `projects/02-spanish-politics.html` + `css/spanish-politics.css` + `js/spanish-politics.js`; `projects/02-keeping-up-with-the-surveys.html` + `css/surveys-29n.css` + `js/surveys-29n.js`; `projects/02-citizens-worries.html` + `css/citizens-worries.css` + `js/citizens-worries.js`; `projects/02-born-abroad.html` + `css/born-abroad.css` + `js/born-abroad.js`; `projects/02-who-votes.html` + `css/who-votes.css` + `js/who-votes.js`; `css/archivo.css` + `assets/fonts/archivo-latin.woff2`, `archivo-latin-ext.woff2` |
 | 3 | *Off the Record* (not documented here) | `projects/09-off-the-record.html`, `projects/09-off-the-record-tyler-the-creator.html`, `css/off-the-record.css` |
+| 4 | *Moral Drift* (not documented here; light, violet, Cormorant) | `projects/08-philosophers.html`, `css/moral-drift.css`, `js/moral-drift.js`, all written by `build/moral_drift.py` (see UPKEEP.md) |
 
 **World 1 — "The Night Edition."** A broadsheet printed on dark stock. The ground
 is near black, the paper has grain in it, hairlines behave like printer's rules,

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-es="España en antena · Jimena Sánchez Curto">Spain on Air · Jimena Sánchez Curto</title>
+  <meta name="description" content="85 Christmas and New Year speeches given in Spain, from Franco in 1936 to Felipe VI in 2026, read word by word: how they end, what they ask of God and of each other, and who belongs when they say “we”."
+        data-es-content="85 discursos de Navidad y Año Nuevo, de Franco en 1936 a Felipe VI en 2026, leídos palabra por palabra: cómo terminan, qué piden a Dios y a los demás, y quién cabe cuando dicen «nosotros».">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8A1020">
+  <link rel="preload" href="../assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/spain-on-air.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Site" data-es-aria="Sitio">
+    <a href="../index.html">Jimena Sánchez Curto</a><i aria-hidden="true">/</i>
+    <a href="02-spanish-politics.html" data-es="Leyendo la Política Española">Reading Spanish Politics</a>
+    <div data-sp-lang></div>
+  </nav>
+
+  <h1 class="title" id="title">
+    <span data-es="España">Spain</span>
+    <span data-es="en antena">on</span>
+    <span data-es="">Air</span>
+  </h1>
+  <p class="under" data-es="Los discursos de Navidad, 1936–2026">The Christmas speeches, 1936–2026</p>
+
+  <div class="tops">
+    <div><b>Franco</b> 1936–74</div>
+    <div><b>Juan Carlos I</b> 1975–2013
+      <p class="pick"><span data-es="Pon una palabra en el dial">Put a word on the dial</span><span id="sa-dialwords" role="group" aria-label="Word on the dial" data-es-aria="Palabra en el dial"></span></p></div>
+    <div><b>Felipe VI</b> 2014–26</div>
+  </div>
+
+  <div class="dial" id="dial">
+    <h2 class="headline" id="sa-headline" aria-live="polite"></h2>
+    <div class="needle" id="sa-needle" aria-hidden="true"></div>
+    <div class="cols" id="sa-cols" role="group" aria-label="Speeches, year by year" data-es-aria="Discursos, año a año"></div>
+  </div>
+
+  <div class="counts" id="sa-counts"></div>
+</header>
+
+<main>
+  <section class="band" id="farewell" aria-label="The farewell of the chosen year" data-es-aria="La despedida del año elegido">
+    <div class="b-year"><span id="sa-year" class="fit"></span></div>
+    <div class="b-text" id="sa-closing" aria-live="polite"></div>
+  </section>
+
+  <div class="bar" id="sa-bar">
+    <nav aria-label="Sections" data-es-aria="Secciones">
+      <a href="#endings" data-es="Despedidas">Farewells</a>
+      <a href="#meaning" data-es="Significados">Meanings</a>
+      <a href="#words" data-es="Palabras">Words</a>
+      <a href="#belonging" data-es="Pertenencia">Belonging</a>
+      <a href="#method" data-es="Método">Method</a>
+    </nav>
+    <button type="button" id="sa-archive" data-es="Los 85 discursos">All 85 speeches</button>
+  </div>
+
+  <section class="sec cream" id="endings">
+    <div class="head">
+      <h2 data-es="La última oración en una despedida fue en 1996.">The last prayer in a farewell was in 1996.</h2>
+      <p data-es-html="Ese año, Juan Carlos I se dirige a los extranjeros que viven en España y <b>pide a Dios que conceda a todos la felicidad</b>. Ningún discurso posterior termina con una petición a Dios. Aquí se ve qué contienen las últimas 60 palabras de cada uno.">That year Juan Carlos I greets the foreigners living in Spain and <b>asks God to grant everyone happiness</b>. No later speech closes with an appeal to God. This is what the last 60 words of each one contain.</p>
+    </div>
+    <div class="score" id="sa-score"></div>
+    <div class="three" id="sa-three"></div>
+  </section>
+
+  <section class="sec yellow" id="meaning">
+    <div class="head">
+      <h2 data-es="Nada ocupó por sí solo el lugar de la oración.">Nothing took the place of prayer on its own.</h2>
+      <p data-es="En Navidad, quienes hablan piden cada vez más que las personas cuiden unas de otras. Elige un tema y lee, en sus propias palabras, qué piden a Dios, al Estado y a los ciudadanos.">At Christmas, the speakers increasingly ask people to look after each other. Pick a theme and read, in their own words, what they ask of God, the state and citizens.</p>
+    </div>
+    <div class="god" id="sa-god"></div>
+    <div class="tabs" id="sa-themes" role="group" aria-label="Themes" data-es-aria="Temas"></div>
+    <div class="story" id="sa-story"></div>
+  </section>
+
+  <section class="sec red" id="words">
+    <div class="head">
+      <h2 data-es="«Patria» pasó de 220 menciones a ninguna.">“Patria” went from 220 mentions to none.</h2>
+      <p data-es="Comparado por cada mil palabras (los primeros discursos eran más largos)">Compared per thousand words (the earlier speeches were longer)</p>
+    </div>
+    <div class="duel">
+      <label class="a"><span data-es="Escribe una palabra">Type a Spanish word</span><input type="search" id="sa-first" maxlength="40" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="b"><span data-es="Escribe otra">Type another</span><input type="search" id="sa-second" maxlength="40" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <div class="tools">
+      <div class="chips" id="sa-presets" role="group" aria-label="Suggested comparisons" data-es-aria="Comparaciones sugeridas"></div>
+      <label><span data-es="Medida">Measure</span><select id="sa-mode"></select></label>
+      <label><span data-es="Periodo">Period</span><select id="sa-period"></select></label>
+    </div>
+    <p class="note" id="sa-pairnote" aria-live="polite"></p>
+    <div class="mirror"><div class="y" id="sa-y"></div><div class="plot" id="sa-plot" role="group" aria-label="Year by year" data-es-aria="Año a año"></div><div class="ruler" id="sa-trend-axis"></div></div>
+    <p class="key" data-es="Las dos palabras parten de los años: cuanto más larga la barra, más se dice.">Both words start from the years: the longer the bar, the more it is said.</p>
+    <div class="focus"><select id="sa-pick-trend" aria-label="Year to read" data-es-aria="Año que leer"></select><div id="sa-focus"></div></div>
+    <div class="rates" id="sa-rates"></div>
+    <p class="fine" id="sa-words-source"></p>
+  </section>
+
+  <section class="sec cream belong" id="belonging">
+    <div class="head">
+      <h2 data-es="Quién cabe en el «nosotros» cambia con quien habla.">Who counts as “we” changes with the speaker.</h2>
+      <p data-es="Alguien puede recibir una felicitación de Navidad, compartir un deber y seguir siendo llamado extranjero. Compara dónde traza cada uno los límites de la pertenencia.">A person can receive a Christmas greeting, share a duty and still be called a foreigner. Compare where each speaker draws the boundaries of belonging.</p>
+    </div>
+    <div class="tabs" id="sa-questions" role="group" aria-label="Belonging topics" data-es-aria="Temas de pertenencia"></div>
+    <div id="sa-reading"></div>
+  </section>
+
+  <section class="sec red" id="method">
+    <div class="head"><h2 data-es="Cómo se ha leído">How it was read</h2></div>
+    <dl class="defs" id="sa-method"></dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="02-spanish-politics.html"><span data-es="Volver a Leyendo la Política Española">Back to Reading Spanish Politics</span></a>
+  <a href="#top" data-es="Volver al dial">Back to the dial</a>
+</footer>
+
+<dialog id="sa-dialog" aria-labelledby="sa-dialog-h">
+  <header><h2 id="sa-dialog-h" data-es="Los discursos">The speeches</h2><button type="button" id="sa-close" aria-label="Close" data-es-aria="Cerrar"></button></header>
+  <div class="lib">
+    <div class="browse">
+      <input type="search" id="sa-query" maxlength="140" autocomplete="off" spellcheck="false">
+      <select id="sa-person" aria-label="Speaker" data-es-aria="Quién habla"></select>
+      <select id="sa-jump" aria-label="Choose a speech" data-es-aria="Elige un discurso"></select>
+      <div id="sa-found" role="status"></div>
+      <div id="sa-list"></div>
+    </div>
+    <div class="reader"><div id="sa-rbar"></div><div id="sa-text" lang="es" tabindex="0"></div></div>
+  </div>
+</dialog>
+
+<script src="../js/sp-i18n.js"></script>
+<script src="../js/spain-on-air.js"></script>
+</body>
+</html>

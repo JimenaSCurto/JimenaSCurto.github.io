@@ -262,13 +262,67 @@ function fillGroup(el, projects, animateIn, showEmpty) {
   projects.forEach((project, i) => el.appendChild(buildCard(project, i, animateIn, featured)));
 }
 
+// A Reading Politics card carries no picture: its country's flag is
+// painted into the card instead, as a ribbon down the left edge (in
+// the flag's true proportions), its colours as a soft diagonal sweep
+// from the far corner, and its emblem drawn as a line in the lower
+// corner. projects.json → "flag" names the country.
+const FLAGS = { es: true, ar: true };
+
+// Argentina's Sun of May, drawn as a line: a disc and 32 rays,
+// straight and wavy in turn, as on the flag.
+const SUN_OF_MAY = '<svg class="card-emblem" viewBox="-50 -50 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><circle r="15"/>' +
+  Array.from({ length: 32 }, (_, i) => {
+    const a = (i / 32) * Math.PI * 2, straight = i % 2 === 0, r1 = 19, r2 = straight ? 44 : 34;
+    const p = (r, t) => `${(r * Math.cos(t)).toFixed(2)},${(r * Math.sin(t)).toFixed(2)}`;
+    return straight
+      ? `<path d="M${p(r1, a)} L${p(r2, a)}"/>`
+      : `<path d="M${p(r1, a)} Q${p(28, a + 0.12)} ${p(r2, a)}"/>`;
+  }).join("") + "</svg>";
+
+// Spain's coat of arms, drawn as a line to match the sun: the royal
+// crown over a quartered shield (Castile's castle, León's lion, Aragon's
+// bars, Navarre's chains), Granada's pomegranate in the point, the
+// Bourbon oval at the centre, and the Pillars of Hercules either side
+// with their ribbon. A whisper of the real thing, not a reproduction.
+const SPAIN_ARMS = '<svg class="card-emblem" viewBox="-60 -62 120 124" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+  // crown
+  '<path d="M-17,-36 H17 M-16,-36 L-18,-44 Q-9,-49 0,-47 Q9,-49 18,-44 L16,-36 M-9,-46 Q-5,-38 -4,-36 M9,-46 Q5,-38 4,-36 M0,-47 V-36 M0,-47 V-54 M-3,-51 H3"/>' +
+  '<circle cx="-12" cy="-40" r="1"/><circle cx="0" cy="-41" r="1"/><circle cx="12" cy="-40" r="1"/>' +
+  // shield and its quarters
+  '<path d="M-21,-33 H21 V4 Q21,27 0,33 Q-21,27 -21,4 Z"/>' +
+  '<path d="M-21,-9 H21 M0,-33 V15 M-14,15 Q0,21 14,15"/>' +
+  // Castile: a castle
+  '<path d="M-16,-13 V-22 H-14 V-25 H-12.5 V-22 H-8.5 V-27 H-6.5 V-22 H-5 V-25 H-3.5 V-22 H-4 V-13 Z M-11.5,-13 V-17 Q-10,-19 -8.5,-17 V-13"/>' +
+  // León: a rampant lion, in brief
+  '<path d="M6,-13 L8,-18 Q7,-23 10,-26 Q13,-29 15,-26 Q17,-24 15,-22 L13,-21 Q15,-17 14,-13 M10,-20 L5,-21 M13,-13 L16,-15"/>' +
+  // Aragon: the bars
+  '<path d="M-17,-7 V15 M-12.5,-7 V17 M-8,-7 V18.5 M-3.5,-7 V19.5"/>' +
+  // Navarre: the chains
+  '<path d="M3,-6 H18 V13 H3 Z M3,-6 L18,13 M18,-6 L3,13 M10.5,-6 V13 M3,3.5 H18"/><circle cx="10.5" cy="3.5" r="2"/>' +
+  // Granada: the pomegranate
+  '<circle cx="0" cy="24.5" r="3.2"/><path d="M0,21.3 Q1.5,18.5 3.5,19"/>' +
+  // the Bourbon oval
+  '<ellipse cx="0" cy="-9" rx="6" ry="7.5"/><path d="M-2.5,-12 V-10 M0,-6.5 V-4.5 M2.5,-12 V-10"/>' +
+  // the Pillars of Hercules, crowned, with their ribbon
+  [-1, 1].map((k) => {
+    const x = 42 * k;
+    return `<path d="M${x - 4},-22 V28 M${x + 4},-22 V28 M${x - 7},-22 H${x + 7} M${x - 7},28 H${x + 7} M${x - 6},-25 H${x + 6}` +
+      ` M${x - 5},-25 L${x - 6},-31 Q${x},-34 ${x + 6},-31 L${x + 5},-25"/>` +
+      // The «Plus Ultra» banner, waving across the pillar as a band.
+      `<path d="M${x - 13},-1 Q${x - 6},-7 ${x},-1 Q${x + 6},5 ${x + 13},-1 M${x - 13},5 Q${x - 6},-1 ${x},5 Q${x + 6},11 ${x + 13},5 M${x - 13},-1 V5 M${x + 13},-1 V5"/>`;
+  }).join("") +
+  "</svg>";
+
 function buildCard(project, i, animateIn, featured = false) {
   const status = statusOf(project);
   const isSeries = project.type === "series";
+  const flag = isReadingPolitics(project) && FLAGS[project.flag] ? project.flag : null;
   // Every card starts as a plain block; it becomes a link only once
   // we know its page exists, so nobody ever lands on a 404.
   const card = document.createElement("div");
   card.className = `project-card status-${status}${isSeries ? " is-series" : ""}` +
+    (flag ? ` is-politics flag-${flag}` : "") +
     (isLocalOnly(project) ? " is-local" : "");
   card.style.viewTransitionName = "card-" + (project.slug || i);
   if (animateIn) {
@@ -307,11 +361,13 @@ function buildCard(project, i, animateIn, featured = false) {
     ${isLocalOnly(project) ? `<span class="card-local" title="${escapeHtml(
       galleryText("gallery.local.title", "On this Mac only. Not uploaded, not reachable from the web."))}">${
       galleryText("gallery.local", "Local only")}</span>` : ""}
-    <div class="card-thumb">
+    ${flag
+      ? `<span class="card-glow" aria-hidden="true"></span><span class="card-ribbon" aria-hidden="true"></span>${flag === "ar" ? SUN_OF_MAY : SPAIN_ARMS}`
+      : `<div class="card-thumb">
       <div class="card-thumb-fade"></div>
       <div class="card-cat-pill">${escapeHtml(project.catLabel)}</div>
-    </div>
-    <div class="card-seal" title="${statusLabel(status)}">${orbTag(status, 64)}</div>
+    </div>`}
+    <div class="card-seal" title="${statusLabel(status)}">${orbTag(status, flag ? 44 : 64)}</div>
     <div class="card-body">
       <div class="card-kicker">${isSeries ? "Topic · recurrent publication" : "Standalone article"}</div>
       <div class="card-num">${escapeHtml(project.num)}<span class="card-status">${statusLabel(status)}</span></div>
@@ -325,7 +381,7 @@ function buildCard(project, i, animateIn, featured = false) {
     </div>
   `;
 
-  setCover(card.querySelector(".card-thumb"), project);
+  if (!flag) setCover(card.querySelector(".card-thumb"), project);
   linkIfPageExists(card, project);
   return card;
 }

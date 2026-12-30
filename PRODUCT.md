@@ -96,7 +96,7 @@ Eight real projects, in varying states of completion:
 | 04 | idea | series | A Computational Analysis of el Museo del Prado |
 | 06 | completed | article | Simulations in Parallel: The case of a drug cartel |
 | 07 | idea | series | Electoral Analysis |
-| 08 | idea | series | Vectorizing Philosophers |
+| 08 | completed | article | Moral Drift |
 
 Also on hand: real survey data and build scripts (`build/surveys_29n.py`), a
 committed world map at `data/maps/world-110m.svg` (Natural Earth 1, one

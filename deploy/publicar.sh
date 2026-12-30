@@ -77,6 +77,8 @@ EXCLUDES=(
   --exclude-glob '.git/'
   --exclude-glob '.github/'
   --exclude-glob '.claude/'
+  --exclude-glob '.agents/'
+  --exclude-glob '.codex/'
   --exclude-glob '.impeccable/'
   --exclude-glob 'deploy/'
   --exclude-glob 'build/'

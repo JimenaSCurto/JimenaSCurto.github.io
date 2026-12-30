@@ -175,19 +175,7 @@
         <!-- status legend is inserted here by gallery.js -->
       </div>
 
-      <!-- Group 1 — highlighted projects. At most three, chosen by hand in
-           the admin ("highlighted" on a project row). Either type can be
-           highlighted, so this group mixes articles and topics. -->
-      <div class="work-group work-group-featured" hidden>
-        <h3 class="group-head">
-          <span class="group-title" data-i18n="work.group.highlighted">Highlighted Projects</span>
-          <span class="group-rule"></span>
-          <span class="group-count"></span>
-        </h3>
-        <div class="highlight-grid" id="highlight-grid"></div>
-      </div>
-
-      <!-- Group 2 — Reading Politics. One project per country, each a hub
+      <!-- Group 1 — Reading Politics. One project per country, each a hub
            of readings with its own branding. A row joins this group with
            "readingPolitics": true in data/projects.json; it then appears
            here and nowhere else on the page, highlighted or not. -->
@@ -200,7 +188,19 @@
         <div class="series-grid politics-grid" id="politics-grid"></div>
       </div>
 
-      <!-- Group 2 — future projects. Ideas and work still being built:
+      <!-- Group 2 — highlighted projects. At most three, chosen by hand in
+           the admin ("highlighted" on a project row). Either type can be
+           highlighted, so this group mixes articles and topics. -->
+      <div class="work-group work-group-featured" hidden>
+        <h3 class="group-head">
+          <span class="group-title" data-i18n="work.group.highlighted">Highlighted Projects</span>
+          <span class="group-rule"></span>
+          <span class="group-count"></span>
+        </h3>
+        <div class="highlight-grid" id="highlight-grid"></div>
+      </div>
+
+      <!-- Group 3 — future projects. Ideas and work still being built:
            anything not highlighted whose status is not "completed". -->
       <div class="work-group" hidden>
         <h3 class="group-head">
@@ -211,7 +211,7 @@
         <div class="series-grid" id="series-grid"></div>
       </div>
 
-      <!-- Group 3 — other projects. Everything finished that is not highlighted. -->
+      <!-- Group 4 — other projects. Everything finished that is not highlighted. -->
       <div class="work-group">
         <h3 class="group-head">
           <span class="group-title" data-i18n="work.group.standalone">Other Projects</span>

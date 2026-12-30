@@ -215,6 +215,33 @@ body.sp :focus-visible {
    with her baby sit in the middle band; the sky and the water give. */
 .sp-card[data-key="born-abroad"] .sp-plate img { object-position: 50% 45%; }
 
+/* Spain on Air: "patria" once per decade, as tall as it was said, lit as
+   a Christmas tree. The words stand on the card's own rule, right of its text, so the shade
+   gathers under the text and leaves their colour alone. */
+.sp-card[data-key="spain-on-air"] .sp-plate { background: #8a1020; overflow: hidden; }
+.sp-card[data-key="spain-on-air"] .sp-plate img { object-position: 100% 50%; transform-origin: 100% 80%; }
+.sp-card[data-key="spain-on-air"] .sp-scrim {
+  background:
+    linear-gradient(to top, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.72) 16%, rgba(8, 8, 9, 0) 31%),
+    radial-gradient(120% 130% at 0% 100%, rgba(8, 8, 9, 0.7) 0%, rgba(8, 8, 9, 0) 52%);
+}
+/* Between the phone and two columns it still lies down. */
+@media (min-width: 761px) and (max-width: 899px) {
+  .sp-readings .sp-card[data-key="spain-on-air"] .sp-plate { aspect-ratio: 2.5 / 1; }
+  .sp-card[data-key="spain-on-air"] .sp-card-line { max-width: 28ch; }
+}
+/* On a phone the labels take the top of the plate and the words stand
+   under them, on its lower edge. */
+@media (max-width: 760px) {
+  .sp-readings .sp-card[data-key="spain-on-air"] .sp-plate { aspect-ratio: 4 / 3; }
+  .sp-card[data-key="spain-on-air"] .sp-plate img {
+    position: absolute; left: 0; bottom: -15%; height: 80%; object-position: 86% 100%;
+  }
+}
+@media (max-width: 359px) {
+  .sp-card[data-key="spain-on-air"] .sp-plate img { height: 72%; bottom: -13%; }
+}
+
 /* David's drawing: the oath-taker on his table and the raised arms sit
    in the lower middle, so the crop keeps the floor and gives up the
    bare wall above. */

@@ -39,7 +39,8 @@
     "alt": "Pedro Sánchez, Alberto Núñez Feijóo and Santiago Abascal in a newsprint collage set against the Congreso and the Senado",
     "imgCredit": "Illustration: The Objective, generated with AI",
     "imgCreditUrl": "https://theobjective.com/elsubjetivo/opinion/2026-10-21/sanchez-dos-anos-articulo-daniel-capo/",
-    "readingPolitics": true
+    "readingPolitics": true,
+    "flag": "es"
   },
   {
     "num": "10",
@@ -73,7 +74,8 @@
       "images/10-intencion-de-voto-cover.webp",
       "images/10-intencion-de-voto-cover.webp.json",
       "js/ar-2027.js"
-    ]
+    ],
+    "flag": "ar"
   },
   {
     "num": "01",
@@ -110,16 +112,16 @@
   },
   {
     "num": "08",
-    "status": "idea",
-    "type": "series",
-    "highlighted": false,
+    "status": "completed",
+    "type": "article",
+    "highlighted": true,
     "series": "",
     "slug": "08-philosophers",
-    "title": "Moral Drift: Ethics, Word by Word",
-    "desc": "Diachronic embeddings over the canon of moral philosophy: how far a word like virtue, duty or the good has travelled, and which of them moved together.",
+    "title": "Moral Drift",
+    "desc": "How Aristotle, Kant and Nietzsche use the same moral words, and what a translator or a thin archive can do to the answer. Four findings, and a playground to test your own.",
     "cat": "nlp-literature",
     "catLabel": "NLP · Literature",
-    "tags": "Python · embeddings · diachronic",
+    "tags": "Python · word vectors · 2026",
     "img": "images/08-philosophers-cover.webp",
     "alt": "The Death of Socrates by Jacques-Louis David: Socrates reaches for the hemlock with one hand and points upward with the other, among his grieving friends",
     "imgCredit": "Jacques-Louis David, The Death of Socrates, 1787 · The Met",

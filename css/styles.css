@@ -1169,22 +1169,23 @@ a.card-credit:hover {
   cursor: help;
 }
 
-.project-card:not(.is-series) {
+/* Not inside Highlighted: that group gives every card its own shape. */
+.project-card:not(.is-series):where(:not(.highlight-grid *)) {
   aspect-ratio: 1 / 1;
 }
 
 /* In a square, the plate takes the top third and the text fills the
    rest; the description is clamped so every square ends level. */
-.project-card:not(.is-series) .card-thumb { height: 38%; min-height: 0; }
-.project-card:not(.is-series) .card-body { flex: 1; min-height: 0; padding-top: 18px; }
-.project-card:not(.is-series) .card-title { font-size: 23px; }
-.project-card:not(.is-series) .card-desc {
+.project-card:not(.is-series):where(:not(.highlight-grid *)) .card-thumb { height: 38%; min-height: 0; }
+.project-card:not(.is-series):where(:not(.highlight-grid *)) .card-body { flex: 1; min-height: 0; padding-top: 18px; }
+.project-card:not(.is-series):where(:not(.highlight-grid *)) .card-title { font-size: 23px; }
+.project-card:not(.is-series):where(:not(.highlight-grid *)) .card-desc {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.project-card:not(.is-series) .card-seal { top: auto; bottom: 62%; }
+.project-card:not(.is-series):where(:not(.highlight-grid *)) .card-seal { top: auto; bottom: 62%; }
 
 .project-card {
   --mx: 50%;
@@ -1917,4 +1918,103 @@ a.card-credit:hover {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ─── Reading Politics: the country, not a picture ───────────────────
+   The two cards in the Reading Politics group (gallery.js gives them
+   .is-politics and .flag-es / .flag-ar from projects.json → "flag")
+   carry no cover. The words take the whole card, which is only as tall
+   as they are, and the country is painted into the card's own ground:
+   a thin ribbon of its flag down the left edge, like the spine of a
+   bound edition, in the flag's true proportions and official colours,
+   and its colours as a soft diagonal sweep from the far corner. Each card
+   adds its emblem, drawn as a line, at a whisper: Argentina's Sun of May,
+   Spain's coat of arms. Written after the
+   topic-card rules and their breakpoints, with one more class, so it
+   wins at every width. */
+
+.project-card.is-series.is-politics {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.is-politics .card-body {
+  position: relative;
+  z-index: 1;
+  padding: 22px 26px 22px 34px;
+}
+
+.is-politics .card-kicker { margin-right: 84px; }
+/* The count and the latest reading share a line, which is most of the
+   height the card gives back. */
+.is-politics .series-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 22px; }
+.project-card.is-series.is-politics .card-title { padding-right: 0; font-size: 29px; }
+
+.project-card.is-series.is-politics .card-seal {
+  top: 18px;
+  right: 18px;
+  left: auto;
+  width: 64px;
+  height: 64px;
+  transform: none;
+}
+.project-card.is-series.is-politics:hover .card-seal { transform: rotate(-8deg) scale(1.04); }
+
+.is-politics .card-ribbon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 8px;
+}
+.flag-es .card-ribbon { background: linear-gradient(to right, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75% 100%); }
+.flag-ar .card-ribbon { background: linear-gradient(to right, #74acdf 0 33.4%, #ffffff 33.4% 66.6%, #74acdf 66.6% 100%); }
+
+.is-politics .card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+/* The sweep: the flag's colours as soft diagonal bands of light from the
+   top-right corner, each band in its own place (mixed, red and gold make
+   orange), fading out before the words. Spain's gold here is a touch
+   warmer than the official yellow, which sunk into near-black reads
+   olive; the ribbon keeps the official one. */
+.flag-es .card-glow {
+  background: linear-gradient(235deg,
+    rgba(170, 21, 27, 0.5) 0%, rgba(170, 21, 27, 0.34) 12%,
+    rgba(240, 168, 48, 0.24) 22%, rgba(240, 168, 48, 0.15) 36%,
+    rgba(170, 21, 27, 0.18) 46%, rgba(170, 21, 27, 0.06) 58%, transparent 70%);
+}
+.flag-ar .card-glow {
+  background: linear-gradient(235deg,
+    rgba(116, 172, 223, 0.42) 0%, rgba(116, 172, 223, 0.3) 12%,
+    rgba(255, 255, 255, 0.13) 22%, rgba(255, 255, 255, 0.08) 36%,
+    rgba(116, 172, 223, 0.16) 46%, rgba(116, 172, 223, 0.05) 58%, transparent 70%);
+}
+
+/* The emblem, drawn as a line in the lower corner at a whisper:
+   Argentina's Sun of May, Spain's coat of arms. */
+.is-politics .card-emblem {
+  position: absolute;
+  right: -62px;
+  bottom: -96px;
+  z-index: 0;
+  width: 220px;
+  height: 220px;
+  color: #f6b40e;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.flag-es .card-emblem { right: -30px; bottom: -58px; width: 200px; height: 200px; color: #f1bf00; opacity: 0.14; }
+
+@media (max-width: 680px) {
+  .is-politics .card-body { padding: 20px 22px 22px 30px; }
+  .project-card.is-series.is-politics .card-title { font-size: 25px; }
+  /* On a phone the emblem shrinks into the corner, clear of the words. */
+  .is-politics .card-emblem,
+  .flag-es .card-emblem { right: -34px; bottom: -48px; width: 140px; height: 140px; }
 }

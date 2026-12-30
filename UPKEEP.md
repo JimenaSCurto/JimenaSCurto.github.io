@@ -250,6 +250,15 @@ Highlighted, so a country never appears twice and never spends a highlight slot,
 and on the live site the group shows whatever the hubs' status.
 
 Today it holds **Reading Spanish Politics** and **Reading Argentine Politics**.
+
+**The two cards carry no picture.** In this group a card is painted in its country
+instead: a thin ribbon of the flag down the left edge (true proportions, official
+colours), the flag's colours as a soft diagonal sweep from the far corner, and its
+emblem drawn as a line in the lower corner (Argentina's Sun of May, Spain's coat of
+arms). It is driven by `"flag": "es"` / `"ar"` on the project row; `js/gallery.js`
+draws it and the end of `css/styles.css` styles it. A Reading Politics row with no
+`flag` falls back to the normal topic card with its cover. The cover pictures stay
+in use on the hubs, credited there.
 Both hubs are drawn by the same `js/spanish-politics.js` and
 `css/spanish-politics.css`; a hub names its own manifest on its mount
 (`<main id="sp" data-manifest="../data/topics/<slug>.json">`) and its country
@@ -267,7 +276,14 @@ snapshot is written by `build/voto_snapshot.py` from `data/eventos_voto.json` an
 from `data/eventos_2027.json`. `css/ar-reading.css` is no longer worn by any page; it
 stays on the local-only list so it is never published as a stray file. Their data lives outside this repo, in
 `~/Desktop/Portfolio/Reading Argentine Politics/data/encuestas.sqlite`.
-The Argentine project is marked **Local** until it is ready to publish.
+**The two cards carry no picture.** In this group a card is painted in its country
+instead: a thin ribbon of the flag down the left edge (true proportions, official
+colours), the flag's colours as a soft diagonal sweep from the far corner, and its
+emblem drawn as a line in the lower corner (Argentina's Sun of May, Spain's coat of
+arms). It is driven by `"flag": "es"` / `"ar"` on the project row; `js/gallery.js`
+draws it and the end of `css/styles.css` styles it. A Reading Politics row with no
+`flag` falls back to the normal topic card with its cover. The cover pictures stay
+in use on the hubs, credited there.
 
 ### The two project types
 
@@ -365,7 +381,7 @@ An empty one costs the reader nothing, so declare the shape of a topic on day on
 |---|---|---|
 | `map` | Electoral Analysis | A world map. Countries with a section are coloured; hovering one says what is in it. |
 | `roads` | Museo del Prado | Seven routes curving out of one origin to seven plates. |
-| `branches` | Vectorizing Philosophers | Three cards, each with its own schematic drift figure. |
+| `branches` | Nobody today (Moral Drift until 30 December 2026) | Three cards, each with its own schematic drift figure. |
 | `chamber` | Mapping the Rhetoric | *No gateway* — the categories are the page. The hemicycle is the background. |
 
 > **Reading Spanish Politics is not in this table.** It does not use the topic
@@ -681,8 +697,8 @@ covers) and the *Lady Macbeth* charts are Jimena's own and carry no credit.
 silently is the one failure worth making impossible to miss. A `.svg` cover is
 assumed to be drawn here and is never asked for a credit.
 
-Every cover in *Reading Spanish Politics* is borrowed and credited, on its card and
-in the hub's *Pictures* list:
+Every cover in *Reading Spanish Politics* but one is borrowed and credited, on its card
+and in the hub's *Pictures* list (*Spain on Air* is drawn here, by its build script):
 
 - the topic's own: The Objective's (AI-generated, from Daniel Capó's column);
 - *Keeping up with the Surveys*: a collage by **Mario Trigo** over a photograph by
@@ -751,9 +767,13 @@ projects/02-who-votes.html                 the fourth reading
   css/archivo.css
   css/who-votes.css                        the dashboard's light, a long read
   js/who-votes.js                          reads data/spain/who-votes.json
+
+projects/02-spain-on-air.html              the fifth reading
+  css/spain-on-air.css                     its whole look, its own typeface (Anybody) included
+  js/spain-on-air.js                       reads data/spain/spain-on-air.json
 ```
 
-All five also load `js/sp-i18n.js` and `css/sp-lang.css`: the EN / ES switch at
+All six also load `js/sp-i18n.js` and `css/sp-lang.css`: the EN / ES switch at
 the right of each page's top bar (see TASK 10).
 
 One face (**Archivo**, variable, served from `assets/fonts/`), two lights: the hub
@@ -937,6 +957,85 @@ python3 build/who_votes_29n.py             # write the snapshot and the plate
 The page follows one party at a time; `02-who-votes.html#vox` opens it following VOX. With
 no link it follows the largest electorate in Year 3. Every heading and fact is a rule over
 the data (in `js/who-votes.js`), so a rebuilt snapshot rewrites them itself.
+
+---
+
+## The Christmas speeches (Spain on Air)
+
+*Spain on Air* / *España en antena* reads one file, written by
+**`build/spain_on_air.py`**; its cover is drawn from that file by **`build/spain_on_air_cover.py`**:
+
+```
+data/spain/spain-on-air.json         for the 85 speeches: source and recording links, farewell,
+                                     quoted passages and word counts (never the full texts),
+                                     and the label given to each «Dios», «fe» and «proteger»
+images/02-spain-on-air-cover.svg     the cover: "patria" once per decade, each as tall as
+                                     its number of mentions
+```
+
+```bash
+python3 build/spain_on_air.py path/to/edition.json
+python3 build/spain_on_air_cover.py      # redraws the cover; needs: pip install fonttools brotli
+```
+
+Since 30 December 2026 the words are green, with lights wound round them and a star, as a Christmas
+tree (same script). The yellow version is in `raw/spain-on-air/cover-before-tree/`, on this Mac only.
+
+An alternative cover ("patria" as a radio signal, one bar per speech) was drawn on 30 December 2026
+and not used. Its four files are in `raw/spain-on-air/cover-signal-alternative/`, on this Mac only.
+
+`edition.json` is the frozen export of the speeches analysis (studio/edition.json in its own
+folder, outside this repo) and ends in 2025. Later speeches live in **`raw/spain-on-air/later.json`**
+(2026 so far; `raw/` is neither committed nor uploaded): add the new one there, with its text, links and the four farewell flags, and run the
+build; `LAST` and `SPANS` at the top of `js/spain-on-air.js` move with it.
+
+**The full texts are not published** (Jimena, 26 December 2026): their reuse rights are unclear, and
+she is asking the Casa Real about the 52 royal ones. The build keeps the 60-word farewells, the
+sentences around the quotations in `js/spain-on-air.js` and a count of every word, so **run it again
+after changing a quotation** or adding a phrase to `PAIRS`.
+
+Rates and charts are computed in the browser from those counts, but the findings and the interpretation are written by hand in
+`js/spain-on-air.js` and in the page, each as an English and Spanish pair, so **adding a year
+means rereading those sentences**, and the 85 and 196,441 in the hub's manifest.
+
+Speeches and quotations stay in Spanish in both versions. On the English page each selected
+quotation carries a translation, kept in `EN` at the top of `js/spain-on-air.js`: a new
+quotation needs its line there.
+
+**The look** (chosen by Jimena, 30 December 2026): bordeaux red is Franco, yellow is Juan Carlos I,
+cream is Felipe VI, and near-black is the needle and the year it is tuned to. The words on the dial
+and their headlines are in `DIAL` at the top of `js/spain-on-air.js`. The version before this one is
+in `raw/spain-on-air/before-redesign/`.
+
+---
+
+## Moral Drift (the philosophers project)
+
+*Moral Drift* (`projects/08-philosophers.html`) replaced the old topic shell on 30 December 2026.
+The finished product is **one HTML file kept outside this repo**, in
+`~/Desktop/Portfolio/Vector Philosophy/Moral-Drift.html`, with its own `README.md` and `HANDOFF.md`.
+Change the study there, rebuild it there (`python3 presentation/build.py`), then bring it here with:
+
+```bash
+python3 build/moral_drift.py
+```
+
+That script only reads the product. It writes the page, `css/moral-drift.css`, `js/moral-drift.js`,
+`data/moral-drift/study.js`, `images/moral-drift/portraits.webp` and the Cormorant files in
+`assets/fonts/`. **Do not edit those by hand.** What the portfolio adds is in the script: the shared
+header (which scrolls away; the study's own bar stays), the opening question, the *About* section
+with its three bars, the prev/next bar, share links that always name the public address, and no em
+dashes in the interface (quotations keep theirs). It stops with a message if the product has changed
+in a place it relies on.
+
+- Its row in `data/projects.json` is an **article**, **completed** and **highlighted** (Jimena,
+  30 December 2026). It takes the third and last highlight slot.
+- `data/topics/08-philosophers.json`, `css/topics/08-philosophers.css` and `js/topics/branches.js`
+  belonged to the old page and nothing loads them now. They are kept as a way back.
+- The page says that the German alignment was made with Claude and has no independent reader yet.
+  Keep that until someone has reviewed it.
+- The three English books and Semple's Kant are long out of copyright; sources are named under
+  *Sources & method*. The portraits are AI-generated and the page says so.
 
 ---
 

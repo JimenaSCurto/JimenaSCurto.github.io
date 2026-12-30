@@ -34,7 +34,7 @@
     },
     {
       "k": "Readings",
-      "v": "04"
+      "v": "05"
     },
     {
       "k": "Cadence",
@@ -327,6 +327,53 @@
         ],
         "coverCredit": "Norman Rockwell, Breakfast Table Political Argument, 1948 · © SEPS"
       }
+    },
+    {
+      "key": "spain-on-air",
+      "label": "Spain on Air",
+      "full": "Christmas and New Year speeches by one dictator and two kings, read word by word",
+      "color": "#a92a1b",
+      "color2": "#f6cfa4",
+      "note": "Closed reading",
+      "blurb": "85 Christmas and New Year speeches by Franco, Juan Carlos I and Felipe VI, from 1936 to 2026. When the prayers stop, what is asked of God, the state and citizens, which words rise and fall, and who belongs when a leader says “we”. Any word can be searched, and every speech links to its full text.",
+      "page": "02-spain-on-air",
+      "cover": "images/02-spain-on-air-cover.svg",
+      "coverAlt": "The word “patria” in green on a dark red field, once per decade from the 1930s, each as tall as the number of times it was said: tallest in the 1950s, shrinking to a sliver in the 2000s, then nothing. A string of lights winds around the words and a star tops them, so they read as a Christmas tree",
+      "coverCredit": "“Patria”, as tall as it was said each decade",
+      "facts": [
+        {
+          "k": "Window",
+          "v": "1936 – 2026"
+        },
+        {
+          "k": "Speeches",
+          "v": "85"
+        },
+        {
+          "k": "Words",
+          "v": "196,441"
+        }
+      ],
+      "es": {
+        "label": "España en antena",
+        "full": "Los discursos de Navidad y Año Nuevo de un dictador y dos reyes, palabra a palabra",
+        "note": "Lectura cerrada",
+        "blurb": "85 discursos de Navidad y Año Nuevo de Franco, Juan Carlos I y Felipe VI, de 1936 a 2026. Cuándo se acaban las oraciones, qué se pide a Dios, al Estado y a los ciudadanos, qué palabras suben y bajan, y quién cabe cuando un líder dice «nosotros». Se puede buscar cualquier palabra, y cada discurso enlaza a su texto completo.",
+        "coverAlt": "La palabra «patria» en verde sobre un campo rojo oscuro, una vez por década desde los años treinta, tan alta como las veces que se dijo: la mayor en los cincuenta, apenas una línea en los dos mil y después nada. Una guirnalda de luces rodea las palabras y una estrella las corona, como un árbol de Navidad",
+        "coverCredit": "«Patria», tan alta como se dijo cada década",
+        "facts": [
+          {
+            "k": "Periodo"
+          },
+          {
+            "k": "Discursos"
+          },
+          {
+            "k": "Palabras",
+            "v": "196.441"
+          }
+        ]
+      }
     }
   ],
   "publications": [
@@ -368,6 +415,16 @@
       "status": "completed",
       "date": "2026",
       "section": "who-votes",
+      "category": "closed"
+    },
+    {
+      "slug": "02-spain-on-air",
+      "num": "05",
+      "title": "Spain on Air",
+      "desc": "85 Christmas and New Year speeches, from Franco to Felipe VI, read word by word.",
+      "status": "completed",
+      "date": "2026",
+      "section": "spain-on-air",
       "category": "closed"
     }
   ],
