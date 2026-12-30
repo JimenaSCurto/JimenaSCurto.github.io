@@ -11,7 +11,9 @@
        updated, check they are still true.
 
    A click anywhere on an edition opens the country's hub; each story
-   at the foot of the paper opens its own reading.
+   at the foot of the paper opens its own reading. With a mouse, the
+   sheet under the pointer straightens, lifts and leans after it, and
+   a label at the cursor says what a click would open.
 
    gallery.js calls politicsPress.render(el, projects). The chart is
    drawn twice at the same place: once in light on the page, once in
@@ -56,7 +58,7 @@
   function worries(D, vw, small) {
     const last = D.series.length - 1;
     const rows = D.worries.map((w) => ({ w, v: D.series.map((s) => s.v[w.k]) })).sort((a, b) => b.v[last] - a.v[last]);
-    const gap = small ? 13 : 19, k = small ? 2.5 : 3.9;
+    const gap = small ? 13 : 14, k = small ? 2.5 : 2.2;
     const W = small ? vw : vw - 250;
     const top = Math.max(...rows[0].v) * k + 14, H = top + rows.length * gap;
     const xs = timeScale(D.series.map((s) => s.date), W);
@@ -78,7 +80,7 @@
 
   // Argentina: two lines and the distance between them, one thread at a time.
   function gapChart(D, vw, small) {
-    const A = D.trend.lla, B = D.trend.per, H = small ? 210 : 330, step = small ? 6 : 10;
+    const A = D.trend.lla, B = D.trend.per, H = small ? 210 : 200, step = small ? 6 : 10;
     const all = A.concat(B).map((r) => r.v), lo = Math.min(...all) - 0.7, hi = Math.max(...all) + 1;
     const y = (v) => H - ((v - lo) / (hi - lo)) * H;
     const xs = timeScale(A.map((r) => r.date), vw);
@@ -118,8 +120,9 @@
     };
     const chart = D && CHARTS[E.chart] ? CHARTS[E.chart](D, vw, small) : null;
     const hub = page(project.slug);
+    const open = `${T("Open", "Abrir")} ${project.flag === "ar" ? T("the Argentine edition", "la edición argentina") : T("the Spanish edition", "la edición española")}`;
     const layer = (kind, inner, extra = "") => `<div class="pp-layer pp-${kind}" aria-hidden="true" style="height:${chart.H}px"><svg width="${chart.W}" height="${chart.H}">${inner}</svg>${extra}</div>`;
-    return `<article class="pp-run pp-run-${project.flag}">
+    return `<article class="pp-run pp-run-${project.flag}" data-open="${esc(open)}">
       <a class="pp-area" href="${hub}" tabindex="-1" aria-hidden="true"></a>
       <div class="pp-paper">
         <h4 class="pp-title"><a href="${hub}"><small>${esc(say(E.kicker))}</small> <span>${esc(say(E.name))}</span></a></h4>
@@ -128,10 +131,10 @@
         <p class="pp-deck">${esc(say(E.lead.deck))}</p>
         <div class="pp-slot" style="height:${chart ? chart.H : 0}px"></div>
         <div class="pp-stories">${E.stories.map((st) => `<a class="pp-story" href="${page(st.page)}">
-          <span class="pp-kicker">${esc(label(sec(st.page)))}</span>
+          <span class="pp-kicker">${esc(label(sec(st.page)))}<i class="pp-go" aria-hidden="true">→</i></span>
           <span class="pp-story-head">${esc(say(st.headline))}</span>
           <span class="pp-fact">${esc(fact(st))}</span></a>`).join("")}</div>
-        <a class="pp-more" href="${hub}">${T("Open", "Abrir")} ${esc(project.flag === "ar" ? T("the Argentine edition", "la edición argentina") : T("the Spanish edition", "la edición española"))} <span class="arrow">→</span></a>
+        <a class="pp-more" href="${hub}">${esc(open)} <span class="arrow">→</span></a>
       </div>
       ${chart ? layer("light", chart.light, chart.ends) + layer("ink", chart.ink) + `<p class="pp-big">${chart.big}</p>` : ""}
     </article>`;
@@ -140,16 +143,82 @@
 
   // Lay both drawings over the gap left for them, and cut the ink one
   // to the four corners of the tilted sheet.
+  const sheets = new WeakMap();
   function fit(root) {
     root.querySelectorAll(".pp-run").forEach((run) => {
       const paper = run.querySelector(".pp-paper"), slot = run.querySelector(".pp-slot"), ink = run.querySelector(".pp-ink");
-      if (!ink) return;
       const top = paper.offsetTop + slot.offsetTop;
       run.querySelectorAll(".pp-layer").forEach((l) => { l.style.top = top + "px"; });
-      const a = (parseFloat(getComputedStyle(paper).getPropertyValue("--tilt")) || 0) * Math.PI / 180;
-      const w = paper.offsetWidth / 2, h = paper.offsetHeight / 2, cx = paper.offsetLeft + w, cy = paper.offsetTop + h - top;
-      ink.style.clipPath = `polygon(${[[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) =>
-        `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)}px ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}px`).join(",")})`;
+      const w = paper.offsetWidth / 2, h = paper.offsetHeight / 2;
+      const old = sheets.get(run) || { turn: 0, lift: 0 };
+      sheets.set(run, Object.assign(old, {
+        paper, ink, w, h, cx: paper.offsetLeft + w, cy: paper.offsetTop + h - top,
+        tilt: parseFloat(getComputedStyle(paper).getPropertyValue("--tilt")) || 0,
+      }));
+      pose(old);
+    });
+  }
+
+  // Turn and lift one sheet. The cut of the ink drawing goes with it, so
+  // the lines keep changing colour exactly at the edge of the paper.
+  function pose(s) {
+    s.paper.style.setProperty("--turn", s.turn.toFixed(3) + "deg");
+    s.paper.style.setProperty("--lift", s.lift.toFixed(2) + "px");
+    if (!s.ink) return;
+    const a = (s.tilt + s.turn) * Math.PI / 180, { w, h, cx } = s, cy = s.cy + s.lift;
+    s.ink.style.clipPath = `polygon(${[[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) =>
+      `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)}px ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}px`).join(",")})`;
+  }
+
+  // ── Under the mouse ──────────────────────────────────────────────
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  let tag = null;
+  function hover(root) {
+    if (tag) tag.classList.remove("is-on");
+    if (still || !mouse.matches) return;
+    if (!tag) {
+      tag = document.createElement("div");
+      tag.className = "pp-tag";
+      tag.setAttribute("aria-hidden", "true");
+      document.body.appendChild(tag);
+    }
+    root.querySelectorAll(".pp-run").forEach((run) => {
+      let turn = 0, lift = 0, frame = 0;
+      const step = () => {
+        const s = sheets.get(run);
+        frame = 0;
+        if (!s || !run.isConnected) return;
+        s.turn += (turn - s.turn) * 0.14;
+        s.lift += (lift - s.lift) * 0.14;
+        const done = Math.abs(turn - s.turn) < 0.004 && Math.abs(lift - s.lift) < 0.05;
+        if (done) { s.turn = turn; s.lift = lift; }
+        pose(s);
+        if (!done) frame = requestAnimationFrame(step);
+      };
+      const go = () => { if (!frame) frame = requestAnimationFrame(step); };
+      run.addEventListener("pointermove", (e) => {
+        const s = sheets.get(run);
+        if (e.pointerType !== "mouse" || !s) return;
+        const story = e.target.closest(".pp-story");
+        const x = Math.max(-1, Math.min(1, (e.clientX - run.getBoundingClientRect().left - s.cx) / s.w));
+        turn = -s.tilt + x * 0.7;
+        lift = -12;
+        run.classList.add("is-over");
+        run.classList.toggle("on-story", !!story);
+        tag.textContent = (story ? T("Read this one", "Leer esta") : run.dataset.open) + " →";
+        tag.classList.toggle("is-ar", run.classList.contains("pp-run-ar"));
+        // Beside the pointer, and on its other side near the right edge.
+        const wide = tag.offsetWidth, flip = e.clientX + 22 + wide > document.documentElement.clientWidth;
+        tag.style.translate = `${e.clientX + (flip ? -wide - 16 : 22)}px ${e.clientY + 20}px`;
+        tag.classList.add("is-on");
+        go();
+      });
+      run.addEventListener("pointerleave", () => {
+        turn = lift = 0;
+        run.classList.remove("is-over", "on-story");
+        tag.classList.remove("is-on");
+        go();
+      });
     });
   }
 
@@ -194,6 +263,7 @@
     mount.style.setProperty("--pp-vw", vw + "px");
     mount.innerHTML = parts.join("");
     fit(mount);
+    hover(mount);
     animate(mount);
     if (document.fonts) document.fonts.ready.then(() => fit(mount));
     if (window.ResizeObserver) {

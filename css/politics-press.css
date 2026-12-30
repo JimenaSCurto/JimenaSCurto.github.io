@@ -11,7 +11,7 @@
 
 .politics-press {
   --pp-side: max(var(--gutter), calc(var(--pp-vw, 100vw) / 2 - var(--max) / 2 + var(--gutter)));
-  --pp-width: min(800px, calc(var(--pp-vw, 100vw) * 0.57));
+  --pp-width: min(640px, calc(var(--pp-vw, 100vw) * 0.5));
   position: relative;
   width: var(--pp-vw, 100vw);
   margin-left: calc(50% - var(--pp-vw, 100vw) / 2);
@@ -20,7 +20,7 @@
 }
 
 .pp-run { position: relative; }
-.pp-run + .pp-run { margin-top: 72px; }
+.pp-run + .pp-run { margin-top: 60px; }
 
 .pp-paper {
   --tilt: -1.6deg;
@@ -34,8 +34,9 @@
   margin-left: var(--pp-side);
   background: #efe6d3;
   color: #1b1714;
-  transform: rotate(var(--tilt));
+  transform: translateY(var(--lift, 0px)) rotate(calc(var(--tilt) + var(--turn, 0deg)));   /* --lift, --turn: the script, under the mouse */
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.35s;
   font-family: var(--serif);
 }
 .pp-run-ar .pp-paper {
@@ -55,7 +56,7 @@
   margin: 0;
   padding: 3.6cqw 5cqw 3.8cqw;
   background: var(--band);
-  border-bottom: 6px solid var(--edge-rule);
+  border-bottom: 5px solid var(--edge-rule);
   color: #fffaf0;
   font: 800 10.6cqw/0.95 "Archivo", system-ui, sans-serif;
   letter-spacing: -0.035em;
@@ -82,7 +83,7 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.pp-deck { margin-top: 12px; margin-bottom: 14px; font-size: 21px; line-height: 1.35; font-weight: 500; }
+.pp-deck { text-wrap: balance; margin-top: 12px; margin-bottom: 12px; font-size: 18px; line-height: 1.35; font-weight: 500; }
 
 .pp-stories {
   display: grid;
@@ -90,25 +91,56 @@
   margin-top: 16px;
   border-top: 2px solid #1b1714;
 }
-.pp-story { display: block; padding: 14px 18px 16px 0; }
+.pp-story { display: block; padding: 11px 16px 13px 0; }
 .pp-story:first-child { grid-column: 1 / -1; padding-right: 0; }
-.pp-story:nth-child(odd):not(:first-child) { padding: 14px 0 16px 20px; border-left: 1px solid rgba(27, 23, 20, 0.35); }
+.pp-story:nth-child(odd):not(:first-child) { padding: 11px 0 13px 16px; border-left: 1px solid rgba(27, 23, 20, 0.35); }
 .pp-story:nth-child(n + 2) { border-top: 1px solid rgba(27, 23, 20, 0.35); }
 .pp-kicker { display: block; font: 500 13px/1.4 var(--mono); color: var(--spot); }
-.pp-story-head { display: block; margin: 6px 0 5px; font: 800 24px/1.12 "Playfair Display", Georgia, serif; text-wrap: balance; }
-.pp-fact { display: block; font-size: 17px; line-height: 1.3; font-weight: 500; }
+.pp-story-head { display: block; margin: 4px 0 4px; font: 800 20px/1.14 "Playfair Display", Georgia, serif; text-wrap: balance; }
+.pp-fact { display: block; font-size: 16px; line-height: 1.3; font-weight: 500; }
 .pp-more {
   display: block;
-  padding: 14px 0 20px;
+  padding: 11px 0 16px;
   border-top: 1px solid rgba(27, 23, 20, 0.35);
   text-align: right;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
 }
 .pp-paper a:hover :is(span:not(.arrow, .pp-kicker, .pp-fact)),
 .pp-more:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .pp-paper a:focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; }
 .pp-title a:focus-visible { outline-color: #fffaf0; }
+
+/* Under the mouse: the sheet comes up off the page (js), a label follows
+   the cursor, and a story takes the colour of its edition. */
+.pp-run.is-over .pp-paper { box-shadow: 0 46px 90px rgba(0, 0, 0, 0.75); }
+.pp-run.is-over:not(.on-story) .pp-title span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.pp-go { float: right; font-style: normal; transition: transform 0.25s; }
+.pp-more .arrow { display: inline-block; transition: transform 0.25s; }
+.pp-story { transition: background-color 0.2s, box-shadow 0.2s; }
+@media (hover: hover) {
+  .pp-story:hover { background-color: var(--band); box-shadow: 0 0 0 1px var(--band), inset 0 -4px 0 var(--edge-rule); color: #fffaf0; }
+  .pp-story:hover .pp-kicker { color: #fffaf0; }
+  .pp-story > * { transition: transform 0.25s; }
+  .pp-story:hover > * { transform: translateX(8px); }
+  .pp-story:hover .pp-go { transform: translateX(-14px); }
+  .pp-run.is-over:not(.on-story) .pp-more .arrow { transform: translateX(5px); }
+}
+.pp-tag {
+  position: fixed; left: 0; top: 0; z-index: 60;
+  padding: 9px 14px;
+  background: #f1bf00; color: #1b1714;
+  font: 500 14px/1.2 var(--mono); white-space: nowrap;
+  pointer-events: none;
+  opacity: 0; scale: 0.85; transform-origin: 0 0;
+  transition: opacity 0.18s, scale 0.18s;
+}
+.pp-tag.is-ar { background: #9ccbef; }
+.pp-tag.is-on { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pp-paper, .pp-story, .pp-story > *, .pp-go, .pp-more .arrow { transition: none; }
+  .pp-story:hover > *, .pp-story:hover .pp-go { transform: none; }
+}
 
 /* The chart, twice: light on the page, ink on the sheet. */
 .pp-layer { position: absolute; left: 0; width: 100%; pointer-events: none; }
@@ -118,13 +150,13 @@
 .pp-ends span { position: absolute; transform: translateY(-50%); white-space: nowrap; font: 400 13px var(--mono); color: #b9a08f; }
 .pp-ends { position: absolute; top: 0; }
 .pp-ends b { font-weight: 400; color: #e08a72; }
-.pp-ends .is-lead { font: italic 500 30px var(--serif); color: #ffcf4d; }
+.pp-ends .is-lead { font: italic 500 26px var(--serif); color: #ffcf4d; }
 
 .pp-big {
   position: absolute;
   z-index: 0;
-  top: 70px;
-  left: calc(var(--pp-side) + var(--pp-width) + 68px);
+  top: 56px;
+  left: calc(var(--pp-side) + var(--pp-width) + 60px);
   margin: 0;
   font: 400 16px/1.6 var(--mono);
   color: var(--text-2);
@@ -132,13 +164,13 @@
 .pp-big b {
   display: block;
   margin-bottom: 18px;
-  font: italic 400 clamp(92px, 10.4vw, 150px)/0.9 var(--serif);
+  font: italic 400 clamp(80px, 8.6vw, 124px)/0.9 var(--serif);
   letter-spacing: -0.03em;
   color: #ffcf4d;
 }
 .pp-run-ar .pp-big { left: calc(var(--pp-side) + 4px); }
-.pp-run-ar .pp-big b { font-size: clamp(56px, 6.1vw, 88px); color: #b48cf2; }
-@media (min-width: 901px) { .pp-run-ar .pp-slot { margin-top: -110px; } }
+.pp-run-ar .pp-big b { font-size: clamp(52px, 5.2vw, 76px); color: #b48cf2; }
+@media (min-width: 901px) { .pp-run-ar .pp-slot { margin-top: -84px; } }
 
 /* Drawn once, on first sight. */
 .will-draw .pp-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -176,3 +208,69 @@
 .has-press + .work-group-featured::before,
 .has-press + .work-group-featured::after { content: none; }
 .has-press + .work-group-featured .group-title { color: var(--text); }
+
+/* ── Short on a computer ─────────────────────────────────────────
+   Every paper gives back the height it can: name and hub link share the
+   band, the chart starts beside the words it has room for, a story's
+   name and count share a line, and the Argentine sheet comes up beside
+   the end of the Spanish one (--overlap). The whole pair then fits in
+   little more than one screen, from 1200px up. Phones keep the stacked layout. */
+@media (min-width: 901px) {
+  .politics-press { padding: 8px 0 14px; }
+  .pp-run + .pp-run { margin-top: 40px; }
+
+  .pp-paper { --tilt: -1.2deg; padding-bottom: 6px; }
+  .pp-run-ar .pp-paper { --tilt: 1deg; }
+  .pp-title { padding: 13px 5cqw 13px; border-bottom-width: 5px; font-size: 9.4cqw; }
+  .pp-title small { font-size: 22px; margin-bottom: 1px; }
+  .pp-top { padding: 6px 0 5px; }
+  .pp-paper .pp-more {
+    position: absolute;
+    top: 15px;
+    right: 0;
+    padding: 0;
+    border: 0;
+    color: #fffaf0;
+    font-size: 17px;
+  }
+  .pp-headline { margin-top: 12px; font-size: 5.1cqw; line-height: 1.08; }
+  .pp-deck { margin-top: 5px; margin-bottom: 0; font-size: 17px; line-height: 1.3; }
+  .pp-run-es .pp-slot { margin-top: -24px; }
+  .pp-run-ar .pp-slot { margin-top: -78px; }
+  .pp-stories { margin-top: 0; }
+  .pp-story,
+  .pp-story:nth-child(odd):not(:first-child) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    align-content: start;
+    padding-top: 8px;
+    padding-bottom: 9px;
+  }
+  .pp-kicker { font-size: 12.5px; }
+  .pp-story-head { grid-row: 2; grid-column: 1 / -1; margin: 2px 0 0; font-size: 18px; line-height: 1.15; }
+  .pp-fact { grid-row: 1; grid-column: 2; font-size: 15px; line-height: 1.2; }
+  .pp-story:not(:first-child) .pp-fact { display: none; }
+  .pp-ends span { font-size: 12.5px; }
+  .pp-big { top: 34px; }
+  .pp-big b { margin-bottom: 10px; font-size: clamp(76px, 7.4vw, 106px); }
+  .pp-run-ar .pp-big { top: auto; bottom: 8px; }
+  .pp-run-ar .pp-big b { font-size: clamp(50px, 5vw, 72px); }
+}
+@media (min-width: 1200px) {
+  .politics-press {
+    --overlap: 186px;
+    --pp-width: min(640px, calc(var(--pp-vw, 100vw) / 2 - var(--pp-side) + 6px));
+  }
+  .pp-run + .pp-run { margin-top: calc(-1 * var(--overlap)); }
+  /* Where the two overlap, a click belongs to the sheet under it. */
+  .pp-run { pointer-events: none; }
+  .pp-run > .pp-area, .pp-run > .pp-paper { pointer-events: auto; }
+  .pp-run-es .pp-area { bottom: var(--overlap); }
+  .pp-run-ar .pp-area { top: var(--overlap); }
+}
+@media (min-width: 901px) and (max-width: 1319px) {   /* no room for the arrow: keep each name on one line */
+  .pp-kicker { font-size: 12px; letter-spacing: -0.02em; }
+  .pp-story:not(:first-child) .pp-go { display: none; }
+  .pp-story:nth-child(n):not(:first-child) { column-gap: 0; }
+}

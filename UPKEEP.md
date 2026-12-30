@@ -263,6 +263,14 @@ stories. The lead chart is printed on the paper and runs off its edge into the d
 - **The small facts** (91 polls, 85 speeches): poll counts are read from the snapshot named in
   `"count"`; the rest come from `facts` in `data/topics/<slug>.json`.
 - **A new reading** needs a story in `data/politics-press.json` to appear on the front page.
+- **Under the mouse** (2026-12-30, Jimena wanted it obvious that they can be clicked): the
+  sheet straightens, lifts and leans after the pointer, and a label at the cursor says what a
+  click opens (the edition, or the one story underneath). Touch screens and reduced motion
+  get neither; the small arrow on each story is always there. The same day the sheets went
+  from 800px to 640px wide at most (`--pp-width`), because they felt too big.
+- **Kept short on a computer** (2026-12-30, Jimena asked for as little height as possible): from
+  1200px up the Argentine sheet overlaps the end of the Spanish one (`--overlap`), and from 901px
+  only the first story of each paper shows its count. Phones keep the full stacked layout.
 - Without `js/politics-press.js` the group falls back to the old flag cards in `js/gallery.js`.
 Both hubs are drawn by the same `js/spanish-politics.js` and
 `css/spanish-politics.css`; a hub names its own manifest on its mount
