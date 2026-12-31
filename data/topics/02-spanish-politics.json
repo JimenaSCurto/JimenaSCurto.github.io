@@ -280,11 +280,11 @@
     {
       "key": "who-votes",
       "label": "Who Votes for Each Party",
-      "full": "Every electorate against the adults it is drawn from",
+      "full": "Two Spaniards, four answers, opposite votes",
       "color": "#1C7CD6",
       "color2": "#D62B2B",
       "note": "Closed reading",
-      "blurb": "The size of every electorate, the undecided included, then one party at a time: its portrait against the population, age, sex, class, religion, what separates the vote, and ideology, over three years of CIS studies.",
+      "blurb": "Two Spaniards start with the same odds for every party and end as opposites after four answers: how religion, class, age and sex split the vote of 29 November 2026. Then describe anyone, yourself included, and see how people like them voted. CIS interviews fitted to the official count.",
       "page": "02-who-votes",
       "cover": "images/02-who-votes-cover.webp",
       "coverAlt": "Norman Rockwell's 1948 cover: a husband and wife argue across the breakfast table, each holding up the newspaper with their own candidate's face, while their small son cries on the floor and the dog hides under her chair",
@@ -292,27 +292,27 @@
       "coverCreditUrl": "https://www.ebay.co.uk/itm/173728026870",
       "preview": {
         "kind": "who",
-        "data": "../data/spain/who-votes.json"
+        "data": "../data/spain/who-votes-29n.json"
       },
       "facts": [
         {
           "k": "Window",
-          "v": "Oct 2023 – Oct 2026"
+          "v": "Nov 2025 – Oct 2026"
         },
         {
           "k": "Studies",
-          "v": "78"
+          "v": "32"
         },
         {
           "k": "Interviews",
-          "v": "329,394"
+          "v": "120,500"
         }
       ],
       "es": {
         "label": "Quién vota a cada partido",
-        "full": "Cada electorado frente a los adultos de los que sale",
+        "full": "Dos españoles, cuatro respuestas, votos opuestos",
         "note": "Lectura cerrada",
-        "blurb": "El tamaño de cada electorado, indecisos incluidos, y después partido a partido: su retrato frente a la población, la edad, el sexo, la clase, la religión, lo que separa el voto y la ideología, en tres años de estudios del CIS.",
+        "blurb": "Dos españoles parten con las mismas probabilidades para cada partido y acaban en extremos opuestos tras cuatro respuestas: cómo dividen la religión, la clase, la edad y el sexo el voto del 29 de noviembre de 2026. Después describe a cualquiera, también a ti, y mira cómo votó la gente así. Entrevistas del CIS ajustadas al recuento oficial.",
         "coverAlt": "La portada de Norman Rockwell de 1948: marido y mujer discuten en el desayuno, cada uno con el periódico de su candidato en alto, mientras su hijo pequeño llora en el suelo y el perro se esconde bajo la silla de ella",
         "facts": [
           {
@@ -411,7 +411,7 @@
       "slug": "02-who-votes",
       "num": "04",
       "title": "Quién vota a cada partido",
-      "desc": "Who votes for each party, against the adults each electorate is drawn from.",
+      "desc": "How religion, class, age and sex split the vote of 29 November 2026, and how people like you voted.",
       "status": "completed",
       "date": "2026",
       "section": "who-votes",

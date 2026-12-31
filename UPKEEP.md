@@ -747,8 +747,10 @@ projects/02-born-abroad.html               the third reading
 
 projects/02-who-votes.html                 the fourth reading
   css/archivo.css
-  css/who-votes.css                        the dashboard's light, a long read
-  js/who-votes.js                          reads data/spain/who-votes.json
+  css/who-votes.css                        both of its pages
+  js/who-votes-kit.js, js/who-votes.js     reads data/spain/who-votes-29n.json
+projects/02-people-like-you.html           its second page, opened from its button
+  js/who-votes-kit.js, js/people-like-you.js   reads data/spain/people-like-you.json
 
 projects/02-spain-on-air.html              the fifth reading
   css/spain-on-air.css                     its whole look, its own typeface (Anybody) included
@@ -930,30 +932,39 @@ linked to: `02-born-abroad.html#VE` opens Venezuela.
 
 ---
 
-## The who-votes snapshot (Quién vota a cada partido)
+## The Who Votes pages (Quién vota a cada partido)
 
-*Quién vota a cada partido* reads one file, and the hub shows one picture, both written by
-**`build/who_votes_29n.py`**:
+Two linked pages, redesigned and approved by Jimena on 30 December 2026, with every
+figure fitted to the count of 29 November 2026:
 
 ```
-data/spain/who-votes.json        every electorate's size, and each party's vote and make-up
-                                 by age, sex, education, class, occupation, religion, income,
-                                 town size, birthplace and ideology, in each of three years
-images/02-who-votes-cover.svg    a drawn plate: the all-adults bar, Year 1 into Year 3
-                                 (the hub now shows Rockwell's cover instead; kept as an alternative)
+projects/02-who-votes.html          "Two Spaniards walk apart", the page every link opens
+projects/02-people-like-you.html    "How do people like you vote?", opened by its big button
+css/who-votes.css                   both pages
+js/who-votes-kit.js                 both: party names, colours, order; draws the <template>
+js/who-votes.js                     words and rules of the first   (English and Spanish pairs)
+js/people-like-you.js               words and rules of the second  (English and Spanish pairs)
+data/spain/who-votes-29n.json       figures of the first; the hub's card reads its dates and counts
+data/spain/people-like-you.json     5,655 mixes of answers with their vote, 3,498 with opinions
 ```
 
-It runs chapter 1 of «España tras el 23J» from the portfolio's copy of the Observatorio,
-on temporary copies of its databases.
+The layout is the `<template>` in each page. Parties always go left to right: Podemos,
+Frente Amplio, PSOE, others, PP, VOX, SALF (`LR` in the kit).
 
-```bash
-python3 build/who_votes_29n.py --dry-run   # print the summary, write nothing
-python3 build/who_votes_29n.py             # write the snapshot and the plate
-```
+**The data** comes from `build/who_votes_fit/`; the order to run its scripts is at the top
+of `pack.py`. It reweights the CIS interviews of November 2025 to October 2026 until every
+party matches the official count in every region. It needs two things from the Observatorio
+project that are not in this repository: the official count, and the copy of cis.sqlite with
+study 3584. If a CIS post-electoral study appears, it is better evidence than this fit.
 
-The page follows one party at a time; `02-who-votes.html#vox` opens it following VOX. With
-no link it follows the largest electorate in Year 3. Every heading and fact is a rule over
-the data (in `js/who-votes.js`), so a rebuilt snapshot rewrites them itself.
+**After rebuilding.** The second page writes all its headlines from the data. The first does
+not: its figures follow the file, but claims such as "almost double", "level under 35" or
+"kept half" are typed in `steps()` and `words()`, so re-read them. Then raise the `?v=` dates
+in both pages and at the foot of both scripts, and re-read the homepage's line in
+`data/politics-press.json` and the card in `data/topics/02-spanish-politics.json`.
+
+`build/who_votes_29n.py` and `data/spain/who-votes.json` belong to the page before this one
+(pre-election, party by party). No page reads them now.
 
 ---
 

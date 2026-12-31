@@ -17,7 +17,7 @@
       { "page": "02-keeping-up-with-the-surveys", "fact": 1, "count": "data/spain/surveys-29n.json", "headline": { "en": "The PP led in every week of the campaign", "es": "El PP fue primero todas las semanas de campaña" } },
       { "page": "02-spain-on-air", "fact": 1, "headline": { "en": "No farewell has ended in prayer since 1996", "es": "Ninguna despedida acaba en oración desde 1996" } },
       { "page": "02-born-abroad", "fact": 2, "headline": { "en": "One ballot, eighteen countries of birth", "es": "Un mismo voto, dieciocho países de origen" } },
-      { "page": "02-who-votes", "fact": 2, "headline": { "en": "A portrait of every electorate", "es": "El retrato de cada electorado" } }
+      { "page": "02-who-votes", "fact": 2, "headline": { "en": "Two Spaniards, four answers, opposite votes", "es": "Dos españoles, cuatro respuestas, votos opuestos" } }
     ]
   },
   "ar": {
